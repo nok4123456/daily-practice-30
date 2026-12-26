@@ -1,0 +1,1923 @@
+<!doctype html>
+<html lang="zh-HK">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>每日練習簿 · 木結他與日文</title>
+<meta name="theme-color" content="#163e36">
+<meta name="description" content="兩個 30 日入門課程。每日練習木結他同日文，跟拍、開口講、做小測。">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="每日練習簿">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" href="./icons/app-192.png" type="image/png">
+<style>:root{--ink:#163e36;--muted:#576963;--clay:#a74223;--accent:#f2be68;--line:#dedbcd;--ivory:#fffdf7;--bg:#f5f2e9;--mint:#e7efe6;--body:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.65 var(--body)}
+button,select,input,textarea{font:inherit;color:inherit}
+button,select,textarea{border:1px solid transparent;border-radius:8px;background:none}
+button{cursor:pointer;min-height:40px;padding:6px 14px;font-weight:bold;touch-action:manipulation}
+button:hover:not(:disabled){box-shadow:inset 0 0 0 2px currentColor}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #bf6328;outline-offset:3px}
+[hidden]{display:none!important}
+p,h1,h2,h3{margin:0}
+h1,h2,h3{line-height:1.32}
+h1{font-size:clamp(28px,3.1vw,40px);letter-spacing:-.025em}
+h1:focus,.quick:focus{outline:0}
+h2{font-size:20px;letter-spacing:.02em}
+h3{font-size:17px}
+.shell{width:min(1256px,93%);margin:auto}
+.mast{border-bottom:1px solid #d8d7c8;background:var(--ivory)}
+.mast .shell,.row,.brand,.headActions,.actions,.overline,.arrows,.timer,.tempo,.controls,footer{display:flex;align-items:center;gap:10px}
+.mast .shell,.row,.overline,footer{justify-content:space-between}
+.mast .shell{padding:17px 0}
+.brand{font-size:21px;line-height:1.2;font-weight:bold;letter-spacing:.08em}
+.brand small{font-size:12px;letter-spacing:.2em;color:var(--clay);margin-top:3px;display:block}
+.dark,.edge,.link{font-size:14px}
+.dark{background:var(--ink);color:white}
+.edge,select{border-color:#c4cabf}
+.link{color:var(--clay);padding:2px 6px;text-decoration:underline;text-underline-offset:4px}
+.layout{display:grid;grid-template-columns:255px 1fr;gap:clamp(24px,3.2vw,54px);padding-top:30px;align-items:start}
+.layout main{min-width:0}
+#road{padding-right:24px;border-right:1px solid #d7d6c7}
+.stats{padding:0 0 17px;border-bottom:1px solid #d9d9c8}
+.summary{display:flex;align-items:baseline;gap:5px;font-size:14px;font-weight:bold}
+.summary b{font: bold 26px Georgia}
+.summary span{margin-left:auto}
+.track{height:7px;background:#dddccd;border-radius:8px;margin:10px 0 5px;overflow:hidden}
+.track i{height:100%;display:block;background:var(--ink)}
+.group{margin:21px 0}
+.group h3{font-size:15px;margin-bottom:9px}
+.group h3 span{font:italic bold 15px Georgia;margin-right:9px;color:var(--clay)}
+.group .five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.five button{position:relative;border-radius:50%;padding:0;min-height:0;aspect-ratio:1;font:600 15px Arial,sans-serif;background:var(--ivory);border-color:var(--line)}
+.five .played{background:#e3ede2;color:var(--ink)}
+.five .today{background:var(--ink);color:white;border-color:var(--ink)}
+.five .passed:after{content:'';position:absolute;width:8px;height:8px;background:#c25127;border-radius:50%;right:0;top:0;border:1px solid var(--ivory)}
+.five .played:before{content:'✓';font-size:13px;position:absolute;bottom:-4px;left:-1px;background:white;line-height:1;border-radius:50%;color:var(--ink);padding:2px}
+.small,.muted{font-size:14px}
+.muted{color:var(--muted)}
+#print{margin-top:15px;width:100%}
+#mapBtn{display:none}
+.overline{margin-bottom:6px}
+#phase,.eyebrow{letter-spacing:.1em;font-weight:bold;color:var(--clay);font-size:14px}
+.arrows{gap:6px}
+.arrows button{font-size:20px;line-height:1;border:1px solid #c4cabf}
+#subtitle{color:var(--muted);margin:10px 0 22px}
+.card{background:var(--ivory);border:1px solid var(--line);padding:22px 24px;border-radius:14px}
+.lesson{display:grid;grid-template-columns:1.55fr 1fr;gap:16px}
+.steps,.grip{display:flex;flex-direction:column;min-width:0}
+.steps>.row,.quick>.row,.log>.row{margin-bottom:12px}
+#tasks{margin-bottom:12px}
+.task{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:68px auto;gap:12px;font-size:15px}
+.task b{display:block;font-size:15px}
+.task .min{font-size:13px;color:var(--clay);font-weight:bold}
+.timer{margin-top:auto;padding:9px 8px 9px 12px;border-radius:10px;background:var(--mint);justify-content:space-between;gap:6px}
+.timer select{padding:4px;font-size:14px;min-height:40px}
+#clock{font:600 20px/1.1 Consolas,monospace;letter-spacing:-.03em}
+#start,#reset{padding:4px 10px}
+#reset{font-size:22px;line-height:1}
+.grip .row{flex-wrap:wrap}
+#chTabs{display:flex;gap:5px;margin:9px 0;flex-wrap:wrap}
+#chTabs button{font:bold 18px Georgia;flex:1;padding:3px;min-width:33px;border-color:var(--line)}
+#chTabs button[aria-pressed=true]{background:var(--clay);color:white;border-color:var(--clay)}
+#gripImg{text-align:center;margin:auto 0}
+.fingering{display:block;width:100%;max-width:166px;margin:auto;height:auto}
+#fingers{font-size:15px;margin:8px 0 12px;min-height:3.3em}
+#from{font-weight:bold}
+.grip p.small{font-size:13px;margin-top:8px}
+#studio,.log,.quick,.note{margin-top:16px}
+#studio{border-radius:14px;background:#143c35;color:white;padding:22px 26px}
+#mode{color:#efc581;letter-spacing:.04em;font-size:13px}
+#cue{margin-top:4px;font-size:22px}
+.tempo{gap:8px;font-size:13px}
+.tempo span{min-width:70px;text-align:center}
+.tempo b{font:700 23px Georgia}
+#studio button:not(#play){border-color:#77938c;min-width:42px;padding:5px 10px}
+.tempo button{font-size:20px;line-height:1}
+#staff{display:grid;gap:6px;margin-top:16px}
+.bar{background:#265048;border-radius:6px;display:flex;align-items:center;gap:8px;justify-content:center;padding:6px;font:bold 21px Georgia}
+.bar small{color:#bdd4ca;font:13px Arial}
+.bar.here,.bar.here small{color:var(--ink);background:#f3c275}
+#pulse{margin:14px 0 6px;display:grid;grid-template-columns:repeat(8,1fr);text-align:center}
+#pulse span{display:flex;flex-direction:column;border-left:1px solid #46665e;padding:4px 0}
+#pulse span:nth-child(2n){color:#bdd4ca;border:none}
+#pulse small{font:14px/1.4 var(--body)}
+#pulse b{font:700 24px/1.35 Arial,var(--body)}
+#pulse .strike{border-radius:5px;background:#f5d9a1;color:#173b34!important}
+#point{font-size:15px;color:#e4efea}
+.controls{margin:16px 0 10px;border-top:1px solid #42665d;padding-top:14px;justify-content:start;gap:18px;font-size:14px;flex-wrap:wrap}
+.controls label{cursor:pointer;display:inline-flex;gap:6px;align-items:center;min-height:40px}
+.controls input{width:18px;height:18px;accent-color:#ba562c}
+#play{background:#ffce7f;color:#16352e;min-width:150px}
+#mute{margin-left:auto}
+.sound{color:#bccfc4;font-size:13px}
+.note{font-size:15px;background:#f1e7d5;border-color:#e5d6be}
+.note strong{color:#923a1c;margin-right:16px;white-space:nowrap}
+textarea{width:100%;resize:vertical;padding:12px;border-color:#c4cabf;background:#fffefa;display:block}
+.actions{flex-wrap:wrap;margin:14px 0 8px}
+.quick{scroll-margin-top:20px}
+#qStat{font-weight:bold;color:var(--clay)}
+footer{margin:18px 0 44px;font-size:14px;gap:12px}
+footer button{flex-shrink:0}
+dialog{width:min(620px,93%);max-height:85dvh;padding:0 24px 24px;border:1px solid var(--line);border-radius:15px;background:var(--ivory);color:inherit}
+dialog::backdrop{background:#102c25a8}
+.dialogTitle{position:sticky;top:0;z-index:2;padding:18px 0;background:var(--ivory);border-bottom:1px solid var(--line)}
+#modalBody h3{margin:19px 0 7px;color:var(--clay)}
+#modalBody .stats{margin:14px 0}
+#modalBody .five{grid-template-columns:repeat(5,minmax(0,49px))}
+#modalBody p{font-size:15px}
+#modalBody .howChord{display:grid;grid-template-columns:114px 1fr;align-items:center;gap:10px;margin-top:12px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:4;pointer-events:none;background:#092a24;color:white;border-radius:9px;font-size:15px;max-width:94vw}
+#toast:not(:empty){padding:14px 20px}
+#warn{margin:8px 0;color:var(--clay)}
+@media(max-width:1080px){
+.layout{grid-template-columns:215px 1fr;gap:20px}
+#road{padding-right:16px}.card{padding:18px}.lesson{gap:12px}
+.task{gap:8px;grid-template-columns:58px 1fr}
+}
+@media(max-width:950px){
+#road{display:none}#mapBtn{display:block}.layout{display:block;padding-top:18px}
+}
+@media(max-width:720px){
+.lesson{display:flex;flex-direction:column}
+.shell{width:92%}
+.mast .shell{padding:12px 0}
+.brand{font-size:16px;letter-spacing:0;gap:6px}
+.brand svg{width:31px;height:34px}
+.brand small{font-size:11px}
+.headActions{gap:6px}.headActions button{font-size:13px;padding:4px 8px}
+#phase{font-size:12px;letter-spacing:.03em}
+.arrows button{padding:4px 11px;min-width:40px}
+#subtitle{font-size:15px;margin-bottom:14px}
+#chTabs{max-width:360px}
+#gripImg .fingering{max-width:146px}
+#fingers{min-height:0}
+#studio{padding:18px}
+.controls{gap:8px 14px}
+#play{width:100%}
+#cue{font-size:18px}
+.tempo{gap:4px}
+.tempo span{min-width:54px;line-height:1.1;font-size:12px}
+.tempo b{display:block;font-size:20px}
+.bar{font-size:18px;gap:5px;padding:8px 3px}
+.bar small{font-size:11px}
+.note strong{display:block}
+#close{flex-shrink:0}
+.stTop{align-items:start;flex-wrap:wrap}
+}
+@media(max-width:470px){
+.mast .shell{flex-wrap:wrap;gap:9px;padding-top:13px}
+.brand{font-size:18px}
+.brand>div{display:flex;gap:9px;align-items:baseline}
+.headActions{width:100%}.headActions button{flex:1;white-space:nowrap}
+.card,#studio{padding:14px}
+h2{font-size:18px}.small{font-size:13px}
+.timer{gap:3px;padding:6px}.timer select{padding:1px}
+#clock{font-size:18px}
+#start,#reset{padding:3px 7px}
+#pulse b{font-size:21px}
+#modalBody .howChord{grid-template-columns:90px 1fr}
+dialog{padding:0 15px 18px}
+#toast{width:max-content}
+#play{min-height:44px}
+}
+@media(max-width:380px){
+#phase{max-width:170px}
+.controls{gap:8px;font-size:13px}
+#mute{margin-left:0}
+#studio button:not(#play){min-width:38px;padding:4px 7px}
+#cue{font-size:17px}
+#logBpm{max-width:120px}
+}
+
+.mast{background:#fffdf8}
+.mast .shell{gap:18px;padding:14px 0;flex-wrap:wrap}
+.brand{font-size:19px}
+.brand>div small{letter-spacing:.09em}
+#courses{display:flex;align-items:stretch;gap:4px;background:#eeece2;border:1px solid #ddd9ca;padding:4px;border-radius:12px}
+#courses button{display:flex;align-items:center;justify-content:center;gap:10px;padding:5px 19px;border-radius:8px;min-height:44px;line-height:1.3}
+#courses span{font:normal italic 17px Georgia,"Yu Gothic",serif}
+#gTab[aria-pressed=true]{color:white;background:#163e36}
+#jTab[aria-pressed=true]{color:white;background:#9d3f27}
+#jpRoad{padding-right:24px;border-right:1px solid #d7d6c7}
+#jpRoad .guideLink{margin-top:16px;width:100%}
+#jpPhase{color:var(--clay);letter-spacing:.07em;font-size:14px;font-weight:bold}
+.jp .today,.jp .track i,.jp .dark,.learningJP .headActions .dark{background:#9e3f26}
+.jp .today{border-color:#9e3f26}
+.jp .five .played:not(.today){background:#f4e2d8}
+.jp .five .passed:after{background:#17705c}
+.jp h1{font-size:clamp(27px,3vw,36px)}
+#jpIntro{font-size:17px;margin:12px 0 18px;line-height:1.8}
+.jpLearn,.jpSteps,#songPanel{margin-top:16px}
+.jpRead{background:#f7eadd;border-color:#dec9b7}
+.jpRead>.row{margin-bottom:12px}
+#jpAudio{font-size:13px;color:#735144;margin-top:12px}
+.jp [lang=ja],#songs [lang=ja],.kana [lang=ja],#songPanel [lang=ja],.learningJP #quizBody .q-options button{font-family:"Yu Gothic","YuGothic","Hiragino Sans","Noto Sans JP","Microsoft JhengHei",sans-serif}
+.kanaSet,.kanaTable>div{display:grid;grid-auto-columns:1fr;grid-auto-flow:column;gap:10px}
+.kanaTable>div{grid-template-columns:repeat(5,1fr);margin-bottom:6px}
+.kana{background:var(--ivory);color:#85351f;border:1px solid #dbbda3;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;padding:14px 6px}
+.kana span{font-size:clamp(30px,4vw,44px);font-weight:600;line-height:1.25}
+.kana small{color:#524b42;font:italic 19px/1.35 Georgia}
+.compact .kana span{font-size:clamp(19px,2vw,24px)}
+.kanaTable .kana{padding:6px 4px;gap:1px}
+.kanaTable span{font-size:23px}
+.kanaTable small{font-size:16px}
+.kanaHelp{padding:14px 0}
+.kanaJump,.sceneMove{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.kanaJump{font-size:14px;color:#5d4538;border-top:1px solid #dec9b7;margin-bottom:8px;padding-top:6px}
+.summaryKana{display:grid;gap:6px 24px;grid-auto-flow:column;grid-template-rows:repeat(6,auto);grid-template-columns:repeat(2,minmax(0,1fr))}
+.summaryKana>div{margin:0;gap:6px}
+.summaryKana .kana{padding:4px;gap:0}
+.summaryKana .kana span{font-size:22px}
+.summaryKana .kana small{font-size:15px}
+.summaryKana.covered .kana small{visibility:hidden}
+#oldNotes{background:#f5f0e7;padding:12px 16px;border-radius:8px;margin-bottom:12px}
+#previousNotes{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px;font-size:14px}
+#oldNotes summary,.dialogue summary{cursor:pointer;font-weight:700;color:#953e25}
+.dialogue{margin-top:16px;scroll-margin-top:18px}
+.dialogue h2:focus{outline:none}
+.sceneNo{font-weight:bold;font-size:14px;color:var(--clay)}
+.promptSpeech,.modelAnswer{padding:12px 18px;background:var(--mint);border-radius:10px;margin:14px 0}
+.promptSpeech .jpWord{display:block;margin:5px 0}
+.promptSpeech details,.modelAnswer{font-size:15px}
+.promptSpeech details{margin-top:8px}
+.dialogue summary{padding:5px 0}
+.responseTask b{color:var(--clay);margin-right:10px}
+.modelAnswer{margin-bottom:0;background:#f7eadd}
+.modelAnswer .wordLine{grid-template-columns:1fr auto}
+.modelAnswer .translation{grid-row:2;grid-column:1/-1}
+.sceneMove{margin-top:14px}
+.wordLine{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;align-items:center;gap:12px;min-width:0;padding:14px 0}
+.wordLine+.wordLine{border-top:1px solid var(--line)}
+.jpWord{font-weight:700;font-size:23px;line-height:1.45;overflow-wrap:anywhere}
+.jpReading{font-size:15px;color:#566962;overflow-wrap:anywhere}
+.translation{font-size:16px;line-height:1.5;font-weight:500}
+.listen{font-size:14px;border-color:#bdcdbf;min-width:62px}
+.jpRead .listen{background:#fffdf7;border-color:#c8b8a2}
+.jpSentence{padding:14px 18px;background:#eaf0e8;border-radius:10px}
+.jpSentence .wordLine,.isPhrase .wordLine{grid-template-columns:1fr auto;padding:8px 0 0}
+.jpSentence .translation,.isPhrase .translation{grid-row:2;grid-column:1/-1}
+.jpSentence>b{font-size:14px;color:var(--muted)}
+.isPhrase .jpWord{font-size:clamp(24px,3vw,30px);color:#89351f}
+.isPhrase .wordLine{padding:0 0 8px}
+.kanaSet.isPhrase{display:block}
+.songRoad{font-size:14px;color:#6d4330}
+.songRoad strong{color:#953e25}
+.mask .translation,.mask .jpReading{visibility:hidden}
+.jpSteps label{display:grid;grid-template-columns:22px 64px 1fr;gap:10px;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.jpSteps input{width:20px;height:20px;margin:4px 0;accent-color:#a94528}
+.jpSteps label b{color:var(--clay)}
+.taskNote{margin-top:16px;flex-wrap:wrap}
+#jpNoteHint{margin-top:10px}
+#jpMap .group h3{font-size:15px}
+.jp .q-tile button{overflow-wrap:anywhere}
+.learningJP #quizBody .q-slots span{height:auto;min-height:49px;font-size:16px;overflow-wrap:anywhere;text-align:center}
+.learningJP #quizBody .q-tile button{font-size:16px}
+.learningJP #quizBody .q-choice button{line-height:1.5}
+.learningJP #quizBody .q-ask{line-height:1.55}
+#songPanel{scroll-margin-top:14px;outline:none}
+.genre{font:italic bold 15px/1.3 Georgia;color:var(--clay);letter-spacing:.08em}
+.songIntro{margin:7px 0 13px}
+#chordSettings{padding:10px 14px;border-radius:9px;background:var(--mint);font-size:14px}
+#chordSettings summary{font-weight:bold;cursor:pointer;min-height:28px;line-height:2}
+#chordSettings summary span{color:#1e5949;text-decoration:underline}
+#chordSettings p{margin-top:8px}
+.chordFilters,.shapeLinks,.songNav,.songTags,.songBottom{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chordFilters{margin:10px 0}
+.chordFilters button,.shapeLinks button{background:var(--ivory);border-color:#c7cebc;font:700 17px Georgia;border-radius:6px;min-width:44px;min-height:40px;padding:5px 9px}
+.chordFilters button[aria-pressed=true]{color:#fff;background:var(--ink)}
+.songNav{gap:6px;margin:15px 0}
+.songNav button,.star{font-size:14px;min-height:40px;padding:6px 11px;border-color:#d4d3c7}
+.songNav button[aria-pressed=true]{background:var(--ink);color:white}
+.star{flex-shrink:0;color:var(--clay)}
+.star[aria-pressed=true]{background:#f9e9d4}
+.trackItem,.empty{padding:18px 0;border-top:1px solid var(--line)}
+.songHead .artist{font-size:14px;font-weight:600;color:var(--muted)}
+.songHead h3{font-size:22px}
+.songTags{font-size:14px;color:#4f6057;margin:10px 0}
+.songTags .later{color:var(--clay)}
+.songTags .now{color:#186545}
+.songTags span{padding-left:10px;border-left:1px solid #c7c9be}
+.shapeLinks .got{color:#185345;background:var(--mint);border:1px solid #cedecc}
+.shapeLinks .lack{color:#a33617;background:#fceee1;border:1px dashed #a84b28}
+.trackItem p{font-size:15px;margin:12px 0}
+.songBottom a{color:#953e25;font-weight:700;text-underline-offset:4px;display:inline-flex;min-height:40px;align-items:center}
+.songBottom small{color:var(--muted)}
+.songBottom .edge{margin-left:auto}
+.songBottom .edge[aria-pressed=true]{background:var(--mint)}
+.songDiagram{margin:16px auto}
+.songDiagram~p{margin:9px 0}
+.jpQuickTip{color:#526656}
+@media(max-width:1080px){.mast .shell{gap:12px}#courses button{padding:4px 12px}.headActions{gap:6px}#jpRoad{padding-right:16px}}
+@media(max-width:950px){
+ #jpRoad{display:none}.headActions{width:100%;display:flex}.headActions button{flex:1}.mast .shell{padding:11px 0;gap:10px}
+}
+@media(max-width:720px){
+ .summaryKana{display:block}
+ .summaryKana>div{margin-bottom:5px}
+ .summaryKana .kana{flex-direction:row;align-items:baseline;gap:4px;padding:5px 1px;min-height:43px}
+ .summaryKana .kana span{font-size:21px}
+ .summaryKana .kana small{font-size:13px}
+ .promptSpeech,.modelAnswer{padding:10px 12px}
+ .jpRead>.row{flex-wrap:wrap}
+ .kanaSet.moreKana{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:row}
+ .learningJP #quizBody .q-slots,.learningJP #quizBody .q-tile{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .kanaSet.compact{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row}
+ .kanaSet,.kanaTable>div{gap:6px}
+ .kana{padding:9px 3px}
+ .kana span{font-size:27px}
+ .kana small{font-size:16px}
+ .compact .kana span{font-size:20px}
+ .jpWord{font-size:21px}
+ .wordLine{grid-template-columns:minmax(0,1fr) auto;gap:6px}
+ .wordLine .translation{grid-row:2;grid-column:1/-1}
+ .jpSteps label{grid-template-columns:22px 1fr;gap:4px 8px}
+ .jpSteps label span{grid-column:2}
+ #jpIntro{font-size:16px}
+ .jpSteps label b{font-size:15px}
+ .songHead h3{font-size:20px}
+ .songBottom small{font-size:12px}
+ .songNav button{padding:5px 9px}
+ .headActions button{white-space:nowrap;min-width:0;font-size:13px;padding:5px}
+}
+@media(max-width:530px){
+ .isPhrase .wordLine{grid-template-columns:minmax(0,1fr);gap:9px}
+ .isPhrase .listen{justify-self:start;margin-top:2px}
+ .isPhrase .wordLine .translation{grid-row:2}
+ .mast .brand{font-size:17px}.mast .brand>div{display:block}.brand>div small{letter-spacing:0}
+ .mast .shell{gap:8px}
+ #courses{gap:2px;padding:3px}
+ #courses button{font-size:14px;padding:5px 10px;min-height:38px}
+ #courses span{display:none}
+ .headActions{gap:4px}
+ .headActions button{font-size:13px;padding:4px 2px}
+ #jpPhase{font-size:12px;letter-spacing:0}
+ .genre{font-size:13px}
+ .songTags span{padding-left:0;border:none}
+ .songTags{gap:5px 10px}
+ .songBottom small{order:3;width:100%}
+ .jpSentence{padding:12px}
+ .shapeLinks{gap:6px}
+ .translation{font-size:15px}
+ .isPhrase .jpWord{font-size:21px}
+ .jpReading{font-size:14px}
+}
+@media(max-width:374px){
+ .summaryKana .kana{flex-direction:column;align-items:center;gap:0}
+ .headActions button{font-size:12px}
+ #courses button{font-size:13px;padding:5px 8px}
+ .kana span{font-size:23px}
+ .compact .kana span{font-size:18px}
+ .mast .brand{font-size:15px}
+ .jp h1{font-size:25px}
+ #jpPhase{max-width:170px}
+}
+
+html{-webkit-text-size-adjust:100%;scroll-padding-bottom:12px}
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.mast{padding-top:env(safe-area-inset-top)}
+#appOpen{display:flex;align-items:center;gap:8px;padding:5px 10px;color:var(--ink);min-height:44px;text-align:left;line-height:1.3;border-color:var(--line);background:#f7f4e9}
+#appOpen svg,#phoneNav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#appOpen b{font-size:14px;display:block}
+#appOpen small{display:block;font-size:12px;color:#5a665d;font-weight:500}
+#appOpen[data-ready="ready"] small{color:#13644b}
+#appOpen[data-ready="failed"] small{color:#95401c}
+#appDialog{max-width:510px;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+#appDialog h3{margin:16px 0 4px;font-size:16px}
+#appDialog p{font-size:15px}
+.appCallout{margin-top:16px;display:flex;align-items:center;gap:14px;border-radius:10px;background:#eaf0e8;padding:14px}
+.appCallout img{border-radius:14px}
+#installAction{width:100%;margin-top:12px;min-height:48px}
+#phoneNav{display:none}
+#jpTasks{scroll-margin-top:12px}
+@media(max-width:950px){
+ :root{--navSpace:calc(62px + env(safe-area-inset-bottom, 0px))}
+ html{scroll-padding-bottom:calc(var(--navSpace) + 16px)}
+ body{padding-bottom:var(--navSpace)}
+ .mast .shell{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:8px;row-gap:9px;padding:10px 0}
+ .mast .brand{grid-column:1;grid-row:1}
+ .mast .brand>div{display:block;letter-spacing:.02em}
+ .mast #courses{grid-column:1/-1;grid-row:2;width:100%;border-radius:10px}
+ .mast #courses button{flex:1;min-height:43px;font-size:16px;border-radius:7px}
+ .mast #courses button span{display:inline;font-size:16px;line-height:1}
+ .mast .headActions{display:contents}
+ .mast #mapBtn,.mast #toQuiz,.mast #toSongs,.learningJP .mast #how{display:none}
+ .mast #how{grid-row:1;grid-column:2;border:0;font-size:14px;padding:4px 6px;min-height:44px}
+ #appOpen{grid-column:3;grid-row:1}
+ #phoneNav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:#fffdf8;border-top:1px solid #d4d4c6;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));min-height:var(--navSpace);padding:4px max(4px,env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left))}
+ #phoneNav button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;line-height:1.2;min-height:52px;font-size:13px;font-weight:bold;letter-spacing:0;padding:5px 0;color:#445d54}
+ #phoneNav button[aria-current]{background:#dfecdf;color:#123e31}
+ .learningJP #phoneNav button[aria-current]{color:#85351d;background:#f6e6d7}
+ #phoneNav .jIcon,.learningJP #phoneNav .gIcon{display:none}
+ .learningJP #phoneNav .jIcon{display:block}
+ #toast{bottom:calc(var(--navSpace) + 8px);z-index:6}
+ .layout{padding-top:12px}
+ footer{margin-bottom:18px}
+ button,select,.controls label,.songBottom a,.shapeLinks button,.chordFilters button,#chTabs button,.songNav button,.star,.timer select{min-height:44px}
+ #quizBody .q-actions button,#quizBody .q-options button{min-height:46px}
+ #quizBody .q-options.q-beat button{min-height:60px}
+ .summaryKana .kana{min-height:44px}
+ .five button{min-height:42px}
+ .timer select,textarea{font-size:16px}
+ .controls input,.jpSteps input{width:21px;height:21px}
+ .timer{gap:4px}
+ .arrows button{min-width:44px}
+ dialog{max-height:calc(96dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+ #appDialog .dialogTitle,#modal .dialogTitle{padding:12px 0}
+ #modalBody .five{grid-template-columns:repeat(5,minmax(0,54px))}
+ .songNav{gap:7px}
+ #studio{scroll-margin-top:8px}
+}
+@media(max-width:374px){
+ .mast .shell{column-gap:2px}
+ .mast .brand{font-size:15px;gap:4px}
+ #appOpen{padding:3px 6px;gap:4px}
+ #appOpen svg{width:18px}
+ #phoneNav button{font-size:12px}
+ .timer select{max-width:80px}
+ .timer #start{padding-inline:4px}
+ .timer #reset{padding-inline:3px}
+ .group .five{gap:4px}
+}
+@media(max-height:460px) and (max-width:950px){
+ :root{--navSpace:calc(52px + env(safe-area-inset-bottom))}
+ #phoneNav button{flex-direction:row;min-height:44px;gap:6px}
+ #phoneNav svg{width:19px;height:19px}
+}
+@media(display-mode:standalone){body{overscroll-behavior-y:contain}}
+@media(hover:none){button:hover:not(:disabled){box-shadow:none}}
+@media print{#appOpen,#phoneNav,#appDialog{display:none!important}}
+
+</style></head>
+<body>
+<header class="mast"><div class="shell">
+<div class="brand"><svg viewBox="0 0 44 46" width="40" height="42" aria-hidden="true"><path d="M2 12Q4 1 22 1T42 12Q42 26 26 42Q22 46 18 42Q2 26 2 12" fill="#ac4524"/><g fill="none" stroke="#fff9ea"><circle cx="22" cy="17" r="9"/><circle cx="22" cy="17" r="6"/><path d="M3 15H41M3 17H41M4 19H40"/></g></svg><div>每日練習簿<small>30 日入門課程</small></div></div><nav id="courses" aria-label="選擇課程"><button id="gTab"><span aria-hidden="true">G</span>木結他</button><button id="jTab"><span lang="ja" aria-hidden="true">あ</span>日文</button></nav>
+<div class="headActions"><button id="how" class="edge">入門指南</button><button class="edge" id="mapBtn">30 日課表</button><button class="edge" id="toSongs">J-pop 歌單</button><button class="dark" id="toQuiz">去小測</button></div>
+<button type="button" id="appOpen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span><b id="appTitleShort">安裝</b><small id="appStatus">離線狀態</small></span></button></div></header>
+<div id="gView" class="layout shell">
+<aside id="road" aria-label="練習進度"><div class="stats"></div><nav aria-label="課表" id="map"></nav><p class="small muted">每格代表一日。完成實彈會有 ✓，通過小測會有一點橙色標記。</p><button class="edge" id="print">列印結他練習冊</button></aside>
+<main>
+<div class="overline"><span id="phase"></span><div class="arrows"><button id="prev" aria-label="上一日">←</button><button id="next" aria-label="下一日">→</button></div></div>
+<h1 id="title" tabindex="-1"></h1>
+<p id="subtitle"></p>
+<div id="warn" hidden role="status"></div>
+<div class="lesson">
+<section class="steps card">
+<div class="row"><h2>今日練習</h2><span class="small muted">實彈 15 分鐘</span></div>
+<div id="tasks"></div>
+<div class="timer"><select id="period" aria-label="揀計時嘅練習"><option value="0">調音</option><option value="1">拆動作</option><option value="2">跟拍</option><option value="3">自測</option></select><b id="clock">02:00</b><button id="start" class="edge">計時</button><button id="reset" title="重設計時" aria-label="重設計時">↺</button></div>
+</section>
+<section class="card grip"><div class="row"><h2>和弦指法</h2><button class="link" id="chordhelp">點睇圖？</button></div>
+<div id="chTabs"></div><div id="gripImg"></div><p id="fingers"></p><div class="row"><span id="from" class="small"></span><button class="edge" id="hear">▷ 聽和弦</button></div><p class="muted small">圓點內係指法，圖底係弦號。○ 空弦，× 唔彈。試聽用合成音。</p>
+</section>
+</div>
+<section id="studio" aria-label="跟拍練習">
+<div class="row stTop"><div><div class="eyebrow" id="mode"></div><h2 id="cue">跟拍練習</h2></div>
+<div class="tempo"><button id="slower" aria-label="慢兩拍">−</button><span><b id="bpm"></b> BPM</span><button id="faster" aria-label="快兩拍">+</button></div></div>
+<div id="staff"></div>
+<div id="pulse" aria-label="掃弦拍子"></div>
+<p id="point"></p>
+<div class="row controls"><button id="play">▶　開始跟拍</button><label><input id="easy" type="checkbox"> 只掃第 1 拍</label><label><input id="loop" type="checkbox"> 循環</label><button id="mute" aria-pressed="false">靜音</button></div>
+<div class="small sound">先數 4 拍再入。每格和弦彈 4 拍，掃弦格每格半拍。· 代表唔掃弦。節拍器只打拍，由你彈伴奏。</div>
+</section>
+<section class="note card"><strong>卡住嗰陣</strong><span id="tip"></span></section>
+<section class="card log"><div class="row"><h2>實彈記錄</h2><span id="logBpm" class="small muted"></span></div>
+<textarea id="notes" rows="2" maxlength="900" aria-label="今日練習筆記" placeholder="記低邊個轉位最順，或者邊條弦成日唔響⋯"></textarea>
+<div class="actions"><button id="mark" class="dark"></button><button id="export" class="edge">匯出全期記錄</button></div>
+<p class="muted small" id="saveHint">進度同筆記只留喺呢個瀏覽器。更換裝置、改檔名或清除資料前，記得匯出文字記錄。</p></section>
+<section class="card" id="songPanel" tabindex="-1"></section>
+<div id="gQuizSlot"><section class="card quick" id="quiz" tabindex="-1"><div class="row"><h2>每日小測</h2><span id="qStat" class="small"></span></div><div id="quizBody"></div></section></div>
+<footer><div id="closing"></div><button class="dark" id="goNext"></button></footer>
+</main></div>
+<div class="shell layout jp" id="jpView" hidden>
+<aside id="jpRoad"><div id="jpStats" class="stats"></div><nav id="jpMap" aria-label="日文課表"></nav><p class="muted small">✓ 表示練習完成。綠點代表小測過關。</p><button class="edge guideLink">睇五十音表</button></aside>
+<main>
+<div class="overline"><span id="jpPhase"></span><div class="arrows"><button id="jpPrev" aria-label="日文上一日">←</button><button id="jpNext" aria-label="日文下一日">→</button></div></div>
+<h1 id="jpTitle" tabindex="-1"></h1><p id="jpIntro"></p>
+<div id="jpWarning" class="note" role="status" hidden>瀏覽器未能儲存。離開前請匯出文字記錄。</div>
+<section class="card jpRead"><div class="row"><h2 id="jpReadTitle"></h2><button class="link guideLink" id="quickKana">五十音表</button><button class="edge" id="hideSounds" aria-pressed="false" hidden>遮住讀音</button></div>
+<div class="kanaJump" id="kanaJump" hidden><span>已經識讀平假名？</span><button class="link" id="skipKana">直接練濁音 →</button></div>
+<div id="jpSet" class="kanaSet"></div><div id="jpAudio" role="status"></div></section>
+<section class="card jpLearn"><div class="row"><h2>今日三個詞</h2><button class="edge" id="hideWord" aria-pressed="false">遮住解釋</button></div><div id="jpWords"></div>
+<div class="jpSentence" id="jpPhrase"></div></section>
+<section class="card jpSteps"><div class="row"><h2>開口練習</h2><span class="small muted">每日 15 分鐘</span></div><div id="jpTasks"></div><div class="row taskNote"><span class="small muted">每一步完成後都可以打勾。</span><button id="jpFinish" class="dark">完成今日練習</button></div></section>
+<section class="card dialogue" id="jpDialogue" hidden></section>
+<div id="jpQuizSlot"></div>
+<section class="card log"><div class="row"><h2>日文筆記</h2><button id="jpExport" class="edge">匯出記錄</button></div>
+<details id="oldNotes" hidden><summary>舊版五十音練習記錄</summary><p id="previousNotes"></p></details>
+<textarea id="jpNote" rows="2" maxlength="900" placeholder="寫低一個新詞，或者試寫一句日文⋯" aria-label="日文練習筆記"></textarea>
+<p id="jpNoteHint" class="muted small">筆記同進度會留喺呢個瀏覽器，木結他同日文分開記錄。</p></section>
+<footer><span id="jpClosing"></span><button id="nextJP" class="dark"></button></footer>
+</main>
+</div>
+
+<dialog id="modal" aria-labelledby="modalTitle"><div class="row dialogTitle"><h2 id="modalTitle"></h2><button class="edge" id="close">關閉</button></div><div id="modalBody"></div></dialog>
+<div role="status" id="toast"></div>
+<nav id="phoneNav" aria-label="練習捷徑">
+<button type="button" data-go="top"><svg viewBox="0 0 24 24"><path d="M4 5q4-2 8 1 4-3 8-1v14q-4-2-8 1-4-3-8-1zM12 6v14"/></svg><span>本課</span></button>
+<button type="button" data-go="practice"><svg class="gIcon" viewBox="0 0 24 24"><path d="M5 21l3-18h6l4 18zM11.5 17L20 4M6 17h11M14.5 7l3 2"/></svg><svg class="jIcon" viewBox="0 0 24 24"><path d="M4 4h16v12h-8l-5 4v-4H4zM8 8h8M8 12h4"/></svg><span>跟拍</span></button>
+<button type="button" data-go="ref"><svg class="gIcon" viewBox="0 0 24 24"><path d="M9 17V6l11-3v11M9 10l11-3"/><ellipse cx="6" cy="17" rx="3" ry="2.6"/><ellipse cx="17" cy="14" rx="3" ry="2.6"/></svg><svg class="jIcon" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>歌單</span></button>
+<button type="button" data-go="quiz"><svg viewBox="0 0 24 24"><path d="M8 5H5v16h14V5h-3M8 3h8v4H8zM8 13l3 3 5-5"/></svg><span>小測</span></button>
+<button type="button" data-go="map"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M7 3v4M17 3v4M7 14h1M12 14h1M7 17h1M12 17h1M17 14h1"/></svg><span>課表</span></button>
+</nav>
+<dialog id="appDialog" aria-labelledby="appTitle">
+<div class="row dialogTitle"><h2 id="appTitle">安裝每日練習簿</h2><button id="closeApp" class="edge">關閉</button></div>
+<div class="appCallout">
+<img width="62" height="62" src="./icons/app-192.png" alt="">
+<div><b id="cacheState" role="status">檢查緊離線版本…</b><p id="networkLabel" class="small"></p></div></div>
+<button class="dark" id="installAction" hidden>安裝到呢部裝置</button>
+<div id="installInfo">
+<h3>Android · Chrome</h3>
+<p>見到「安裝到呢部裝置」就撳入去。如果冇呢個掣，可以打開瀏覽器選單，揀「加到主畫面」或「安裝應用程式」。</p>
+<h3>iPhone · Safari</h3>
+<p>喺 Safari 打開呢頁，撳「分享」，再揀「加入主畫面」。見到「以網頁 App 開啟」時開啟佢，再撳「加入」。</p>
+</div>
+<h3>離線練習</h3>
+<p>第一次開啟要連線。見到「已可離線」之後，兩科課程、小測、節拍器同和弦示音都可以離線用。日文朗讀需要裝置內置日語語音。外部歌曲教學需要上網。</p>
+<h3>筆記同進度</h3>
+<p>只儲存喺目前瀏覽器或 App，唔會跨裝置同步。換裝置或清除資料前，可以喺各科匯出文字記錄。</p>
+</dialog>
+
+<div id="paper"></div>
+<script>
+const stages=[
+ ['逐條弦聽清楚','由一個手形開始。手指落得準，再試喺下一個第 1 拍轉和弦。','轉慢咗就每個和弦彈兩小節。放慢到可以一路數住拍，唔使急住追速度。'],
+ ['加 C，連住彈','由 Am 搬一隻手指去 C，再試每拍向下掃一次。','一轉 C 就停？先淨係練 Am 同 C，保留食指同中指，望住無名指落位。'],
+ ['用齊五個和弦','學 G 同 D。留意開始掃邊條弦，將四個和弦串成一圈。','轉位趕唔切，先每小節掃一次。搵出最慢嗰一對，抽出嚟來回練。'],
+ ['加入上掃','手腕擺動保持均勻。先試最後一下上掃，再試一小節兩下。','數「1 同 2 同 3 同 4 同」。遇到空格，手照擺，避開啲弦。'],
+ ['控制低音同輕重','聽清楚每個和弦嘅低音，再用大細聲分開兩段伴奏。','加低音會亂就先用普通下掃。企穩拍子先至加變化，每次只改一樣。'],
+ ['彈足十六小節','由四小節擴到八小節，再接兩段。練埋數拍起步、出錯接返同收尾。','畢業可以用最簡單掃法。聽返錄音，揀一樣想再練嘅細節。']
+];
+const shapes={
+ Em:['022000','023000','中指按第 5 弦第 2 格，無名指按第 4 弦第 2 格。','留意第 3 弦。無名指企直少少，畀條空弦出聲。'],
+ Am:['x02210','002310','中指按 4 弦 2 格，無名指按 3 弦 2 格，食指按 2 弦 1 格。','食指指尖彎起，唔好掂到最幼嗰條弦。'],
+ C:['x32010','032010','無名指按 5 弦 3 格，中指按 4 弦 2 格，食指按 2 弦 1 格。','由 Am 轉過嚟，只搬無名指。第 3 弦要留空。'],
+ G:['320003','210003','中指按 6 弦 3 格，食指按 5 弦 2 格，無名指按 1 弦 3 格。','先擺好粗弦嗰兩隻手指，再伸無名指去幼弦。'],
+ D:['xx0232','000132','食指按 3 弦 2 格，無名指按 2 弦 3 格，中指按 1 弦 2 格。','第 4 弦係空弦。掃弦由呢條起，避開最粗兩條。']
+};
+const rhythms={
+ a:['第一拍','↓·······','第 1 拍向下掃，數埋 2、3、4，畀啲弦繼續響。'],
+ b:['隔拍掃','↓···↓···','第 1、3 拍向下掃，第 2、4 拍俾個和弦延音。'],
+ c:['四下掃','↓·↓·↓·↓·','每一拍向下掃。手返上嚟嗰陣，輕輕避過啲弦。'],
+ d:['尾拍上掃','↓·↓·↓·↓↑','每拍下掃，數完 4 之後嗰個「同」輕輕上掃。'],
+ e:['兩下上掃','↓·↓↑↓·↓↑','每拍下掃，喺 2 同 4 之後嗰個「同」各加一下上掃。'],
+ f:['低音加掃弦','低·↓·低·↓·','第 1、3 拍單撥最低音弦，第 2、4 拍輕掃其餘弦。']
+};
+const A='Em Am C G', B='G D Em C', end='G D C G';
+const days=[
+ ['彈清楚第一個 Em',50,'Em','a','按好 Em，由第 6 弦逐條撥到第 1 弦。邊條啞，就淨係調整掂到佢嗰隻手指。','每小節淨掃第 1 拍。第 2、3 拍聽餘音，第 4 拍放鬆再按。每做 4 次，逐弦聽一次。','放手再按 3 次。每次逐條撥，試吓連續 2 次都聽到 6 條弦。','聽唔清就將指尖移近靠琴身嗰條品線，留少少距離。'],
+ ['Am 由第 5 弦起',50,'Am','a','對住圖砌好 Am。由第 5 弦逐條撥落去，特別聽第 1 弦。放低隻手，再試 4 次。','掃弦隻手先掂第 5 弦，數到 1 先掃。第 4 拍預備下一次。每 4 小節停低一次檢查。','試掃 5 次，最少 4 次避開第 6 弦，最幼嗰條都有聲。','掃弦前可以用撥片輕輕靠住第 5 弦，記住起點。'],
+ ['兩隻手指一齊搬',50,'Em Em Am Am','a','Em 嘅中指同無名指保持並排，各移向幼弦一條，再加食指就係 Am。唔掃弦來回做 6 次。','每個和弦留兩小節。第二小節數到 3 就望住落點，4 搬手指，下一個 1 掃落去。','做兩圈共 8 小節。連埋第二圈開頭，試吓 3 次轉位都準時。','由 Am 返 Em，先提起食指，其餘兩指一齊搬向粗弦。'],
+ ['留一拍畀自己轉位',50,'Em Am','b','用手輕掂住弦，唔使按實。數 1、2、3、4，淨係 1 同 3 掃，聽兩下距離係咪一樣。','每小節一個和弦。第 3 拍掃完就望下一個手形，第 4 拍轉，下一個 1 照掃。','連彈 4 小節，數到 4 冇拖長，下一個 1 冇遲。','先減到每小節掃一下。轉順後先加返第 3 拍。'],
+ ['第一次唔停手',50,'Em Am','b','計 1 分鐘內 Em 同 Am 互轉幾多次，每轉一次掃一下，響得清楚先計。停低，揀最差嗰個方向慢做 5 次，再試 1 分鐘。','兩小節一圈，連彈 4 圈。第一輪望指板，第二輪每次轉之前講出下一個和弦名。','連彈 8 小節，試吓 8 個第 1 拍有 6 個準時又清楚。記低結果。','冇達標就重做第 3 日嘅兩小節版本。唔使由頭開始。'],
+ ['Am 變 C，只郁一指',50,'Am C','a','按住 Am，食指同中指留低。無名指由 3 弦 2 格搬到 5 弦 3 格。撥第 3 弦確認冇掂住。','每個第 1 拍掃一次，兩個都由第 5 弦起。第 2、3 拍聽，第 4 拍只搬無名指。','來回轉 5 次，最少 4 次兩隻留低嘅手指都冇離弦。','C 有雜聲就獨立撥第 5、4、3 弦，逐條排查。'],
+ ['聽清楚 C 同 Am',52,'C Am','b','按 C，先彈第 5 弦，再掃成個和弦。換 Am 重做。比較同一條弦按住同放開嘅聲。','數 1、3 各掃一下。每圈第一下細聲啲，聽清楚 C 轉 Am 低音點樣變。','連彈 4 圈，最少 3 圈兩個低音都有分別，冇掃到第 6 弦。','如果聽唔出，單撥第 5 弦，輪流彈第 3 格同空弦。'],
+ ['每一拍都向下掃',50,'Em Am','c','用手輕掂住弦，右手每拍向下掃，返上嚟唔掂弦。連續做 16 拍，聽吓有冇忽快忽慢。','先用 Em 掃 4 小節，再交替 Em 同 Am。第 4 拍一掃完就轉，下一個 1 唔等手。','連彈 4 小節，數足 16 下。即使有啞音，都繼續數拍。','轉慢咗可以第 4 拍先空揮，用多一拍準備。'],
+ ['由 C 直接返 Em',50,'C Em','b','由 C 提起食指，中指移去第 5 弦第 2 格，無名指落第 4 弦第 2 格。兩個方向各試 5 次。','第 1、3 拍掃弦。轉 C 就由第 5 弦起，轉 Em 就由第 6 弦起。一路掃一路講「五、六」。','試 6 次轉位，最少 5 次起手弦正確。','先集中掃弦隻手，唔按和弦都可以練由第 5 或第 6 弦起。'],
+ ['三個和弦串成一圈',52,'Em Am C Em','c','分開練 Em 去 Am、Am 去 C、C 返 Em。每對做 4 次，最慢嗰對做多 4 次。','每個和弦掃 4 下。第 4 小節同下一圈開頭都係 Em，手形唔使變，照數新一小節。','連彈兩圈共 8 小節，最少 6 個第 1 拍準時，冇停低重頭彈。','太忙就改為掃第 1、3 拍。留意邊個轉位最想停手。'],
+ ['伸開手指按 G',50,'G','a','先按好粗弦上嘅中指同食指，單撥第 6、5 弦。再加無名指去第 1 弦第 3 格。','每次掃完聽第 1 弦有冇響，再逐條聽第 4、3、2 弦。每 4 次放鬆手重新按。','放開再按 G 共 3 次，最少 2 次聽清晒 6 條弦。','拇指放鬆，試吓郁一郁手肘，畀無名指多啲空間。'],
+ ['G 接返 Em',52,'G Em','b','先按 G，望住第 5 弦第 2 格。轉 Em 時，由中指接替食指按呢個位，無名指落第 4 弦。','兩個和弦都由第 6 弦起。先掃 1、3，再試唔望掃弦隻手，集中望住指板。','連彈 4 圈，最少 3 次由 Em 返 G 都聽到清楚嘅第 1 弦。','手指離弦越遠，返去越慢。試吓只提起少少。'],
+ ['D 只掃四條弦',50,'D','a','按圖用三隻手指砌出三角形。由第 4 弦掃落去，再由第 1 弦逐條撥返上去。','掃之前先搵到第 4 弦。數 1 掃，2 至 4 聽，隔一小節就放手重砌。','試 5 次，最少 4 次避開最粗兩條弦，第 1 弦仍然清楚。','如果第 1 弦啞，望吓無名指側邊有冇掂到佢。'],
+ ['由六條收窄到四條',50,'G D','b','G 轉 D，無名指由第 1 弦第 3 格搬去第 2 弦同一格。用佢帶路，再擺其餘兩指。','先只撥兩個起手音，G 彈 6、D 彈 4。跟住第 1、3 拍改為掃弦。','連續 6 次轉位，最少 5 次掃啱起手弦，數拍唔斷。','未按好就先練掃弦幅度。由 6 縮到 4，再放返去 6。'],
+ ['第一個四和弦循環',50,B,'b','抽 D 轉 Em、C 轉 G。D 轉 Em 時，中指去第 5 弦，無名指去第 4 弦。C 轉 G 先放好粗弦兩指。','先講出每個起手弦「6、4、6、5」，再每格一小節。第 3 拍掃完就望下一格。','彈兩圈共 8 小節。試吓有 6 個第 1 拍準時，兩次 D 都避開粗弦。','如果最後嘅 C 接唔到 G，淨係抽呢兩格重複 1 分鐘。'],
+ ['手腕學識來回擺',54,'Em Am','c','數「1 同 2 同 3 同 4 同」。每個數字向下，每個「同」向上。上行時先唔掂弦。','一個和弦留四拍。每一下下掃都有聲，每一下上行都掠過，試吓令八個動作一樣長。','連彈 4 小節，手郁 32 下，只聽到 16 下掃弦。','如果手腕越嚟越緊，放低撥片，先用手指喺空中細細幅擺。'],
+ ['第一次輕輕上掃',50,'Em','d','按住 Em，向下掃一次，再由幼弦輕輕向上帶過兩三條弦，唔使掃晒六條。','數「1 同 2 同 3 同 4 同」。前面三個「同」掠過，最後一個「同」先掃出聲。','彈 4 小節。每小節聽到 5 下，最後嗰下係輕嘅上掃。','試吓縮短伸出嚟嘅撥片尖，減少勾住弦嘅機會。'],
+ ['第二拍都加上掃',50,'Am','e','先用手輕掂弦。循環數「1 同 2 同」，只喺 2 後面向上掃出聲。照樣套落 3 同 4 同。','用 Am 重複，全程保持手腕擺動。聽吓第 2 同第 4 拍後面，係咪各有一下較輕嘅上掃。','連彈 4 小節，每小節有 4 下向下、2 下向上。','上掃太大聲就掂少一兩條弦。唔好為咗加一句上掃而加快。'],
+ ['上掃之後即刻轉',48,'Am C','e','按 Am，重複數「4 同 1」。4 向下、「同」向上，跟住無名指去 C，1 向下掃。反方向再做。','Am、C 每小節交替。先輕輕掃幼弦，聽住下一個 1。連續轉到兩次先加快少少。','連彈 4 小節，最少 3 次轉位準時，冇吞咗前面嘅上掃。','一加上掃就停頓，可暫時掠過最後一個「同」，等轉位穩先加返。'],
+ ['第一次彈 A 段',50,A,'e','逐對練 Em 去 Am、Am 去 C、C 去 G。最後試 G 接返 Em。每對做 3 次，先用下掃。','四格一行，彈兩行就係完整 A 段。先全用下掃，再試每個和弦加兩下上掃。','連彈 8 小節，每小節都數足四拍，至少 6 個第 1 拍乾淨。','如果一轉 G 就斷拍，今日先用四下掃。記低最易斷拍嗰一格。'],
+ ['搵到每個和弦嘅低音',52,A,'f','每個和弦先單撥最粗嗰條可彈嘅弦。Em、Am、C、G 依次係 6、5、5、6 弦。','第 1、3 拍只撥低音，第 2、4 拍輕掃其餘弦。慢慢聽出低、高、低、高嘅分別。','彈兩圈，8 個第 1 拍之中，試吓有 7 個低音正確。','低音聽唔清楚，就將其餘弦掃細聲一半。'],
+ ['低音跳去第 4 弦',50,B,'f','跟住 G、D、Em、C 嘅手形單撥低音，弦號係 6、4、6、5。先撥到連續兩圈唔錯。','試加返第 2、4 拍輕掃。輪到 D，低音撥第 4 弦，之後輕掃第 3 至 1 弦。','彈兩圈，兩次 D 嘅低音都落第 4 弦，冇多撥第 5 弦。','唔好靠掃大力啲搵低音。望住音孔附近，第 4 弦先落手。'],
+ ['同一行彈出兩種力度',54,A,'c','按 Em，每小節 4 下。第一小節只掃幼弦兩三條，第二小節掃闊啲，兩次都用同一速度。','先用細聲彈一圈，再用飽滿啲嘅聲彈一圈。錄低呢 8 小節，聽吓大聲嗰圈有冇快咗。','唔睇畫面聽返，分得出邊圈較大聲，兩圈都係 16 拍。','想大聲啲可以擴闊掃弦幅度，唔使捏緊撥片。'],
+ ['將重音放喺 2 同 4',54,B,'e','先拍手數四拍，2、4 拍得重少少。返到結他試一次，淨係第 2、4 拍下掃較突出。','數字向下掃，2 同 4 後面加輕上掃。試聽兩下重音好似小鼓咁托住個拍子。','彈 4 小節，應該聽到 8 個重音。轉到 D 都唔好加速。','如果重音變咗上掃，先用四下掃拍穩 2 同 4。'],
+ ['B 段有兩個結尾',52,B+' '+end,'e','先練 D 直接轉 C。食指去第 2 弦第 1 格，中指落第 4 弦，無名指去第 5 弦。反覆做 6 次。','頭四格係 G、D、Em、C，後四格係 G、D、C、G。先講出每行最後兩格，再跟拍連彈。','彈 8 小節，第 3 格係 Em，第 7 格係 C，最尾落 G。','兩行開頭一樣。數到第二次 D，就細聲提自己「C、G」。'],
+
+['A 段細聲彈兩行',54,A+' '+A,'c','先口講 Em、Am、C、G 兩次。抽出第 4 至 5 小節 G 返 Em，細聲掃住來回轉。','數四拍先開始。兩行都用四下掃，音量細啲。第 8 小節掃完 G 之後繼續喺心入面數。','唔睇和弦名彈第二行。兩行都各有 16 拍，冇漏第四拍。','記唔住成行就先背頭兩格，再背尾兩格。'],
+ ['B 段彈出層次',54,B+' '+end,'e','用 G 練四拍，由細聲轉飽滿。再做 D 去 Em 同 D 去 C 各 4 次，分清兩個出口。','前後兩行都加上掃。數到第 8 小節，G 只掃第一下，留到數完 4，用掃弦手輕貼弦止音。','試兩次 8 小節。兩次最後個 G 都停得齊，冇加多一下。','尾音放到數完 4 先收。撥片先離開弦，等手掌輕輕落去。'],
+ ['兩段之間唔停拍',52,A+' '+B,'m','今次抽 A 段尾一行接 B 段頭一行。第 4、5 格都係 G，手形保持，只換掃法同力度。','頭 4 格細聲四下掃，後 4 格加上掃。第 4 格數到 4 嗰陣，細聲講「轉」，下一個 1 加大聲。','連試兩次，兩個 G 合共 8 拍，第二個 G 聽到上掃。','先用同一掃法彈晒 8 格，淨係改力度。唔再甩拍先加上掃。'],
+ ['完整綵排，練習接返',52,[A,A,B,end].join(' '),'m','逐行讀出四個和弦。抽第 8 至 9 格同第 14 至 16 格各做 3 次，練轉段同收尾。','完整彈一次。第二次特登喺第 6 小節停掃，繼續數四拍，到第 7 小節嘅 C 準時接返。','再完整彈一次。記低甩拍位置，同埋可唔可以喺下一格接返。','失手就望下一格，口繼續數。唔好將漏咗嗰幾下塞返入去。'],
+ ['錄低你嘅十六小節',56,[A,A,B,end].join(' '),'m','揀一個舒服速度，試一次開頭、一次轉段、一次尾音。講出第 9 格同第 16 格嘅和弦名。','用手機錄音。數四拍先彈，A 段細聲，B 段飽滿。最後 G 響足四拍再收。聽返一次，只揀一點再執。','完整彈足 16 小節。聽返拍子有冇斷、兩段有冇分別、尾音有冇留足。記低下次想改善嘅一項。','全程每格只掃第 1 拍都得。比較第 5 日嘅記錄，再決定下一次加速度定加掃法。']
+].map(([title,bpm,seq,rhythm,drill,play,test,tip],i)=>({title,bpm,bars:seq.split(' '),rhythm,drill,play,test,tip,n:i+1,phase:Math.floor(i/5)}));
+const guide=[
+ ['開始前，先調音','用夾式調音器或者手機調音器，揀標準調音。由最粗嘅第 6 弦到最幼嘅第 1 弦，逐條撥空弦，對準 E₂、A₂、D₃、G₃、B₃、E₄。每次郁少少弦鈕，撥多次確認。'],
+ ['點樣睇指法圖','想像琴頭向上。圖左邊係第 6 弦，右邊係第 1 弦。由上而下係第 1、2、3 格。○ 即係唔按但要彈，× 即係避開。圓點入面嘅 1、2、3、4 代表食指、中指、無名指、尾指。'],
+ ['第一下點落手','坐穩，琴身靠近自己，肩膊放鬆。按弦手用指尖落喺靠琴身嗰條金屬品線旁邊，唔好壓正線。用拇指同食指輕夾撥片，露少少尖，喺音孔附近由粗弦掃向幼弦。手痛就停低休息。'],
+ ['點樣跟拍','全程用四四拍，和弦譜每格一小節，數四拍。BPM 係每分鐘幾多拍，60 即係每秒一拍。每拍中間加個「同」，變成八個等長位置。↓ 由粗向幼，↑ 由幼向粗，· 手照郁但唔掂弦，低 係單撥最低音。'],
+ ['今日未順，聽日點算？','先減 5 至 10 BPM，每小節只掃第 1 拍。連續兩圈唔斷拍，先加返原本掃法，之後先加速。卡住同一對和弦就重溫嗰一日。漏咗一日，下一次接住練就得。']
+];
+const setup='逐條空弦調音，由粗到幼 E A D G B E。坐穩，放鬆肩膊同手腕，試彈今日第一個和弦。';
+function pattern(d,i){
+ if((d.n===27||d.n>=29)&&i===d.bars.length-1)return 'a';
+ return d.rhythm==='m'?(i<(d.n===28?4:8)?'c':'e'):d.rhythm
+}
+const starts=c=>5-shapes[c][0].lastIndexOf('x');
+
+const $=id=>document.getElementById(id);
+const num=x=>String(x).padStart(2,'0');
+function diagram(c){
+ const [frets,digits,desc]=shapes[c]||extra[c],rows=frets.includes('4')?4:3,bottom=25+27*rows;
+ const line=(x,y,a,b,w)=>'<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="#345049" stroke-width="'+w+'"/>';
+ let grid='',pins='';
+ for(let i=0;i<6;i++){
+  const x=15+i*22,f=frets[i];
+  grid+=line(x,25,x,bottom,1.75-i*.18);
+  if(f==='0')pins+='<circle cx="'+x+'" cy="12" r="5" stroke="#163e36" stroke-width="1.8" fill="none"/>';
+  else if(f==='x')pins+=line(x-5,7,x+5,17,2)+line(x-5,17,x+5,7,2);
+  else {const y=11.5+27*Number(f); pins+='<circle cx="'+x+'" cy="'+y+'" r="10" fill="#a74223"/><text x="'+x+'" y="'+(y+4.5)+'" fill="white" font-size="13" font-weight="bold">'+digits[i]+'</text>'}
+  pins+='<text x="'+x+'" y="'+(bottom+16)+'" fill="#48675e" font-size="12">'+(6-i)+'</text>'
+ }
+ for(let j=0;j<=rows;j++)grid+=line(14,25+27*j,126,25+27*j,j?1.2:4);
+ return '<svg class="fingering" viewBox="0 0 140 '+(bottom+22)+'" role="img" aria-label="'+desc+' 由第 '+(5-frets.lastIndexOf('x'))+' 弦起。" font-family="Arial, sans-serif" text-anchor="middle">'+grid+pins+'</svg>'
+}
+const key='daily-practice-30.guitar.v1';
+let db={day:1,records:{}},storage=true;
+try{const old=JSON.parse(localStorage.getItem(key));if(old&&days[old.day-1]&&old.records)db=old}catch{storage=false}
+let current,rec,grip,toastId;
+const tasks=['調音','拆動作','跟拍','自測'],mins=[2,4,6,3];
+function toast(msg){$('toast').textContent=msg;clearTimeout(toastId);toastId=setTimeout(()=>$('toast').textContent='',3800)}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(db))}catch{storage=false}
+ if(!storage){$('warn').hidden=false;$('warn').textContent='呢個瀏覽器未能儲存進度，關閉前請匯出記錄。';$('saveHint').textContent='暫時只記錄到今次練習。'}
+}
+function stats(){
+ const r=Object.values(db.records),p=r.filter(x=>x.played).length,q=r.filter(x=>x.passed).length;
+ return '<div class="summary">實彈 <b>'+p+'</b> / 30<span>小測 '+q+' / 30</span></div><div class="track"><i style="width:'+p/30*100+'%"></i></div>'
+}
+function mapHTML(){
+ return stages.map(([name],i)=>'<div class="group"><h3><span>'+num(i+1)+'</span>'+name+'</h3><div class="five">'+days.slice(5*i,5*i+5).map(d=>{
+ const r=db.records[d.n]||{},active=current.n===d.n;
+ const msg='第 '+d.n+' 日　'+d.title+(r.played?'，已實彈':'')+(r.passed?'，已通過小測':'');
+ return '<button data-day="'+d.n+'" aria-label="'+msg+'" title="'+msg+'" '+(active?'aria-current="step"':'')+' class="'+(active?'today ':'')+(r.played?'played ':'')+(r.passed?'passed':'')+'">'+d.n+'</button>'
+ }).join('')+'</div></div>').join('')
+}
+function progress(){
+ save();
+ document.querySelector('#road .stats').innerHTML=stats();
+ $('map').innerHTML=mapHTML();
+ $('logBpm').textContent=rec.played?'已練習 · '+rec.doneBpm+' BPM':'按實際表現記錄';
+ $('mark').textContent=rec.played?'✓ 已練習　取消標記':'✓ 記低今日已練習';
+ $('mark').setAttribute('aria-pressed',String(!!rec.played));
+ const solved=rec.quiz?.solved?.length||0;
+ $('qStat').textContent=rec.passed?'✓ 已過關':solved+' / 3 題';
+ $('toQuiz').textContent=rec.passed?'重溫小測':'小測 '+solved+'/3';
+ $('closing').textContent=rec.played&&rec.passed?'實彈同小測都完成咗。':rec.played?'已記低實彈，仲可以做小測。':rec.passed?'小測過關，記得試埋實彈。':'小測同實彈可以分開完成。'
+}
+function showGrip(c){
+ grip=c;
+ for(const b of $('chTabs').children)b.setAttribute('aria-pressed',String(b.dataset.name===c));
+ $('gripImg').innerHTML=diagram(c);
+ $('fingers').textContent=shapes[c][2];
+ $('from').textContent='由第 '+starts(c)+' 弦起';
+ $('hear').setAttribute('aria-label','試聽 '+c+' 合成和弦')
+}
+function openPanel(mode){
+ const isMap=mode==='map';
+ $('modalTitle').textContent=isMap?'30 日課表':'第一堂之前';
+ $('modalBody').innerHTML=isMap?'<div class="stats">'+stats()+'</div>'+mapHTML()+'<p>✓ 代表實彈，橙點代表小測過關。</p>':
+ guide.map(([title,txt],i)=>'<h3 id="help'+i+'">'+title+'</h3><p>'+txt+'</p>').join('')+'<h3>五個常用和弦</h3>'+Object.entries(shapes).map(([c,s])=>'<div class="howChord">'+diagram(c)+'<div><b>'+c+'　由第 '+starts(c)+' 弦起</b><p>'+s[3]+'</p></div></div>').join('');
+ $('modal').showModal();$('modal').scrollTop=mode==='grip'?$('help1').offsetTop-84:0
+}
+function changeDay(n,first=false){
+ if(n<1||n>30)return;
+ stopBeat();if($('modal').open)$('modal').close();
+ current=days[n-1];db.day=n;rec=db.records[n]??={};rec.bpm??=current.bpm;
+ $('phase').textContent='第 '+num(n)+' 日　/　'+stages[current.phase][0];
+ $('title').textContent=current.title;
+ $('subtitle').textContent=stages[current.phase][1];
+ $('tasks').innerHTML=[setup,current.drill,current.play,current.test].map((txt,i)=>'<div class="task"><div><b>'+tasks[i]+'</b><div class="min">'+mins[i]+' 分鐘</div></div><p>'+txt+'</p></div>').join('');
+ $('chTabs').innerHTML=Array.from(new Set(current.bars)).map(c=>'<button data-name="'+c+'">'+c+'</button>').join('');
+ showGrip(current.bars[0]);
+ $('tip').textContent=current.tip;
+ $('period').value='0';resetTimer();
+ $('prev').disabled=n===1;$('next').disabled=n===30;
+ $('goNext').textContent=n===30?'回顧全期':'第 '+(n+1)+' 日 →';
+ $('notes').value=rec.note||'';
+ $('loop').checked=n<27||n===28;$('easy').checked=false;
+ $('staff').style.gridTemplateColumns='repeat('+Math.min(current.bars.length,4)+', 1fr)';
+ $('staff').innerHTML=current.bars.map((c,k)=>'<div class="bar"><small>'+num(k+1)+'</small>'+c+'</div>').join('');
+ tempo(0);paintBar(0,-1);progress();mountQuiz(current,rec,progress);
+ songMode='picks';customChords=null;songPanel()
+ if(!first){$('title').focus({preventScroll:true});window.scrollTo(0,0)}
+}
+function goMap(e){const b=e.target.closest('[data-day]');if(b)changeDay(+b.dataset.day)}
+$('map').onclick=goMap;$('modalBody').onclick=goMap;
+$('how').onclick=()=>openPanel('help');$('mapBtn').onclick=()=>openPanel('map');
+$('close').onclick=()=>$('modal').close();$('chordhelp').onclick=()=>openPanel('grip');
+$('chTabs').onclick=e=>{if(e.target.dataset.name)showGrip(e.target.dataset.name)};
+$('prev').onclick=()=>changeDay(current.n-1);$('next').onclick=()=>changeDay(current.n+1);
+$('goNext').onclick=()=>current.n===30?openPanel('map'):changeDay(current.n+1);
+$('toQuiz').onclick=()=>{if(!jactive)stopBeat();$('quiz').focus({preventScroll:true});$('quiz').scrollIntoView({block:'start'})};
+$('mark').onclick=()=>{rec.played=!rec.played;if(rec.played)rec.doneBpm=rec.bpm;progress()};
+$('notes').oninput=()=>{rec.note=$('notes').value;save()};
+$('print').onclick=()=>{stopBeat();window.print()};
+$('export').onclick=()=>{
+ const report=days.map(d=>{const r=db.records[d.n]||{};return ['第 '+d.n+' 日　'+d.title,r.played?'已練習 '+r.doneBpm+' BPM':'未標記實彈',r.passed?'小測過關':'小測 '+(r.quiz?.solved?.length||0)+'/3',r.note||''].join('\n')}).join('\n\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF木結他入門 · 30 日練習記錄\n\n'+report],{type:'text/plain;charset=utf-8'}));a.download='木結他練習記錄.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1200)
+};
+let timer,until,remaining;
+function clockText(){const sec=Math.ceil(remaining/1000);$('clock').textContent=num(Math.floor(sec/60))+':'+num(sec%60)}
+function resetTimer(){clearInterval(timer);timer=null;remaining=mins[+$('period').value]*60000;clockText();$('start').textContent='計時'}
+$('reset').onclick=resetTimer;$('period').onchange=resetTimer;
+$('start').onclick=()=>{
+ if(timer){clearInterval(timer);timer=null;$('start').textContent='繼續';return}
+ if(remaining<=0)resetTimer();
+ until=Date.now()+remaining;$('start').textContent='暫停';
+ timer=setInterval(()=>{remaining=Math.max(0,until-Date.now());clockText();if(!remaining){
+ clearInterval(timer);timer=null;$('start').textContent='再計';stopBeat();toast(tasks[+$('period').value]+'時間到，可以揀下一項。')
+ }},160)
+};
+
+let context=null,muted=false,playing=false,tick=null,generation=0,lastBar=0,runBar=-1,runStep=0,markTime;
+async function unlock(){
+ try{if(!context)context=new (window.AudioContext||window.webkitAudioContext)();if(context.state==='suspended')await context.resume();return context.state==='running'}catch{return false}
+}
+function sound(f,t,length,level,pluck=false){
+ const osc=context.createOscillator(),g=context.createGain();
+ osc.type=pluck?'triangle':'sine';osc.frequency.value=f;
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(level,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+length);
+ osc.connect(g);g.connect(context.destination);osc.start(t);osc.stop(t+length+.015)
+}
+$('hear').onclick=async()=>{
+ stopBeat();if(!await unlock()){toast('瀏覽器未能播放示音。');return}
+ const t=context.currentTime+.02;
+ Array.from(shapes[grip][0]).forEach((n,i)=>{if(n==='x')return;
+ const freq=440*2**(([40,45,50,55,59,64][i]+Number(n)-69)/12);
+ sound(freq,t+i*.065,2.35,.09,true);sound(freq*2,t+i*.065,.85,.021)
+ })
+};
+function tempo(shift){
+ rec.bpm=Math.min(110,Math.max(32,rec.bpm+shift));
+ $('bpm').textContent=rec.bpm;$('slower').disabled=rec.bpm<=32;$('faster').disabled=rec.bpm>=110;
+ if(shift)save()
+}
+$('slower').onclick=()=>tempo(-2);$('faster').onclick=()=>tempo(2);
+$('mute').onclick=async()=>{muted=!muted;$('mute').setAttribute('aria-pressed',String(muted));$('mute').textContent=muted?'開聲':'靜音';if(!muted&&playing&&!await unlock())toast('暫時未能播放聲音，請跟畫面數拍。')};
+function paintBar(index,pos){
+ lastBar=index;
+ const countIn=index<0,i=Math.max(0,index),ch=current.bars[i];
+ const [label,pat,desc]=rhythms[$('easy').checked?'a':pattern(current,i)];
+ $('mode').textContent=countIn?'預備 · 數四拍':(playing?'第 '+(i+1)+' / '+current.bars.length+' 小節':'跟拍練習')+'　·　'+label;
+ $('cue').textContent=countIn?'數完就彈 '+ch:ch+(current.bars.length>1?(i+1<current.bars.length?'　→　'+current.bars[i+1]:$('loop').checked?'　→　'+current.bars[0]:'　收尾'):'　·　由第 '+starts(ch)+' 弦起');
+ Array.from($('staff').children).forEach((el,k)=>el.classList.toggle('here',k===index));
+ $('pulse').innerHTML=Array.from(pat).map((x,j)=>'<span class="'+(pos===j?'strike':'')+'"><small>'+(j%2?'同':j/2+1)+'</small><b>'+(countIn?'·':x)+'</b></span>').join('');
+ $('point').textContent=countIn?'跟住數字數四拍，暫時唔使彈。':desc;
+ if(playing&&!countIn&&grip!==ch&&pos===0)showGrip(ch)
+}
+function stopBeat(finished=false){
+ playing=false;generation++;clearInterval(tick);tick=null;
+ $('play').textContent='▶　開始跟拍';$('play').setAttribute('aria-pressed','false');
+ if(current){paintBar(0,-1);if(finished){$('mode').textContent='已彈完一輪';toast('一輪完結，休息一陣再試。')}}
+}
+function schedule(){
+ const now=performance.now();
+ if(!playing||now<markTime-48)return;
+ if(now-markTime>130)markTime=now;
+ const serial=generation,bar=runBar,beat=runStep,delay=Math.max(0,markTime-now);
+ if(bar>=current.bars.length){
+ if(!$('loop').checked){clearInterval(tick);setTimeout(()=>{if(generation===serial)stopBeat(true)},delay);return}
+ runBar=0;schedule();return
+ }
+ if(beat%2===0&&!muted&&context?.state==='running')sound(beat===0?1250:830,context.currentTime+delay/1000,.052,.14);
+ setTimeout(()=>{if(generation===serial)paintBar(bar,beat)},delay);
+ markTime+=30000/rec.bpm;
+ if(++runStep===8){runStep=0;runBar++}
+}
+$('easy').onchange=$('loop').onchange=()=>paintBar(playing?lastBar:0,-1);
+$('play').onclick=async()=>{
+ if(playing){stopBeat();return}
+ playing=true;const serial=++generation;
+ $('play').textContent='■　停止跟拍';$('play').setAttribute('aria-pressed','true');
+ if(!muted&&!await unlock())toast('暫時未能播放聲音，請跟畫面數拍。');
+ if(serial!==generation)return;
+ runBar=-1;runStep=0;markTime=performance.now()+95;
+ tick=setInterval(schedule,18);
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)stopBeat()});
+window.addEventListener('pagehide',()=>{if(playing)stopBeat()});
+
+;(() => {
+  'use strict';
+
+  const choose = (ask, right, alt, other, why, chart = '') =>
+    ({kind:'choice', ask, answers:[right], options:[right, alt, other], why, chart});
+  const recognise = (name, alt, other, why) =>
+    choose('睇呢個指法，彈出嚟係邊個和弦？', name, alt, other, why, name);
+  const start = name => {
+    const n = starts(name);
+    const label = s => '第 ' + s + ' 弦';
+    return choose('彈 ' + name + '，向下掃要由邊條弦開始？',label(n),...[4,5,6].filter(s=>s!==n).map(label),
+      ['圖上最粗兩條弦有 ×，由第 4 弦嘅空弦起手。','避開最粗嗰條弦，由第 5 弦開始向下掃。','六條弦都要出聲，由最粗嘅第 6 弦開始掃。'][n-4],name);
+  };
+  const beats = (ask, answers, why) => ({kind:'beat', ask, answers, why});
+  const rhythm = (id, symbol='↓') => {
+    const [title, cells, why] = rhythms[id];
+    const action = {'↓':'向下掃','↑':'向上掃','低':'單撥低音'}[symbol];
+    return beats('「' + title + '」喺邊啲位置要' + action + '？', [...cells].flatMap((s,i)=>s===symbol?[i]:[]), why);
+  };
+  const order = (ask, seq, why) => ({kind:'tile', ask, answers:seq.split(' '), why});
+  const rowA = () => order('砌返 A 段其中一行嘅四個和弦。','Em Am C G','A 段兩行都由 Em 開始，經過 Am 同 C，最後落 G。');
+  const rowB = () => order('砌返 B 段頭一行嘅四個和弦。','G D Em C','先彈 G、D，第一行去 Em，然後先至轉 C。');
+  const closing = () => order('砌返 B 段最後四小節。','G D C G','第二行都由 G、D 開始，之後直接去 C，最後返 G。');
+  const em = () => recognise('Em','Am','C','第 5、4 弦都按第 2 格，其餘四條係空弦。');
+  const am = () => recognise('Am','Em','C','睇吓第 3 弦第 2 格嗰隻無名指，同埋第 2 弦第 1 格嘅食指。');
+  const cMajor = () => recognise('C','Am','G','第 5 弦按第 3 格，第 3 弦留空。呢兩點可以幫你分清 C 同 Am。');
+  const gMajor = () => recognise('G','C','D','最粗同最幼兩條弦都按第 3 格，中間三條空弦連住。');
+  const dMajor = () => recognise('D','G','Am','最粗兩條弦唔彈，三隻手指喺最幼三條弦上面排成三角形。');
+
+  const sets = [
+    // 01–05
+    [choose('按 Em 時，中指同無名指都按第幾格？','第 2 格','第 1 格','第 3 格','中指按第 5 弦，無名指按第 4 弦，兩隻指尖都落喺第 2 格。','Em'),
+      start('Em'), rhythm('a')],
+    [choose('按 Am 時，最幼嗰條弦冇聲。先檢查邊度？','食指有冇掂住第 1 弦','第 6 弦有冇按實','中指有冇按住第 1 弦','第 1 弦要留空。試吓將按住第 2 弦嘅食指彎起少少。','Am'),
+      start('Am'), choose('指法圖上面嘅 ○ 代表咩？','空弦照彈','完全唔彈','用拇指按','○ 係唔按都要彈嘅空弦，× 先係唔彈。')],
+    [choose('由 Em 去 Am，邊兩隻手指可以並排一齊搬？','中指同無名指','食指同中指','無名指同尾指','中指同無名指一齊移向幼弦一條，再加食指就係 Am。'),
+      order('由 Em 起步，每個和弦留兩小節。砌返今日一圈嘅次序。','Em Em Am Am','兩格 Em 之後先轉 Am，再留兩格。每格數四拍。'), am()],
+    [rhythm('b'), choose('今日掃完第 3 拍，幾時搬手指最啱？','第 4 拍','下一小節第 2 拍','等下一個 1 掃完','第 4 拍唔掃，可以預備好新手形，趕上下一個 1。'), em()],
+    [choose('Em、Am 各一小節，彈四圈有幾多個第 1 拍？','8 個','4 個','16 個','每圈兩小節，每小節得一個第 1 拍。兩個乘四圈就係八個。'),
+      rhythm('b'), choose('轉位成日慢一拍，可以先點練？','每個和弦留兩小節','每個和弦只留一拍','跳過第 4 拍','先增加預備時間，保持每小節四拍，再慢慢縮短轉位時間。')],
+    // 06–10
+    [choose('由 Am 轉去 C，只需要搬邊隻手指？','無名指','食指','中指','無名指由第 3 弦第 2 格搬去第 5 弦第 3 格。食指同中指留低。'),
+      cMajor(), choose('Am 轉 C 之後，邊條弦由按住變成空弦？','第 3 弦','第 2 弦','第 4 弦','搬走無名指之後，第 3 弦要響。單獨撥一次就知有冇掂住。')],
+    [choose('由 C 轉 Am，第 5 弦嘅低音點樣變？','第 3 格變空弦','空弦變第 3 格','一直按第 3 格','C 靠無名指按第 5 弦第 3 格。轉去 Am 之後，呢條弦放開，音會低啲。'), rhythm('b'), am()],
+    [rhythm('c'), choose('連續四下掃，手向上返嚟嗰陣點做？','掠過啲弦，唔出聲','每次都向上掃出聲','停低等下一拍','每個數字向下掃。數字之間手返上去，預備下一下。'),
+      choose('每一拍向下掃一次，四小節會聽到幾下？','16 下','8 下','4 下','每小節四拍，四個小節合共十六下。')],
+    [choose('由 C 轉 Em，掃弦起點點樣變？','第 5 弦轉第 6 弦','第 6 弦轉第 5 弦','兩個都由第 5 弦起','C 要避開第 6 弦。Em 連第 6 弦都要彈。'),
+      em(), choose('由 C 轉去 Em，原先按住第 2 弦嘅食指點做？','提起，畀第 2 弦響','留喺第 1 格','移去第 2 格','Em 嘅第 2 弦係空弦，食指提起先會響得清楚。')],
+    [order('砌返今日四小節嘅次序，開頭同結尾都係 Em。','Em Am C Em','Em 去 Am，搬一隻無名指去 C，再由 C 返 Em。'),
+      choose('最後一格同下一圈第一格都係 Em，合共數幾拍？','8 拍','4 拍','2 拍','和弦名雖然一樣，每一格仍然要數足四拍。'), cMajor()],
+    // 11–15
+    [gMajor(), start('G'), choose('呢個 G 指法，最幼一條弦要用邊隻手指？','無名指','中指','食指','中指同食指負責兩條粗弦。無名指按第 1 弦第 3 格。','G')],
+    [choose('由 G 去 Em，第 5 弦第 2 格由邊隻手指接替食指？','中指','無名指','尾指','兩個和弦都按第 5 弦第 2 格，但 G 用食指，Em 轉用中指。'),
+      rhythm('b'), choose('G 同 Em 嘅掃弦起點有咩相同？','都由第 6 弦起','都由第 5 弦起','都由第 4 弦起','兩個和弦都要掃足六條弦，一個按住第 6 弦，一個用空弦。')],
+    [start('D'), dMajor(), choose('彈 D 嘅時候，指法圖上面兩個 × 點處理？','避開第 6、5 弦','彈第 6、5 弦空弦','只彈第 6、5 弦','最粗兩條唔彈，由第 4 弦掃到第 1 弦，合共四條。')],
+    [choose('由 G 轉 D，無名指點樣帶路？','由第 1 弦搬去第 2 弦','由第 2 弦搬去第 1 弦','留喺第 1 弦','無名指留喺第 3 格，由最幼一條弦搬去隔籬嘅第 2 弦。'),
+      choose('由 G 去 D，掃弦幅度要點改？','六條收窄到四條','四條掃闊到六條','都掃足六條','G 由第 6 弦起，D 由第 4 弦起。手先搵啱起點再落。'), gMajor()],
+    [order('由 G 起步，砌返今日嘅四小節循環。','G D Em C','G 去 D，放闊掃弦範圍去 Em，再收窄一條去 C。'),
+      choose('掃 G、D、Em、C，各自由第幾弦起？','6、4、6、5','6、5、6、4','5、4、5、6','G 同 Em 要掃足六條，D 掃四條，C 掃五條。'), rhythm('b')],
+    // 16–20
+    [choose('每拍一落一上，四拍入面手郁幾多下？','8 下','4 下','16 下','每拍有兩個方向。手郁八下，向上冇掂弦就只聽到四下。'),
+      beats('今日練四下掃，邊幾個位置手向上但唔出聲？',[1,3,5,7],'每個「同」都返上去，暫時唔掂弦。'), am()],
+    [rhythm('d','↑'), choose('每拍都下掃，最後加一下上掃。一小節聽到幾下？','5 下','4 下','8 下','四個正拍各一下，最後一個「同」多一下。'),
+      choose('第一次向上掃，可以先掃邊度？','最幼嘅兩三條弦','最粗嘅兩條弦','一定要掃晒六條弦','由幼弦向粗弦輕輕帶過，先練細幅度，唔好勾住弦。')],
+    [rhythm('e','↑'), choose('四下向下掃，加兩下向上掃，一小節有幾下出聲？','6 下','4 下','8 下','手郁八下，第 1 同第 3 拍之後嘅「同」掠過，另外六下出聲。'), cMajor()],
+    [choose('Am 轉 C，練「4 同 1」時，邊一下開始彈 C？','下一個 1','原先個 4','第 4 拍後嘅「同」','4 下掃，「同」上掃，跟住無名指轉位，下一個 1 落 C。'), rhythm('e','↑'), start('C')],
+    [order('砌返今日 A 段頭四小節嘅和弦。','Em Am C G','由 Em 去 Am，無名指一搬就到 C，再伸開手指按 G。'),
+      choose('同一行四格彈兩次，A 段一共有幾多拍？','32 拍','16 拍','8 拍','四格兩次就係八小節，每小節四拍。'), rhythm('e','↑')],
+    // 21–25
+    [rhythm('f','低'), choose('彈 Em、Am、C、G，四個低音應該依次撥邊幾條弦？','6、5、5、6','6、5、4、6','5、6、6、5','每次撥最粗嗰條可彈嘅弦。Am 同 C 都避開第 6 弦。'), rowA()],
+    [choose('用低音加掃弦彈 D，第一拍單撥邊度？','第 4 弦空弦','第 5 弦空弦','第 6 弦空弦','由第 4 弦空弦起手，再掃第 3 至 1 弦。'), rhythm('f'), dMajor()],
+    [choose('同一速度想彈大聲少少，可以先試邊一樣？','掃闊啲，帶到多幾條弦','將每一下掃快一拍','用力捏緊撥片','掃闊啲可以令多幾條弦一齊響，跟拍速度保持一樣。'),
+      choose('第一圈細聲，第二圈大聲。每圈四小節，各有幾拍？','兩圈各 16 拍','第一圈 8，第二圈 16','第一圈 16，第二圈 8','力度會變，每圈四小節嘅長度保持一樣。'), rhythm('c')],
+    [beats('今日邊兩個位置嘅下掃要加重音？',[2,6],'重音落喺第 2、4 拍。之後嗰個「同」要輕輕向上掃。'),
+      rhythm('e','↑'), order('砌返今日加重音嗰一行和弦。','G D Em C','由 G 轉 D，再去 Em 同 C。之後會用呢個次序做 B 段頭一行。')],
+    [closing(), choose('B 段兩行都由 G、D 開始。兩次 D 之後分別去邊？','先 Em，後 C','先 C，後 Em','兩次都去 Em','第一行尾兩格係 Em、C，第二行尾兩格係 C、G。'), rowB()],
+    // 26–30
+    [rowA(), choose('A 段第一行尾轉去第二行頭，要練邊一對？','G 轉 Em','C 轉 D','G 轉 G','每行最後一格係 G，下一行由 Em 重新開始。'), rhythm('c')],
+    [rowB(), closing(), beats('B 段收尾嗰個 G，邊一格要掃出聲？',[0],'只掃第 1 拍，等個 G 響足四拍，數完 4 先止音。')],
+    [choose('A 段尾同 B 段頭都係 G，兩格合共幾拍？','8 拍','4 拍','6 拍','手形唔變，仍然要數兩次四拍。第二個 G 先加上掃。'),
+      beats('踏入 B 段第一個 G，喺邊啲位置加入上掃？',[3,7],'A 段淨係下掃，B 段喺 2 同 4 後面嘅「同」加上掃。'),
+      choose('轉段一加上掃就甩拍，可以先點做？','只改力度，兩段都用下掃','縮短 A 段最後一格','加快 B 段','先練到兩段音量有分別，拍子穩定咗先加返上掃。')],
+    [choose('完整綵排，第 6 小節停掃但照數拍。第 7 小節要用咩和弦接返？','C','Am','G','第 5 至 8 格係 Em、Am、C、G，漏咗 Am 就準時接 C。'),
+      choose('完整十六小節，B 段由第幾小節開始？','第 9 小節','第 5 小節','第 8 小節','A 段兩行各四小節，下一格先係 B 段嘅 G。'), closing()],
+    [choose('唔計預備拍，十六小節四四拍嘅伴奏合共有幾多拍？','64 拍','60 拍','68 拍','十六小節各有四拍。起步之前數嘅四拍唔計入伴奏。'),
+      order('錄音就快收尾，排好最後四個和弦。','G D C G','最後一行由 G 去 D，再直落 C，返到 G 先收。'),
+      beats('最後一小節只掃一下，揀出嗰一下嘅位置。',[0],'第 1 拍落 G，數足四拍先止音。聽返錄音，留意琴音有冇提早停。')]
+  ];
+
+  const style = document.createElement('style');
+  style.textContent = `
+    #quizBody{container-type:inline-size; color:#163e36; line-height:1.55}
+    #quizBody .q-meta,#quizBody .q-actions,#quizBody .q-segments{display:flex;align-items:center;gap:8px}
+    #quizBody .q-meta{justify-content:space-between;color:#52645d;font-size:14px;font-weight:600}
+    #quizBody .q-segments{flex:1;max-width:170px;gap:4px}
+    #quizBody .q-segments i{height:6px;flex:1;background:#eadfcb;border-radius:3px}
+    #quizBody .q-segments i.q-full{background:#257058}
+    #quizBody .q-ask{font-size:19px;font-weight:700;line-height:1.5;margin:14px 0 8px;outline:none}
+    #quizBody .q-hint{font-size:14px;color:#53625d}
+    #quizBody .fingering{display:block;width:136px;max-width:90%;height:auto;margin:8px auto}
+    #quizBody .q-options{display:grid;gap:8px;margin:12px 0;grid-template-columns:1fr}
+    #quizBody .q-beat,#quizBody .q-tile,#quizBody .q-slots{grid-template-columns:repeat(4,minmax(0,1fr))}
+    #quizBody .q-slots{display:grid;gap:8px;margin:12px 0 0}
+    #quizBody .q-slots span{display:grid;place-items:center;min-height:44px;border:1px dashed #aa9f89;border-radius:7px;font-weight:700}
+    #quizBody .q-slots .q-filled{background:#e5eee9;border:1px solid #36745e}
+    #quizBody button{display:inline-flex;align-items:center;justify-content:center;padding:9px 10px;background:#fffdf7;color:#163e36;border:1px solid #b4b7a8;border-radius:8px;font:inherit;font-weight:600;font-size:16px;line-height:1.5;min-height:46px;cursor:pointer;box-shadow:0 2px 0 #dbd9ca;max-width:100%;margin:0}
+    #quizBody button:focus-visible{outline:3px solid #ac4524;outline-offset:2px}
+    #quizBody button:enabled:hover{border-color:#163e36;background:#f1f5ea}
+    #quizBody button:disabled{cursor:default}
+    #quizBody .q-options button[aria-pressed=true]{border-color:#163e36;color:#fffdf7;background:#163e36;box-shadow:0 2px 0 #091e19}
+    #quizBody .q-actions{justify-content:flex-end;flex-wrap:wrap;margin-top:14px}
+    #quizBody button.q-btn{background:#163e36;border-color:#163e36;color:white;min-width:128px;box-shadow:none}
+    #quizBody button.q-btn:enabled:hover{background:#285a4d}
+    #quizBody .q-actions button:disabled,#quizBody .q-tile button:disabled{background:#ecebe3;color:#66695f;box-shadow:none;border-color:#dcdbd1}
+    #quizBody .q-feedback{margin-top:12px;padding:14px;border-radius:8px;outline:none;line-height:1.65;overflow-wrap:anywhere}
+    #quizBody .q-right{background:#e4f1e7;color:#164b37}
+    #quizBody .q-wrong{background:#ffebdb;color:#833514}
+    #quizBody .q-answer{font-weight:700;margin:4px 0}
+    #quizBody .q-beat button{flex-direction:column;padding:4px;gap:4px;min-height:58px}
+    #quizBody .q-beat button::after{content:"";border:1px solid #9fa99f;width:10px;height:10px;border-radius:50%}
+    #quizBody .q-beat button[aria-pressed=true]::after{content:"✓";border:none;font-size:14px;line-height:10px;width:auto}
+    @container (min-width:410px){#quizBody .q-beat{grid-template-columns:repeat(8,minmax(0,1fr))}}
+    @container (min-width:540px){#quizBody .q-choice{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  `;
+  document.head.append(style);
+  const labelBeat = i => '第 ' + (Math.floor(i/2)+1) + ' 拍' + (i%2?'後嘅「同」':'');
+  const labels = {choice:'揀一個答案', beat:'揀齊所有位置', tile:'依次排好四格'};
+  const button = (label,action,cls='') => '<button type="button" class="'+cls+'" data-'+action+'>'+label+'</button>';
+  const same = (a,b) => a.length===b.length && a.every((v,i)=>v===b[i]);
+
+  window.mountQuiz = function mountQuiz(day, record, saveProgress){
+    const root=document.getElementById('quizBody'), questions=day.questions||sets[day.n-1];
+    const fresh=()=>({solved:[],queue:[0,1,2],review:[]});
+    if(!record.quiz || !['queue','solved','review'].every(k=>Array.isArray(record.quiz[k])))record.quiz=fresh();
+    let state=record.quiz;
+    function render(focus){
+      const id=state.queue[0], q=questions[id], count=state.solved.length;
+      const meter='<div class="q-meta"><span>'+count+' / 3 題答啱</span><span class="q-segments" aria-hidden="true">'+
+        [0,1,2].map(i=>'<i class="'+(i<count?'q-full':'')+'"></i>').join('')+'</span></div>';
+      if(!q){
+        root.innerHTML=meter+'<div class="q-ask" tabindex="-1">三題都答啱，今日小測過關！</div>'+
+          '<div class="q-hint">'+(state.review.length?'已經改啱晒今次嘅錯題。':'今次三題一次過答啱。')+(day.questions?' 唔望提示，再講一次今日嘅例句。':' 拎起結他，用今日嘅掃法試多一圈。')+'</div>'+
+          '<div class="q-actions">'+button('再玩一次','retry','q-btn')+'</div>';
+        root.querySelector('[data-retry]').onclick=()=>{
+          state=record.quiz=fresh();
+          saveProgress();
+          render(true);
+        };
+        if(focus)root.querySelector('.q-ask').focus();
+        return;
+      }
+      const tile=q.kind==='tile', beat=q.kind==='beat';
+      const options=beat?[0,1,2,3,4,5,6,7]:(tile?q.answers:q.options).slice();
+      if(!beat){
+        for(let i=options.length-1;i>0;i--){
+          const j=Math.floor(Math.random()*(i+1));
+          [options[i],options[j]]=[options[j],options[i]];
+        }
+        if(tile && same(options,q.answers)){
+          const j=options.findIndex(value=>value!==options[0]);
+          if(j>0)[options[0],options[j]]=[options[j],options[0]];
+        }
+      }
+      const picked=[];
+      const answerText=items=>items.map(v=>beat?labelBeat(v):v).join(tile?' → ':'、');
+      root.innerHTML=meter+
+        '<div class="q-ask" tabindex="-1">'+(state.review.includes(id)?'再試一次　':'')+q.ask+'</div>'+
+        '<div class="q-hint">'+labels[q.kind]+(beat?'，再撳一下可以取消。':tile?(day.questions?'，由左至右砌成一句。':'，每格一小節。'):'')+'</div>'+
+        (q.chart?diagram(q.chart):'')+
+        (tile?'<div class="q-slots" aria-live="polite"></div>':'')+
+        '<div class="q-options q-'+q.kind+'">'+options.map(v=>
+          button(beat?(v%2?'同':(v/2+1)):v,q.kind+'="'+v+'"')).join('')+'</div>'+
+        '<div class="q-actions">'+(tile?button('退一格','undo'):'')+button('檢查答案','check','q-btn')+'</div>';
+      const buttons=[...root.querySelectorAll('.q-options button')];
+      const actions=root.querySelector('.q-actions');
+      const check=root.querySelector('[data-check]');
+      const undo=root.querySelector('[data-undo]');
+      const values=()=>picked.map(i=>options[i]);
+      function update(){
+        if(tile){
+          root.querySelector('.q-slots').innerHTML=options.map((_,i)=>picked.length>i?
+            '<span class="q-filled">'+options[picked[i]]+'</span>':'<span>·</span>').join('');
+          undo.disabled=!picked.length;
+        }
+        buttons.forEach((btn,i)=>{
+          if(tile)btn.disabled=picked.includes(i);
+          else btn.setAttribute('aria-pressed', String(picked.includes(i)));
+          if(beat)btn.setAttribute('aria-label',labelBeat(i));
+        });
+        check.disabled=tile?picked.length!==4:!picked.length;
+      }
+      buttons.forEach((btn,i)=>btn.onclick=()=>{
+        if(tile)picked.push(i);
+        else if(beat){
+          const pos=picked.indexOf(i);
+          if(pos>=0)picked.splice(pos,1);
+          else picked.push(i);
+          picked.sort((a,b)=>a-b);
+        } else picked.splice(0,picked.length,i);
+        update();
+        if(tile)(buttons.find(b=>!b.disabled)||check).focus({preventScroll:true});
+      });
+      if(undo)undo.onclick=()=>{
+        const i=picked.pop();
+        update();
+        buttons[i].focus({preventScroll:true});
+      };
+      check.onclick=()=>{
+        const good=same(values(),q.answers);
+        state.queue.shift();
+        if(good)state.solved.push(id);
+        else {
+          state.queue.push(id);
+          if(!state.review.includes(id))state.review.push(id);
+        }
+        if(!state.queue.length)record.passed=true;
+        saveProgress();
+        root.querySelector('.q-meta span').textContent=state.solved.length+' / 3 題答啱';
+        if(good)root.querySelectorAll('.q-segments i')[count].classList.add('q-full');
+        buttons.forEach(b=>b.disabled=true);
+        actions.insertAdjacentHTML('beforebegin','<div role="status" tabindex="-1" class="q-feedback '+(good?'q-right':'q-wrong')+'">'+
+          '<strong>'+(good?'答啱！':(state.queue.length===1?'差少少，睇完提示再試。':'差少少，稍後再試呢題。'))+'</strong>'+
+          (good?'':'<div class="q-answer">答案係 '+answerText(q.answers)+'</div>')+
+          '<div>'+q.why+'</div></div>');
+        actions.innerHTML=button(state.queue.length?(state.review.includes(state.queue[0])?'再試錯題':'下一題'):'睇成績','next','q-btn');
+        actions.querySelector('[data-next]').onclick=()=>render(true);
+        root.querySelector('.q-feedback').focus();
+      };
+      update();
+      if(focus)root.querySelector('.q-ask').focus();
+    }
+    render(false);
+  };
+})();
+
+const musicLinks={
+ lesson:'https://oomin.net/音楽/ギター/ギターレッスン/6279-2.html',
+ akita:'https://obrigado.biz/',
+ yt:'https://www.youtube.com/watch?v='
+};
+const repertoire=[
+ ['sakura','さくらんぼ','大塚 愛','C G','A メロ片段','唔使夾','只跟教學標為 A メロ 嘅主歌段落。練熟 C 同 G 兩個指法，副歌留返遲啲。','https://music-chord.com/songs/さくらんぼ-大塚愛/','分段指法'],
+ ['koi','小さな恋のうた','MONGOL800','C D G','三和弦教學','跟示範','先停喺教學最初嘅手形示範，練到 D 唔會掃中第 5、6 弦，再用慢速跟彈。',musicLinks.yt+'khhXONFjRl4','オーリーズの音楽室'],
+ ['marigold','マリーゴールド','あいみょん','C D Em G','四和弦簡化版','跟示範','揀老師示範嘅一小段，每次換和弦只掃一下。能夠跟住換位，先加密下掃。',musicLinks.yt+'MqLpqMTBiD0','秋田隆輝'],
+ ['cherry','チェリー','スピッツ','C D Em G','節選 · 省略一段','跟示範','呢個版本簡化咗橫按，亦刪去一段。跟教學練連續換位，先唔好直接配原唱。',musicLinks.yt+'7hsd_poZFWM','秋田隆輝'],
+ ['haru','ハルノヒ','あいみょん','Am C D Em G','五和弦簡化版','跟示範','用齊五個和弦。睇示範搵出最易遲嗰一次換位，停片練五次，再返去跟。',musicLinks.akita+'ハルノヒ-弾き方-ギター-初心者向け-コード-簡単-あ/','秋田隆輝'],
+ ['aozora','青空','THE BLUE HEARTS','C D Em G','免橫按版','跟示範','每次只跟一小段。手腕照樣來回擺，先用下掃，穩定後先加輕上掃。',musicLinks.yt+'Y7IHSis6JUQ','秋田隆輝'],
+ ['kiss','キスしてほしい','THE BLUE HEARTS','C D Em G','四和弦入門版','跟示範','先聽一遍，再靜音掃弦跟拍。手腕唔再愈擺愈快先至按實和弦。',musicLinks.yt+'LLMcAamAm_E','秋田隆輝'],
+ ['train','TRAIN-TRAIN','THE BLUE HEARTS','Am C D Em G','五和弦簡化版','跟示範','用半速跟教學。揀一段試連彈兩次，第二次可以掃闊少少，留意唔好加速。',musicLinks.akita+'ｔｒａｉｎ－ｔｒａｉｎ-弾き方-ギター-初心者向/','秋田隆輝'],
+ ['bubble','しゃぼん玉','長渕 剛','C D Em G','四和弦練習版','唔使夾','先逐個彈出四個和弦最低嗰條弦。然後細聲跟彈，聽吓低音有冇畀掃弦蓋過。',musicLinks.lesson,'おーみん'],
+ ['dragonfly','とんぼ','長渕 剛','Am C D Em G','五和弦練習版','唔使夾','先練低音起手，再試保持同一個拍速彈出一大一細兩種力度。',musicLinks.lesson,'おーみん'],
+ ['rock','君はロックを聴かない','あいみょん','C D D7 Em G','五和弦簡化版','跟示範','留意 D 同 D7 嘅手形有咩唔同。先逐弦試清楚，再用慢速睇教學。',musicLinks.akita+'君はロックを聴かない-弾き方-ギター-初心者向/','秋田隆輝'],
+ ['eiko','栄光の架橋','ゆず','B7 C D Em G','免橫按版','跟示範','先拆開 B7，單獨練尾指落位。每條弦都出聲先跟教學。',musicLinks.yt+'Ik-TppCBvfM','秋田隆輝'],
+ ['dry','ドライフラワー','優里','Am B7 C D Em G','六和弦練習版','唔使夾','先聽清楚 B7 開放嘅第 2 弦。揀一個換位練，第一輪唔使一路唱。',musicLinks.lesson,'おーみん'],
+ ['wrong','まちがいさがし','菅田将暉','Am B7 C D Em G','六和弦簡化版','跟示範','睇示範時先捉穩強拍。加入 B7 後照數拍，彈失咗就等下個強拍接返。',musicLinks.yt+'rjHFzOtE5uA','秋田隆輝'],
+ ['march','3月9日','レミオロメン','Am C Em F G','五和弦練習版','第 5 格','先練細 F。確認最幼兩條弦都有聲，再試自己由細聲掃到大聲。',musicLinks.lesson,'おーみん'],
+ ['lemon','Lemon','米津玄師','Am Bm C D Em G','六和弦練習版','第 4 格','Bm 需要橫按。先慢慢逐條撥，拇指唔好用力夾。換位仲未穩就繼續練四和弦選曲。',musicLinks.lesson,'おーみん'],
+ ['horizon','水平線','back number','Am Bm C D Em G','六和弦練習版','第 3 格','練熟 Bm 後，揀你最想試嘅一段。第一次只伴奏，第二次先嘗試加人聲。',musicLinks.lesson,'おーみん']
+].map(([id,title,artist,set,edition,capo,tip,url,teacher])=>({id,title,artist,chords:set.split(' '),edition,capo,tip,url,teacher}));
+const extra={
+ D7:['xx0212','000213','食指按 2 弦 1 格，中指按 3 弦 2 格，無名指按 1 弦 2 格。'],
+ B7:['x21202','021304','食指按 4 弦 1 格，中指按 5 弦 2 格，無名指按 3 弦 2 格，尾指按 1 弦 2 格。'],
+ F:['xx3211','003211','細 F 用食指橫按 1、2 弦第 1 格。中指按 3 弦 2 格，無名指按 4 弦 3 格。'],
+ Bm:['x24432','013421','食指橫按第 2 格第 5 至 1 弦，中指按 2 弦 3 格，無名指同尾指按 4、3 弦第 4 格。']
+};
+const intro={Em:1,Am:2,C:6,G:11,D:13};
+const skillNames=[...Object.keys(intro),...Object.keys(extra)];
+let songMode='picks',customChords=null;
+db.favourites??=[];db.tried??=[];
+const learned=()=>customChords??Object.keys(intro).filter(c=>intro[c]<=current.n);
+function songPanel(){
+ const root=$('songPanel'),user=learned();
+ const ranked=repertoire.map((s,i)=>({...s,i,missing:s.chords.filter(c=>!user.includes(c))})).sort((a,b)=>a.missing.length-b.missing.length||a.i-b.i);
+ const ready=ranked.filter(s=>!s.missing.length),nextList=ranked.filter(s=>s.missing.length===1);
+ const priority=['sakura','koi','marigold','cherry','haru','aozora','kiss','train','bubble','dragonfly'];
+ const focus=priority[Math.max(0,Math.min(9,Math.floor((current.n-11)/2)))];
+ const cycle=ready.length?ready.slice():ranked.slice(0,3);
+ const pos=cycle.findIndex(s=>s.id===focus);
+ if(pos>0)cycle.unshift(cycle.splice(pos,1)[0]);
+ const picks=cycle.slice(0,3);
+ if(picks.length<3)picks.push(...ranked.filter(s=>!picks.some(p=>p.id===s.id)).slice(0,3-picks.length));
+ const groups={picks:['今日推介',picks],ready:['可以試',ready],next:['差一個',nextList],all:['全部',ranked],fav:['想練',ranked.filter(s=>db.favourites.includes(s.id))]};
+ const activeFocus=root.contains(document.activeElement)?document.activeElement.dataset.keep:null;
+ const wasOpen=$('chordSettings')?.open;
+ root.innerHTML='<div class="row"><h2>練完可以彈咩歌？</h2><span class="genre">J-POP</span></div>'+
+ '<p class="songIntro">'+(customChords?'按你揀嘅手形':'按第 '+current.n+' 日學過嘅手形')+'，'+(ready.length?'有 <b>'+ready.length+' 首</b>可以試彈指定版本或片段。':'暫時未有完全配對嘅版本。先睇最接近嘅歌，補返未學嘅和弦。')+'</p>'+
+ '<details id="chordSettings" '+(wasOpen?'open':'')+'><summary>我識嘅和弦　'+(user.join(' · ')||'未揀')+'　<span>調整</span></summary>'+
+ '<p class="small">揀你按得清楚嘅手形。點下面歌名旁邊嘅和弦，可睇埋加學指法。</p><div class="chordFilters">'+skillNames.map(c=>'<button data-keep="ch'+c+'" data-skill="'+c+'" aria-pressed="'+user.includes(c)+'">'+c+'</button>').join('')+'</div><div class="actions"><button class="edge" data-auto>跟返課程</button><button class="edge" data-history>按實彈記錄</button></div><p class="small muted">自選會保留到你切換練習日。實彈記錄按已標記日子出現過嘅和弦計。</p></details>'+
+ '<div class="songNav">'+Object.entries(groups).map(([k,[name,list]])=>'<button data-keep="'+k+'" data-group="'+k+'" aria-pressed="'+(k===songMode)+'">'+name+(k==='picks'?'':' '+list.length)+'</button>').join('')+'</div>'+
+ '<div class="tracks">'+(groups[songMode][1].map(s=>songCard(s,user)).join('')||'<p class="empty">'+(songMode==='fav'?'撳歌曲旁邊嘅「想練」，就會放入呢度。':'呢組暫時冇歌。揀「全部」可以睇每首歌要學咩。')+'</p>')+'</div>'+
+ '<p class="muted small">和弦按字母列出，只核對手形。掃法、速度同變調夾以連結版本為準。「跟示範」代表未指定固定夾位。連結需上網，部分老師另售樂譜。</p>';
+ if(activeFocus)root.querySelector('[data-keep="'+activeFocus+'"]')?.focus({preventScroll:true})
+}
+function songCard(s,user){
+ const fav=db.favourites.includes(s.id),tried=db.tried.includes(s.id);
+ const base=s.chords.filter(c=>intro[c]),ext=s.chords.filter(c=>!intro[c]);
+ const when=Math.max(...base.map(c=>intro[c]));
+ const road=ext.length?'第 '+when+' 日嘅基礎上，再學 '+ext.join('、'):'第 '+when+' 日學齊所需和弦';
+ const labels=s.url===musicLinks.lesson?'查版本要求':s.teacher==='分段指法'?'睇分段指法':'睇教學';
+ return '<article class="trackItem"><div class="row songHead"><div><span class="artist">'+s.artist+'</span><h3 lang="ja">'+s.title+'</h3></div><button class="star" data-keep="fav'+s.id+'" data-star="'+s.id+'" aria-pressed="'+fav+'">'+(fav?'★':'☆')+' 想練</button></div>'+
+ '<div class="songTags"><b class="'+(s.missing.length?'later':'now')+'">'+(s.missing.length?'仲差 '+s.missing.join('、'):'✓ 和弦齊')+'</b><span>'+s.edition+'</span><span>變調夾 · '+s.capo+'</span></div>'+
+ '<div class="shapeLinks">'+s.chords.map(c=>'<button class="'+(user.includes(c)?'got':'lack')+'" data-chord="'+c+'" aria-label="睇 '+c+' 指法">'+c+'</button>').join('')+'</div>'+
+ '<p><span class="songRoad"><strong>'+road+'</strong>　</span>'+s.tip+'</p><div class="songBottom"><a href="'+s.url+'" target="_blank" rel="noopener noreferrer">'+labels+' ↗</a><small>'+(s.teacher==='分段指法'?'Music Chord':s.teacher)+'</small><button class="edge" data-keep="try'+s.id+'" data-tried="'+s.id+'" aria-pressed="'+tried+'">'+(tried?'✓ 試彈過':'標記試彈')+'</button></div></article>'
+}
+function showChordHelp(c){
+ const source=shapes[c]||extra[c];
+ $('modalTitle').textContent=c+'　'+(intro[c]?'第 '+intro[c]+' 日':'延伸指法');
+ $('modalBody').innerHTML='<div class="songDiagram">'+diagram(c)+'</div><p>'+source[2]+'</p><p>由第 '+(5-source[0].lastIndexOf('x'))+' 弦開始掃。相同指號代表用同一隻手指撳住幾條弦。</p><p class="muted">○ 係空弦，× 唔彈。1 至 4 依次係食指、中指、無名指、尾指。</p>'+(intro[c]?'<button class="dark" data-day="'+intro[c]+'">去第 '+intro[c]+' 日練 '+c+'</button>':'');
+ $('modal').showModal();$('modal').scrollTop=0
+}
+$('songPanel').onclick=e=>{
+ const b=e.target.closest('button');
+ if(!b)return;
+ const {skill,group,star,tried,chord}=b.dataset;
+ if(chord){showChordHelp(chord);return}
+ if(group)songMode=group;
+ if(skill){const u=learned();customChords=skillNames.filter(c=>u.includes(c)!==(c===skill))}
+ if(b.hasAttribute('data-auto'))customChords=null;
+ if(b.hasAttribute('data-history'))customChords=Object.keys(intro).filter(c=>days.some(d=>db.records[d.n]?.played&&d.bars.includes(c)));
+ if(star||tried){
+  const list=star?db.favourites:db.tried,id=star||tried,index=list.indexOf(id);
+  if(index<0)list.push(id);else list.splice(index,1);
+  save();if(star)toast(index<0?'已加入想練嘅歌':'已取消收藏');
+ }
+ if(!group&&!star&&!tried)songMode='picks';
+ songPanel()
+};
+$('songPanel').addEventListener('click',e=>{if(e.target.closest('a'))stopBeat()});
+$('toSongs').onclick=()=>{stopBeat();$('songPanel').focus({preventScroll:true});$('songPanel').scrollIntoView({block:'start'})};
+
+;(() => {
+  const paper = document.getElementById('paper')
+  const style = document.createElement('style')
+  style.textContent = `
+  @page { size: A4 portrait; margin: 0 }
+  @media screen { #paper { display:none !important } }
+  @media print {
+    html, body { margin:0 !important; padding:0 !important; display:block !important; height:auto !important; overflow:visible !important; background:white !important }
+    body > *:not(#paper) { display:none !important }
+    #paper {
+      --pine:#163e36; --brick:#a54020; --line:#dfd5c3; --cream:#f6f3eb; --body:#243b36;
+      -webkit-print-color-adjust:exact; print-color-adjust:exact;
+      color:var(--body); background:white; font:11pt/1.55 "Microsoft JhengHei","PingFang TC",sans-serif;
+      text-align:left; display:block; padding:0; margin:0;
+    }
+    #paper *, #paper *::before, #paper *::after { box-sizing:border-box }
+    #paper :is(div,p,span,b) { margin:0; padding:0; letter-spacing:normal; line-height:inherit; color:inherit }
+    #paper .sheet {
+      break-inside:avoid; break-after:page; width:210mm; height:296.5mm;
+      padding:10mm 14mm 9mm; display:flex; flex-direction:column; gap:0; background:white;
+    }
+    #paper .sheet:last-child { break-after:auto }
+    #paper .folio, #paper .running {
+      display:flex; justify-content:space-between; align-items:center;
+      color:var(--pine); font-size:9.5pt; font-weight:700;
+    }
+    #paper .running { border-bottom:1.5pt solid var(--pine); padding-bottom:2.2mm }
+    #paper .running>span:first-child { border-left:3mm solid var(--brick); padding-left:2.3mm; letter-spacing:1.3px }
+    #paper .folio { border-top:1px solid var(--line); padding-top:2.3mm; color:#4e655d; font-size:9pt }
+    #paper .folio b { color:var(--brick); font:700 11.5pt Georgia,serif }
+    #paper .title { font-size:23pt; line-height:1.25; color:var(--pine); font-weight:700; margin:3.5mm 0 1.5mm }
+    #paper .lead { font-size:11pt; line-height:1.5 }
+    #paper .body { display:flex; flex-direction:column; justify-content:space-between; flex:auto; margin:4mm 0; gap:2mm }
+    #paper .sub { font-size:14pt; color:var(--pine); font-weight:700; margin-bottom:1.5mm }
+    #paper .hint { padding:3mm 4mm; background:var(--cream); border-left:1mm solid var(--brick) }
+    #paper .key { font-weight:700; color:var(--brick); margin-right:2mm }
+    #paper .strings, #paper .chords, #paper .steps, #paper .score {
+      display:grid; text-align:center; border-block:1px solid var(--line);
+    }
+    #paper .strings { grid-template-columns:repeat(6,1fr); margin-top:2.5mm; background:var(--cream) }
+    #paper .strings>div, #paper .steps>div { padding:2mm 0; font-size:10pt }
+    #paper .strings>div+div, #paper .steps>div+div, #paper .measure:not(:nth-child(4n+1)) { border-left:1px solid var(--line) }
+    #paper .letters { display:block; font:700 21pt Georgia,serif; color:var(--pine) }
+    #paper .letters sub { font:700 12pt Georgia,serif }
+    #paper .chords { grid-template-columns:repeat(5,1fr); padding:3mm 0 2mm; margin-top:3mm }
+    #paper .chords>div { font-size:10pt }
+    #paper .chords svg.fingering { width:33mm; height:auto; max-width:100%; margin:1mm auto; display:block }
+    #paper .shape { display:grid; grid-template-columns:13mm 1fr; align-items:center; font-size:10.7pt; padding:1mm 0 }
+    #paper .shape b { font:700 14pt Georgia,serif; color:var(--brick) }
+    #paper .steps { grid-template-columns:repeat(4,1fr); background:var(--cream) }
+    #paper .steps b { font-size:14pt; display:block; color:var(--pine) }
+    #paper .beats { display:grid; grid-template-columns:repeat(8,1fr); align-items:center; text-align:center; font-weight:700 }
+    #paper .beats span { line-height:1.4; font-size:14pt; color:var(--pine) }
+    #paper .beats span:nth-child(even) { color:var(--brick) }
+    #paper .beats span:nth-child(2n+3) { border-left:1px solid var(--line) }
+    #paper .rhythmRow { display:grid; grid-template-columns:38mm 1fr; align-items:center; padding:2mm 1mm; border-bottom:1px solid var(--line) }
+    #paper .rhythmRow b { font-size:12pt; color:var(--pine) }
+    #paper .rhythmRow p { grid-column:2; font-size:10.3pt; margin-top:1mm; text-align:center }
+    #paper .rhythmRow.count { background:var(--pine); padding:1.6mm 1mm }
+    #paper .rhythmRow.count :is(b,span) { font-size:11pt; color:white }
+    #paper .warm { background:var(--cream); padding:2mm 3mm; font-size:10.3pt; line-height:1.5 }
+    #paper .entries { display:grid; grid-template-rows:repeat(5,1fr); flex:auto; margin:2.5mm 0 2mm }
+    #paper .entry { display:grid; grid-template-columns:21mm 1fr; align-items:center; border-top:1px solid var(--line); column-gap:3mm; padding:1.5mm 0 }
+    #paper .day { font-weight:700; color:var(--brick); text-align:center; font-size:9.5pt }
+    #paper .day b { display:block; font:700 24pt/1.1 Georgia,serif }
+    #paper .day .bpm { display:block; margin:1.6mm 0 3mm; font:700 9pt Arial,sans-serif; color:var(--pine) }
+    #paper .check { display:inline-block; vertical-align:-.6mm; height:3.5mm; width:3.5mm; margin-right:1mm; border:1px solid var(--pine) }
+    #paper .day .doneLabel { color:var(--pine); font-size:9.5pt }
+    #paper .entryHead { display:flex; justify-content:space-between; align-items:baseline; gap:1mm; line-height:1.4; margin-bottom:1mm }
+    #paper .entryHead b { color:var(--pine); font-size:12.3pt }
+    #paper .phrase { color:var(--brick); font-size:10pt; font-weight:700 }
+    #paper .task { display:grid; grid-template-columns:18mm 1fr; font-size:10.1pt; line-height:1.46; margin:.6mm 0 }
+    #paper .task b { color:var(--pine) }
+    #paper .task:last-child b { color:var(--brick) }
+    #paper .journal { display:flex; align-items:center; margin-bottom:3mm; gap:3mm; font-size:10pt; color:var(--pine) }
+    #paper .blank { display:inline-block; flex:1; border-bottom:1px solid #8b9b95; height:5mm }
+    #paper .score { grid-template-columns:repeat(4,1fr); margin-top:2mm }
+    #paper .measure { padding:2mm 1.3mm 2.5mm }
+    #paper .measure:nth-child(n+5) { border-top:1px solid var(--line) }
+    #paper .measure:last-child { background:var(--cream) }
+    #paper .measure .idx { text-align:left; margin-left:1.5mm; font:700 10pt Georgia,serif; color:var(--brick) }
+    #paper .measure .letters { font-size:28pt; margin:-1mm 0 1.6mm }
+    #paper .measure .beats span { font-size:11.8pt }
+    #paper .segmentName { display:flex; align-items:center; gap:4mm; color:var(--pine); font-weight:700; font-size:13pt }
+    #paper .segmentName .seg { background:var(--pine); padding:1mm 3mm; font:700 18pt Georgia,serif; color:white }
+    #paper .segmentName .rule { flex:1; border-top:1px solid var(--line) }
+    #paper .segmentName .instruction { font-size:10.5pt; color:var(--brick) }
+    #paper .review { display:flex; gap:8mm; margin-bottom:3mm }
+  }
+  `
+  document.head.append(style)
+
+  const n2 = n => String(n).padStart(2,'0')
+  const check = text => `<span class="doneLabel"><span class="check"></span>${text}</span>`
+  const hint = (title,text) => `<div class="hint"><span class="key">${title}</span>${text}</div>`
+  const sub = (title,text) => `<div><div class="sub">${title}</div><p>${text}</p></div>`
+  const beats = chars => `<div class="beats">${[...chars].map(x=>`<span>${x}</span>`).join('')}</div>`
+  const page = (number,label,title,intro,body,foot) => `
+    <div class="sheet">
+      <div class="running"><span>木結他入門　30 日練習簿</span><span>${label}</span></div>
+      <div class="title">${title}</div>
+      <div class="lead">${intro}</div>
+      ${body}
+      <div class="folio"><span>${foot}</span><b>${n2(number)} &nbsp;/&nbsp; 09</b></div>
+    </div>`
+
+  const names = Object.keys(shapes)
+  const tuning = ['E2','A2','D3','G3','B3','E4'].map(([note,octave],i)=>
+    `<div><span class="letters">${note}<sub>${octave}</sub></span>第 ${6-i} 弦${i===0?'（粗）':i===5?'（幼）':''}</div>`).join('')
+  const intro = page(1,'起步　／　調音與指法','由第一個和弦開始',
+    '每日 15 分鐘。今日先學 Em，之後逐個加和弦。第 30 日，試吓自己彈完兩段伴奏。',
+    `<div class="body">
+      <div>
+        ${sub('01　先調好六條弦','用夾式或者手機調音器，揀標準調音。由最粗開始，逐條撥空弦。每次轉少少弦鈕，再撥一次，等調音器顯示音準對正。')}
+        <div class="strings">${tuning}</div>
+      </div>
+      <div>
+        ${sub('02　認住圖上嘅符號',guide[1][1])}
+        <div class="chords">${names.map(c=>`<div><b class="letters">${c}</b>${diagram(c)}由第 ${starts(c)} 弦起</div>`).join('')}</div>
+      </div>
+      <div>${names.map(c=>`<div class="shape"><b>${c}</b><span>${shapes[c][2]}</span></div>`).join('')}</div>
+      ${sub('03　試彈第一下',guide[2][1])}
+      ${hint('聽吓邊條弦冇聲','由粗到幼逐條慢撥。第 3 弦啞咗？睇吓按住第 4 弦嘅無名指有冇碰到佢。試將指尖企直少少，再撥第 3 弦。')}
+    </div>`, '第 2 頁睇掃法，第 3 頁開始每日練習，第 9 頁放上譜架跟住彈。')
+
+  const pulse = page(2,'起步　／　拍子與掃弦','一小節，數四拍',
+    '先數「1 同 2 同 3 同 4 同」。每個數字跟節拍器一下，「同」放喺兩拍中間。',
+    `<div class="body">
+      <div>
+        <div class="sub">每日點分配 15 分鐘</div>
+        <div class="steps">${[['2','調音、放鬆'],['4','拆開動作'],['6','跟拍連彈'],['3','實彈自測']].map(([t,label])=>`<div><b>${t} 分鐘</b>${label}</div>`).join('')}</div>
+      </div>
+      <div>
+        <div class="sub">六款掃法</div>
+        <p>↓ 由粗弦掃向幼弦，↑ 由幼弦掃返上去，· 手照郁但唔掂弦。「低」只撥起手嗰條弦。</p>
+      </div>
+      <div>
+        <div class="rhythmRow count"><b>開口數拍</b>${beats('1同2同3同4同')}</div>
+        ${Object.values(rhythms).map(([name,row,how])=>`<div class="rhythmRow"><b>${name}</b>${beats(row)}<p>${how}</p></div>`).join('')}
+      </div>
+      ${sub('先用一個和弦試拍','BPM 係每分鐘拍數。節拍器調到 50 BPM，先聽四拍。按住 Em，用「第一拍」連彈四小節。再轉「隔拍掃」，保持同一個速度。')}
+      ${hint('跟唔切點算？',guide[4][1])}
+      <div><b class="key">遮住上面試答</b>用「兩下上掃」時，邊兩個「同」要掂弦？一小節聽到幾下？</div>
+    </div>`, '答案　2 同 4 後面嘅「同」各上掃一次，連埋四次下掃，合共六下。')
+
+  function phrase(d) {
+    if (d.n>=29) return 'A＋B 段　｜　見第 9 頁'
+    const chordLine = d.bars.join(' ')
+    const score = d.n===26 ? d.bars.slice(0,4).join(' ')+' × 2' : chordLine
+    const styleName = d.n===28 ? '四下掃轉兩下上掃' : rhythms[d.rhythm][0]
+    return `${score}　｜　${styleName}`
+  }
+  function entry(d) {
+    return `<div class="entry">
+      <div class="day">第 ${n2(d.n)} 日<b>${d.bpm}</b><span class="bpm">BPM</span>${check('練咗')}</div>
+      <div>
+        <div class="entryHead"><b>${d.title}</b><span class="phrase">${phrase(d)}</span></div>
+        <div class="task"><b>4′ 拆解</b><span>${d.drill}</span></div>
+        <div class="task"><b>6′ 跟拍</b><span>${d.play}</span></div>
+        <div class="task"><b>3′ 自測</b><span>${d.test}</span></div>
+      </div>
+    </div>`
+  }
+  const journal = label => `<div class="journal"><span>${label}</span><span class="blank"></span><span>舒服速度　_______ BPM</span></div>`
+  const lessons = stages.map(([name,summary,tip],i)=>{
+    const start=i*5
+    return page(i+3,`階段 ${n2(i+1)}　／　第 ${start+1} 至 ${start+5} 日`,name,summary,
+      `<div class="warm" style="margin-top:2.5mm"><b class="key">每日頭 2 分鐘</b>${setup}</div>
+       <div class="entries">${days.slice(start,start+5).map(entry).join('')}</div>
+       ${journal('下次想再練')}`,tip)
+  }).join('')
+
+  const finalDay = days[29]
+  function segment(start,letter,caption,play) {
+    const measures=finalDay.bars.slice(start,start+8).map((chord,i)=>`
+      <div class="measure">
+        <div class="idx">${n2(start+i+1)}</div><b class="letters">${chord}</b>
+        ${beats(rhythms[pattern(finalDay,start+i)][1])}
+      </div>`).join('')
+    return `<div>
+      <div class="segmentName"><span class="seg">${letter}</span>${caption}<span class="rule"></span><span class="instruction">${play}</span></div>
+      <div class="score">${measures}</div>
+    </div>`
+  }
+  const score = page(9,'第 29、30 日　／　完整練習譜','十六小節伴奏',
+    '由左至右，每格四拍。先數一小節，再由 Em 開始。試用 52 至 56 BPM，跟得舒服就得。',
+    `<div class="body">
+      ${segment(0,'A','輕聲彈兩行','每拍向下掃一次')}
+      ${segment(8,'B','掃闊少少','第 2、4 拍之後加上掃，尾格只掃一下')}
+      ${hint('記住兩個位','第 8、9 小節都係 G，手形留低，只改力度同掃法。第 16 小節只喺第 1 拍掃 G，等佢響到數完 4，先用手掌輕貼弦收音。')}
+      <div>
+        <div class="sub">聽返自己嘅錄音</div>
+        <div class="review">${['彈足 16 小節','兩段有分別','最後一個 G 響足四拍'].map(check).join('')}</div>
+        ${journal('下次想改善')}
+      </div>
+    </div>`, '甩拍就繼續數，望下一格接返。初試可以全程每小節淨掃第 1 拍。')
+
+  paper.innerHTML = intro + pulse + lessons + score
+})()
+
+const jpExtension = [
+  [
+    '講喜好｜我鍾意結他',
+    '講自己鍾意咩，可以用「名詞＋が好きです」。が 前面放你鍾意嘅嘢。問朋友鍾意咩，就將名詞換成 何，講「何が好きですか」（なにがすきですか）。',
+    [['音楽','おんがく','ongaku','音樂'],['ギター','ぎたー','gitā','結他'],['好きです','すきです','suki desu','鍾意']],
+    ['ギターが好きです。','ぎたーがすきです','gitā ga suki desu.','我鍾意結他。'],
+    '2 分鐘讀「音楽が好きです」同「ギターが好きです」。3 分鐘扮朋友問「何が好きですか」，輪流用音樂、結他同壽司回答。最後 2 分鐘遮住例句，錄低一問一答，聽返有冇講到 が。',
+    ['用今日句式講「我鍾意結他」，「ギター＿＿好きです」填咩？','が','を','で','用 好きです 講喜好，鍾意嘅對象用 が 標示。']
+  ],
+  [
+    '講習慣｜鍾意，但唔常彈',
+    '普段は 即係「平時」。弾きます 係彈樂器，將 ます 換成 ません 就變成否定。あまり 配合否定講習慣，表示做得唔多，間中仍然會做。',
+    [['普段','ふだん','fudan','平時'],['弾きます','ひきます','hikimasu','彈奏'],['あまり','あまり','amari','唔係好（配合否定）']],
+    ['普段はあまりギターを弾きません。','ふだんはあまりぎたーをひきません','fudan wa amari gitā o hikimasen.','我平時唔係成日彈結他。'],
+    '2 分鐘交替讀 弾きます 同 弾きません。3 分鐘扮朋友問「普段はギターを弾きますか」，先答平時有彈，再改答唔常彈。最後 2 分鐘連講兩句，先講鍾意結他，再講平時唔常彈。',
+    ['朋友話「あまりギターを弾きません」，佢講緊咩？','平時唔常彈結他','從來都唔彈結他','唔鍾意結他','あまり 加否定表示頻率低，仍然可以間中彈，亦冇講鍾唔鍾意。']
+  ],
+  [
+    '安排練習｜幾點、喺邊度',
+    '具體鐘點後面用 に，例如 午後三時に。做一件事嘅地方用 で，例如 家で。順住「幾點＋に／地方＋で／練咩」三段講，就可以交代練習安排。',
+    [['午後三時','ごごさんじ','gogo sanji','下晝三點'],['家','いえ','ie','屋企'],['練習します','れんしゅうします','renshū shimasu','練習']],
+    ['午後三時に家でギターを練習します。','ごごさんじにいえでぎたーをれんしゅうします','gogo sanji ni ie de gitā o renshū shimasu.','我下晝三點喺屋企練結他。'],
+    '2 分鐘分開讀「午後三時に」「家で」「ギターを練習します」。3 分鐘問自己「何時に？」同「どこで？」，逐個答。最後 2 分鐘將時間換成 午後八時（ごごはちじ），唔望字講晒成句。',
+    ['「午後三時＿＿家＿＿ギターを練習します」依次填咩？','に、で','で、に','に、に','三點係具體時間，用 に。屋企係練結他嘅地方，用 で。']
+  ],
+  [
+    '回顧尋日｜有冇彈過',
+    '講已經過去嘅事，肯定句將 ます 換成 ました，否定句將 ません 換成 ませんでした。昨日は 讀 きのうは，は 做助詞讀 wa。',
+    [['昨日','きのう','kinō','尋日'],['弾きました','ひきました','hikimashita','彈咗'],['弾きませんでした','ひきませんでした','hikimasen deshita','冇彈（過去）']],
+    ['昨日はギターを弾きませんでした。','きのうはぎたーをひきませんでした','kinō wa gitā o hikimasen deshita.','我尋日冇彈結他。'],
+    '2 分鐘讀兩個過去式，將句尾講清楚。3 分鐘問「昨日はギターを弾きましたか」，輪流答有彈同冇彈。最後 2 分鐘按自己尋日實況答一次，再扮朋友講相反答案。',
+    ['朋友問尋日有冇彈結他，想答「冇彈」，邊個句尾啱？','弾きませんでした。','弾きました。','弾きません。','ませんでした 同時表達否定同過去。ました 係過去肯定，ません 本身冇表示過去。']
+  ],
+  [
+    '講心願｜想去樂器店',
+    '講自己想做咩，將動詞尾嘅 ます 換成 たいです。行きます 變成 行きたいです，弾きます 變成 弾きたいです。去樂器店用 楽器店に，喺店入面彈就用 楽器店で。',
+    [['楽器店','がっきてん','gakkiten','樂器店'],['行きたいです','いきたいです','ikitai desu','想去'],['弾きたいです','ひきたいです','hikitai desu','想彈']],
+    ['楽器店でギターを弾きたいです。','がっきてんでぎたーをひきたいです','gakkiten de gitā o hikitai desu.','我想喺樂器店彈結他。'],
+    '2 分鐘將 行きます、弾きます 輪流改成想做嘅講法。3 分鐘答「どこに行きたいですか」（想去邊？），再講想喺嗰度做咩。最後 2 分鐘遮住文字，連講想去樂器店同想喺店入面彈結他。',
+    ['只講「我想去樂器店」，邊句最準確？','楽器店に行きたいです。','楽器店に行きました。','楽器店で弾きたいです。','行きたいです 係想去，行きました 係去咗。最後一句講想喺店入面彈。']
+  ],
+  [
+    '問准店員｜可唔可以試彈',
+    '先記兩組動詞變化。弾きます 變 弾いて，読みます 變 読んで。喺呢種「て形」後面加 もいいですか，就係問可唔可以做。聽到店員答「はい、どうぞ」（可以，請）先拎起結他。',
+    [['このギター','このぎたー','kono gitā','呢支結他'],['弾いて','ひいて','hiite','彈（て形）'],['読んで','よんで','yonde','讀（て形）']],
+    ['このギターを弾いてもいいですか。','このぎたーをひいてもいいですか','kono gitā o hiite mo ii desu ka?','我可唔可以試彈呢支結他？'],
+    '2 分鐘讀「弾いて／もいいですか」同「読んで／もいいですか」。3 分鐘分別問可唔可以彈呢支結他、睇呢本書（この本）。最後 2 分鐘扮入店，先講 すみません，再問准試彈，同店員一問一答。',
+    ['想問可唔可以睇呢本書，「この本を＿＿もいいですか」填咩？','読んで','読みます','読みたいです','読みます 嘅て形係 読んで。接住 もいいですか，就係問可唔可以睇。']
+  ],
+  [
+    '約朋友｜邀請同婉拒',
+    '將 行きます 改成 行きませんか，可以客氣噉邀請朋友一齊去。答應可以講 いいですね（好呀）。如果星期六唔得閒，可以講「すみません、土曜日はちょっと…」，輕輕收住句尾。',
+    [['土曜日','どようび','doyōbi','星期六'],['一緒に','いっしょに','issho ni','一齊'],['土曜日はちょっと…','どようびはちょっと','doyōbi wa chotto…','星期六就有啲唔方便……']],
+    ['土曜日、一緒に楽器店に行きませんか。','どようび、いっしょにがっきてんにいきませんか','doyōbi, issho ni gakkiten ni ikimasen ka?','星期六一齊去樂器店好唔好？'],
+    '2 分鐘將「楽器店に行きます」改成邀請。3 分鐘扮兩個朋友對話，第一輪答應，第二輪婉拒星期六。最後 2 分鐘遮住文字，重講邀請同婉拒，留意 ちょっと 後面有冇停低。',
+    ['你約朋友星期六去樂器店，佢答「すみません、土曜日はちょっと…」。最可能係咩意思？','星期六唔太方便','答應星期六去','想你早少少到','喺回應邀請嘅情境，日期後面接 ちょっと 再停低，通常係婉拒嗰個日子。']
+  ],
+  [
+    '改約星期日｜約實時間地點',
+    '星期六唔方便，可以先問「日曜日はどうですか」（星期日點呀？）。對方答應之後，將 会います 嘅 ます 換成 ましょう，提議一齊見面。鐘點用 に，見面地點用 で。',
+    [['日曜日','にちようび','nichiyōbi','星期日'],['駅の前','えきのまえ','eki no mae','車站前面'],['会いましょう','あいましょう','aimashō','我哋見面啦']],
+    ['日曜日の午後三時に駅の前で会いましょう。','にちようびのごごさんじにえきのまえであいましょう','nichiyōbi no gogo sanji ni eki no mae de aimashō.','星期日下晝三點喺車站前面見啦。'],
+    '2 分鐘分段讀星期日下晝三點、車站前面、見面啦。3 分鐘由朋友婉拒星期六開始，提議星期日，等對方答應再約實時間地點。最後 2 分鐘改約喺 楽器店の前（樂器店門前），講晒成句。',
+    ['朋友已經答應星期日去，想提議喺車站前面見，邊句啱？','駅の前で会いましょう。','駅の前で会いました。','駅の前で会いませんでした。','ましょう 用嚟提議一齊做。後兩句都係講過去有冇見面。']
+  ],
+  [
+    '最後實戰｜約朋友試兩支結他',
+    '數結他可以用 本，一支讀 一本（いっぽん）。有兩支揀，もう一本のギター 指另一支。試完想講「呢支輕啲」，可以指住其中一支講「こちらのほうが軽いです」（こちらのほうがかるいです）。',
+    [['もう一本','もういっぽん','mō ippon','多一支'],['見せてください','みせてください','misete kudasai','請畀我睇吓'],['軽い','かるい','karui','輕（重量）']],
+    ['すみません、もう一本のギターも見せてください。','すみません、もういっぽんのぎたーもみせてください','sumimasen, mō ippon no gitā mo misete kudasai.','唔好意思，另一支結他都請畀我睇吓。'],
+    '2 分鐘約朋友去樂器店，講實時間同地點。3 分鐘扮入店，問准試彈，再請店員畀你睇另一支，最後講邊支輕啲。最後 2 分鐘唔望字錄低全段，聽返有冇講齊邀請、約見、試彈、睇另一支同比較。',
+    ['「もう一本のギターも見せてください」想店員做咩？','畀你睇埋另一支結他','替你彈一次結他','幫你買多一支結他','もう一本 指另一支，も 係「都」，見せてください 係請對方畀你睇。']
+  ]
+];
+
+const jpLessons = [
+  [
+    "五十音速覽｜一日重溫平假名",
+    "先橫讀每行，再直讀同一個母音。重點認清 し（shi）、ち（chi）、つ（tsu）、ふ（fu）同 ん（n）。を 做助詞讀 o，ん 自己佔一拍。",
+    [["すし","すし","sushi","壽司"],["みかん","みかん","mikan","蜜柑"],["ほん","ほん","hon","書"]],
+    ["ほんをよむ。","ほんをよむ","hon o yomu.","睇書。"],
+    "拍手讀「ほ・ん・を・よ・む」，再唔望提示講一次。試吓由 つ、し、ち、ふ 搵出 tsu 同 chi，將最易混淆嗰兩個字寫低。",
+    ["邊一組讀音同「し・ち・つ・ふ」相符？","shi・chi・tsu・fu","chi・shi・tsu・fu","shi・tsu・chi・fu","し 讀 shi，ち 讀 chi，つ 讀 tsu，ふ 讀 fu。先分開讀一次，再打亂次序重試。"]
+  ],
+  [
+    '濁音｜兩點令讀音改變',
+    '加上右上角兩點，か→が、さ→ざ、た→だ、は→ば。讀 かぎ 時，留意 ぎ 係 gi。想請人畀你一樣嘢，用「名詞＋をください」。',
+    [['かぎ','かぎ','kagi','鎖匙'],['みず','みず','mizu','水'],['でんわ','でんわ','denwa','電話']],
+    ['みずをください。','みずをください','mizu o kudasai.','請畀杯水我。'],
+    '輪流讀 か／が、す／ず、て／で。跟住用例句問人攞水，再將 みず 換成 かぎ，講一次攞鎖匙。',
+    ['喺 す 右上角加兩點，會變成咩？','ず','づ','ぷ','す 加兩點係 ず。づ 由 つ 變出嚟，ぷ 就係 ふ 加小圓圈。']
+  ],
+  [
+    '半濁音｜分清 ば 同 ぱ',
+    'は行 右上角加小圓圈就係 ぱぴぷぺぽ，讀 pa、pi、pu、pe、po。對住 ほ、ぼ、ぽ 讀一次。いきます 係 いく 嘅禮貌講法。',
+    [['えんぴつ','えんぴつ','enpitsu','鉛筆'],['さんぽ','さんぽ','sanpo','散步'],['たんぽぽ','たんぽぽ','tanpopo','蒲公英']],
+    ['さんぽにいきます。','さんぽにいきます','sanpo ni ikimasu.','我去散步。'],
+    '用手指喺空中寫 ほ、ぼ、ぽ。讀出「さんぽにいきます」，再用やま（山） 講「我去山上」。',
+    ['さんぽ 最後一個假名係點組成？','ほ 加小圓圈','ほ 加兩點','は 加小圓圈','ほ 加小圓圈係 ぽ，讀 po。ほ 加兩點係 ぼ，は 加小圓圈係 ぱ。']
+  ],
+  [
+    '拗音｜兩個字夾埋一拍',
+    'き、し、ち 等假名配細寫嘅 ゃ、ゅ、ょ，合起來讀一拍。きゃ 讀 kya，しゃ 讀 sha，ちゃ 讀 cha。大細字好重要，きや 要分開讀兩拍。',
+    [['おちゃ','おちゃ','ocha','茶'],['しゃしん','しゃしん','shashin','相片'],['きゃく','きゃく','kyaku','客人']],
+    ['おちゃをください。','おちゃをください','ocha o kudasai.','請畀杯茶我。'],
+    '拍手讀 お・ちゃ 同 しゃ・し・ん，再講「請畀杯茶我」。最後比較 きゃ 同 きや，前者一下，後者兩下。',
+    ['しゃしん 有幾多拍？','3 拍','4 拍','2 拍','しゃ 夾埋一拍，し 同 ん 各一拍，總共三拍。']
+  ],
+  [
+    '促音｜細 っ 要留一拍',
+    '細 っ 唔讀 tsu，但要留一拍。讀 きって 時，き 之後先擺好發 t 音嘅舌位，停一拍先出 て。羅馬字會將後面嘅輔音寫兩次。',
+    [['きって','きって','kitte','郵票'],['きっぷ','きっぷ','kippu','車票'],['ざっし','ざっし','zasshi','雜誌']],
+    ['きっぷをください。','きっぷをください','kippu o kudasai.','請畀張車票我。'],
+    '讀 き・っ・ぷ，第二拍合埋雙唇，第三拍先放開。再扮去郵局，將例句嘅車票換成郵票。',
+    ['想買郵票，應該講邊句？','きってをください。','きっぷをください。','ざっしをください。','きって 係郵票，きっぷ 係車票。兩個詞都有細 っ，分別喺最後一拍。']
+  ],
+  [
+    '長音｜拖長一拍，意思會變',
+    '長音要保持母音多一拍。おばさん 同 おばあさん 差一拍，意思都唔同。くうこう 入面 くう 同 こう 各讀兩拍，羅馬字用 ū 同 ō 標示。',
+    [['おばさん','おばさん','obasan','阿姨'],['おばあさん','おばあさん','obāsan','婆婆'],['くうこう','くうこう','kūkō','機場']],
+    ['くうこうはどこですか。','くうこうはどこですか','kūkō wa doko desu ka?','機場喺邊度？'],
+    '分別用四拍同五拍讀「阿姨」同「婆婆」。再讀 く・う・こ・う，接住問機場喺邊。例句嘅 は 做助詞，讀 wa。',
+    ['邊個詞嘅 ば 後面要將 a 音拉長多一拍？','おばあさん','おばさん','くうこう','お・ば・あ・さ・ん 共五拍。ば 後面多一個 あ，就要保持 a 音多一拍。']
+  ],
+  [
+    '打招呼｜時間同場合',
+    '朝早用 おはようございます，日間用 こんにちは，夜晚用 こんばんは。後兩句結尾嘅 は 讀 wa。初次見面可以加 はじめまして，見過面就唔使再講。',
+    [['おはようございます','おはようございます','ohayō gozaimasu','早晨'],['こんにちは','こんにちは','konnichiwa','你好（日間）'],['こんばんは','こんばんは','konbanwa','晚上好']],
+    ['はじめまして。','はじめまして','hajimemashite.','初次見面，請多多指教。'],
+    '想像下午第一次見同學，先打招呼，再講例句。夜晚又撞到同一位同學，今次淨係用夜晚嘅問候語。',
+    ['夜晚再見到一位熟人，邊句最合適？','こんばんは。','おはようございます。','はじめまして。','こんばんは 用喺夜晚。朝早講 おはようございます，初次見面先講 はじめまして。']
+  ],
+  [
+    '自我介紹｜講自己係邊個',
+    '「A は B です」用嚟講 A 係 B。は 標示今句講緊邊個，讀 wa。です 令語氣有禮貌。今日開始對住常見漢字認讀，睇平假名就知道點講。',
+    [['私','わたし','watashi','我'],['学生','がくせい','gakusei','學生'],['先生','せんせい','sensei','老師']],
+    ['私は学生です。','わたしはがくせいです','watashi wa gakusei desu.','我係學生。'],
+    '扮演學生，先講初次見面，再講例句。接住將「学生」換成你嘅名，講一次「私は＿＿です」。',
+    ['「私は学生です」入面，は 應該讀咩？','wa','ha','o','は 喺呢句標示主題「我」，做主題助詞讀 wa。']
+  ],
+  [
+    '問物件｜分清呢個同嗰個',
+    'これ 指近自己嘅嘢，それ 指近對方嘅嘢，あれ 指離雙方都遠嘅嘢。問「係咩」用 何ですか，何 喺呢度讀 なん。句尾加 か 就係問句。',
+    [['これ','これ','kore','呢個（近自己）'],['それ','それ','sore','嗰個（近對方）'],['あれ','あれ','are','嗰個（離雙方都遠）']],
+    ['これは何ですか。','これはなんですか','kore wa nan desu ka?','呢個係咩？'],
+    '將一本書放喺面前，用例句問，再答「本です」（ほんです）。想像本書喺朋友手上，換一個指示詞再問。',
+    ['朋友手上拎住一樣嘢，離你好遠但近佢。點問嗰樣係咩？','それは何ですか。','これは何ですか。','あれは何ですか。','物件近聽你講嘢嗰個人，用 それ。あれ 要離兩個人都遠。']
+  ],
+  [
+    '講數量｜要一個定兩個',
+    '數一般物件可以用 一つ、二つ、三つ。買嘢時先講物件，再講 を、數量、ください。留意 三つ 嘅 っ，み・っ・つ 一共三拍。',
+    [['一つ','ひとつ','hitotsu','一個'],['二つ','ふたつ','futatsu','兩個'],['三つ','みっつ','mittsu','三個']],
+    ['りんごを二つください。','りんごをふたつください','ringo o futatsu kudasai.','請畀兩個蘋果我。'],
+    '先用例句要兩個蘋果，再改口要三個。最後將 りんご 換成第 1 日嘅 みかん，講一次要一個蜜柑。',
+    ['「りんごを＿＿ください」想要三個，填咩？','三つ','一つ','二つ','三つ 讀 みっつ。二つ 係兩個，一つ 係一個。']
+  ],
+  [
+    '問時間｜而家幾點',
+    '今 讀 いま，何時 喺問鐘點時讀 なんじ。講整點可以用數字加 時，例如 三時 係三點。簡短回答只要講「三時です」。',
+    [['今','いま','ima','而家'],['何時','なんじ','nanji','幾點'],['三時','さんじ','sanji','三點鐘']],
+    ['今、何時ですか。','いま、なんじですか','ima, nanji desu ka?','而家幾點？'],
+    '扮兩個人對話，一個人問時間，另一個人答三點。跟住唔睇文字，將問題同答案一口氣講多次。',
+    ['聽到「今、何時ですか」，想答三點，講咩？','三時です。','三つです。','学生です。','三時 係三點鐘。三つ 用嚟數物件，冇講到時間。']
+  ],
+  [
+    '餐廳｜睇餐牌同落單',
+    '外來語常用片假名，例如 メニュー。中間嘅 ニュ 讀 nyu，最後嘅 ー 拉長前面個音。指住餐牌講 これ，再加數量同 お願いします，就可以落單。',
+    [['メニュー','めにゅー','menyū','餐牌'],['お水','おみず','omizu','飲用水'],['お会計','おかいけい','okaikei','結帳']],
+    ['これを一つお願いします。','これをひとつおねがいします','kore o hitotsu onegai shimasu.','唔該，我要呢個一份。'],
+    '先講「メニューをお願いします」攞餐牌，再指住一道菜落單。食完試吓講「お会計をお願いします」埋單。',
+    ['食完想埋單，「＿＿をお願いします」應該填咩？','お会計','メニュー','お水','お会計 係結帳。メニュー 係餐牌，お水 係飲用水。']
+  ],
+  [
+    '購物｜問價同聽價錢',
+    '問價用 いくらですか。円 做金額單位讀 えん。百円 係一百日圓，前面加 五 就變成五百日圓。留意數字喺金額單位前面。',
+    [['いくら','いくら','ikura','幾多錢'],['百円','ひゃくえん','hyaku en','一百日圓'],['五百円','ごひゃくえん','gohyaku en','五百日圓']],
+    ['これはいくらですか。','これはいくらですか','kore wa ikura desu ka?','呢樣嘢幾多錢？'],
+    '拎兩件物件扮做店員同客人。客人逐件問價，店員先答「百円です」，第二件答「五百円です」。',
+    ['店員答「ごひゃくえんです」，即係幾多錢？','500 日圓','100 日圓','5 日圓','ご 係五，ひゃく 係百，合埋係五百。最後嘅 えん 係日圓。']
+  ],
+  [
+    '問路｜先開口，再聽方向',
+    '用 すみません 引起對方注意，再問「地方＋はどこですか」。駅 係車站。聽方向時，先捉住 右、左、まっすぐ 呢三個關鍵詞。',
+    [['右','みぎ','migi','右邊'],['左','ひだり','hidari','左邊'],['まっすぐ','まっすぐ','massugu','直行']],
+    ['すみません、駅はどこですか。','すみません、えきはどこですか','sumimasen, eki wa doko desu ka?','唔好意思，車站喺邊度？'],
+    '問一次車站喺邊，再將 駅 換成第 6 日嘅 くうこう。大聲讀「まっすぐ、右」，用手指畫出先直行再轉右嘅路線。',
+    ['聽到「ひだり」，應該望邊一邊？','左邊','右邊','正前方','左 讀 ひだり。右 讀 みぎ，まっすぐ 係直行。']
+  ],
+  [
+    '車站｜問去東京嘅月台',
+    '東京行き 讀 とうきょうゆき，意思係開往東京。の 將佢同 電車 連起來。問幾號月台用 何番線，聽到 二番線 就係二號月台。',
+    [['電車','でんしゃ','densha','電車'],['何番線','なんばんせん','nanbansen','幾號月台'],['二番線','にばんせん','nibansen','二號月台']],
+    ['東京行きの電車は何番線ですか。','とうきょうゆきのでんしゃはなんばんせんですか','tōkyō-yuki no densha wa nanbansen desu ka?','去東京嘅電車喺幾號月台？'],
+    '分三段讀「東京行きの／電車は／何番線ですか」。再扮職員答「二番線です」，用兩隻手指示意。',
+    ['想問月台編號，句尾要用邊一組？','何番線ですか。','何時ですか。','いくらですか。','何番線 問月台編號，何時 問時間，いくら 問價錢。']
+  ],
+  [
+    '旅館｜講明已經訂房',
+    '到櫃檯先講 予約しています，表示已經有預約。職員問「お名前は？」就用「自己嘅名＋です」回答。名前 前面加 お 係禮貌地問對方嘅名。',
+    [['予約','よやく','yoyaku','預約'],['名前','なまえ','namae','姓名'],['部屋','へや','heya','房間']],
+    ['予約しています。','よやくしています','yoyaku shite imasu.','我已經有預約。'],
+    '用傍晚入住做情境。先講晚上好，再講有預約。想像職員問「お名前は？」（おなまえは），用你揀嘅名加 です 回答。',
+    ['旅館職員問「お名前は？」，想知道咩？','你嘅姓名','要幾多間房','幾時退房','名前 係姓名，答自己嘅名再加 です 就可以。']
+  ],
+  [
+    '複習發音｜細字同長音',
+    'きて 係「嚟」，きって 係「郵票」，細 っ 會令後者多一拍。きょう 嘅 きょ 係拗音，夾埋一拍，再加 う 拉長一拍。',
+    [['来て','きて','kite','嚟（請求語氣）'],['切手','きって','kitte','郵票'],['今日','きょう','kyō','今日']],
+    ['今日、来てください。','きょう、きてください','kyō, kite kudasai.','請你今日過嚟。'],
+    '先拍手讀 き・て、き・っ・て、きょ・う。再分別講「請今日過嚟」同「請畀張郵票我」，聽吓細 っ 有冇讀足一拍。',
+    ['邊個詞要讀三拍？','きって','きて','きょう','き・っ・て 係三拍。き・て 同 きょ・う 都係兩拍。']
+  ],
+  [
+    '聽唔清楚｜請對方再講一次',
+    'もう一度 係再一次，ゆっくり 係慢慢噉。將兩個要求放喺 お願いします 前面，對方就知道你想佢講多次同講慢啲。',
+    [['もう一度','もういちど','mō ichido','再一次'],['ゆっくり','ゆっくり','yukkuri','慢慢噉'],['お願いします','おねがいします','onegai shimasu','唔該你']],
+    ['もう一度、ゆっくりお願いします。','もういちど、ゆっくりおねがいします','mō ichido, yukkuri onegai shimasu.','唔該慢啲講多次。'],
+    '先講第 15 日嘅月台問題。想像職員答得太快，講例句請佢再講。第二次聽到「二番線です」，講返係幾號月台。',
+    ['只想請對方講慢啲，「＿＿お願いします」填咩？','ゆっくり','もう一度','お会計を','ゆっくり 指速度慢啲。もう一度 只要求再講一次，冇指定速度。']
+  ],
+  [
+    '實戰落單｜一次要兩樣',
+    '用 と 將兩組「食物＋を＋數量」連起來，最後講一次 お願いします。講完第一組稍停，第二組重新數，唔好撈亂兩樣嘢嘅數量。',
+    [['うどん','うどん','udon','烏冬'],['そば','そば','soba','蕎麥麵'],['お茶','おちゃ','ocha','茶']],
+    ['うどんを一つと、お茶を二つお願いします。','うどんをひとつと、おちゃをふたつおねがいします','udon o hitotsu to, ocha o futatsu onegai shimasu.','唔該，要一份烏冬同兩杯茶。'],
+    '先跟例句落一次單。第二次改成兩份蕎麥麵同一杯茶，記住交換數量。最後用第 12 日嘅句子埋單。',
+    ['聽到「そばを二つと、お茶を一つ」，要準備咩？','兩份蕎麥麵同一杯茶','一份蕎麥麵同兩杯茶','兩份烏冬同一杯茶','二つ 跟住 そば，指兩份蕎麥麵。一つ 跟住 お茶，指一杯茶。']
+  ],
+  [
+    '實戰搭車｜確認目的地',
+    'これ 可以單獨指「呢個」，この 後面要接名詞，例如 この電車。表示方向嘅助詞 へ 讀 e。將目的地放喺 へ 前，再問 行きますか。',
+    [['この','この','kono','呢個（後接名詞）'],['京都','きょうと','kyōto','京都'],['行きます','いきます','ikimasu','去（禮貌講法）']],
+    ['この電車は京都へ行きますか。','このでんしゃはきょうとへいきますか','kono densha wa kyōto e ikimasu ka?','呢班電車去唔去京都？'],
+    '先問呢班電車去唔去京都。再將目的地換成 東京（とうきょう），講多次。假如對方答得快，就用第 18 日嘅句子請佢講慢啲。',
+    ['「京都へ行きます」入面嘅 へ 讀咩？','e','he','wa','へ 做方向助詞時讀 e。京都へ 即係往京都。']
+  ],
+  [
+    '旅館實戰｜自己完成入住對話',
+    'から 放喺時間後面，表示由嗰個時間開始。何時から 問由幾點開始，八時から 就係由八點開始。今日將打招呼、報預約、講姓名同問早餐時間連起來。',
+    [['朝ご飯','あさごはん','asagohan','早餐'],['何時から','なんじから','nanji kara','由幾點開始'],['八時','はちじ','hachiji','八點鐘']],
+    ['朝ご飯は何時からですか。','あさごはんはなんじからですか','asagohan wa nanji kara desu ka?','早餐由幾點開始？'],
+    '遮住例句，扮夜晚入住。講晚上好、有預約、自己個名，再問早餐開始時間。轉做職員答「八時からです」。最後錄低對話，聽返有冇講齊四項。',
+    ['問完早餐時間，職員答「八時からです」，即係咩？','八點開始','八點結束','早餐八百日圓','八時 係八點，から 係由嗰刻開始。八時からです 即係由八點開始。']
+  ],
+  ...jpExtension
+];
+
+const kanaRows=[
+ ['あいうえお','a i u e o'],['かきくけこ','ka ki ku ke ko'],['さしすせそ','sa shi su se so'],['たちつてと','ta chi tsu te to'],['なにぬねの','na ni nu ne no'],
+ ['はひふへほ','ha hi fu he ho'],['まみむめも','ma mi mu me mo'],['や　ゆ　よ','ya _ yu _ yo'],['らりるれろ','ra ri ru re ro'],['わ　　　を','wa _ _ _ o'],['ん','n']
+];
+const jpStages=['五十音同發音','由發音到日常會話','問時間、購物同搭車','旅行實戰','入住、喜好同經歷','約朋友去試結他'];
+const jpKey='daily-practice-30.nihongo.v2',tabKey='daily-practice-30.course';
+function importEarlierLessons(old){
+ const updated={day:Math.max(1,old.day-9),records:{}};
+ const rows=Array.from({length:10},(_,i)=>old.records[i+1]);
+ const archive=rows.map((r,i)=>{
+  if(!(r?.played||r?.passed||r?.note||r?.steps?.some(Boolean)||r?.quiz?.solved?.length))return '';
+  const status=r.played?'已練習':'練習 '+(r.steps?.filter(Boolean).length||0)+'/3';
+  const score=r.passed?'小測過關':'小測 '+(r.quiz?.solved?.length||0)+'/3';
+  return '舊版第 '+(i+1)+' 日　'+status+'　'+score+(r.note?'\n'+r.note:'');
+ }).filter(Boolean).join('\n\n');
+ if(archive){
+  const played=rows.every(r=>r?.played),passed=rows.every(r=>r?.passed);
+  updated.records[1]={played,passed,steps:[played,played,played],archive};
+  if(passed)updated.records[1].quiz={solved:[0,1,2],queue:[],review:[]};
+ }
+ for(let n=11;n<=30;n++)if(old.records[n])updated.records[n-9]=old.records[n];
+ return updated
+}
+let jdb={day:1,records:{}},jpDay,jr,jactive=false,firstTab='guitar',jpOK=true;
+try{
+ const saved=JSON.parse(localStorage.getItem(jpKey));
+ if(saved?.records&&jpLessons[saved.day-1])jdb=saved;
+ else{
+  const old=JSON.parse(localStorage.getItem('daily-practice-30.nihongo.v1'));
+  if(old?.records&&jpLessons[old.day-1])jdb=importEarlierLessons(old)
+ }
+ firstTab=localStorage.getItem(tabKey)||firstTab;
+}catch{jpOK=false}
+const tagged=(w,cls='')=>'<span class="'+cls+'" lang="ja">'+w+'</span>';
+function saveJP(){
+ try{localStorage.setItem(jpKey,JSON.stringify(jdb))}catch{jpOK=false}
+ $('jpWarning').hidden=jpOK;
+ if(!jpOK)$('jpNoteHint').textContent='暫時只記錄到今次練習，離開前請匯出。'
+}
+function jpMap(){
+ return jpStages.map((name,i)=>'<div class="group"><h3><span>'+num(i+1)+'</span>'+name+'</h3><div class="five">'+jpLessons.slice(5*i,5*i+5).map(([title],j)=>{
+ const n=i*5+j+1,r=jdb.records[n]||{},msg='日文第 '+n+' 日　'+title+(r.played?'，已練習':'')+(r.passed?'，小測過關':'');
+ return '<button data-jp="'+n+'" class="'+(n===jpDay?'today ':'')+(r.played?'played ':'')+(r.passed?'passed':'')+'" '+(n===jpDay?'aria-current="step"':'')+' title="'+msg+'" aria-label="'+msg+'">'+n+'</button>'
+ }).join('')+'</div></div>').join('')
+}
+function jpProgress(){
+ saveJP();
+ const list=Object.values(jdb.records),count=list.filter(r=>r.played).length,passed=list.filter(r=>r.passed).length;
+ $('jpStats').innerHTML='<div class="summary">練習 <b>'+count+'</b> / 30<span>小測 '+passed+' / 30</span></div><div class="track"><i style="width:'+count*100/30+'%"></i></div>';
+ $('jpMap').innerHTML=jpMap();
+ $('jpFinish').textContent=jr.played?'✓ 已練習　取消':'完成今日練習';
+ $('jpFinish').setAttribute('aria-pressed',String(!!jr.played));
+ $('jpClosing').textContent=jr.played&&jr.passed?'今日練習同小測都完成咗。':jr.passed?'小測過關。合埋筆記再講一次。':'每日讀一次，再試唔睇提示講一次。';
+ $('qStat').textContent=jr.passed?'✓ 已過關':(jr.quiz?.solved.length||0)+' / 3 題';
+ $('toQuiz').textContent=jr.passed?'重溫小測':'小測 '+(jr.quiz?.solved.length||0)+'/3'
+}
+function speakJP(t){
+ const synth=window.speechSynthesis,voice=synth?.getVoices().find(v=>/^ja([-_]|$)/i.test(v.lang)&&v.localService);
+ if(!voice){$('jpAudio').textContent='搵唔到裝置內置嘅日語語音。可先跟假名同羅馬字讀，安裝日語語音後再試。';toast('未有本機日語語音，可先跟羅馬字讀。');return}
+ synth.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.voice=voice;u.rate=.82;
+ u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))toast('播放唔到，請用下面嘅讀音提示。')};
+ synth.speak(u);$('jpAudio').textContent='裝置日語合成讀音 · 句子入面嘅助詞讀法以羅馬字提示為準。'
+}
+function jpChars(n){
+ const sets=[
+ [['が','ga'],['ざ','za'],['だ','da'],['ば','ba'],['ぎ','gi'],['ず','zu'],['で','de']],
+ [['ぱ','pa'],['ぴ','pi'],['ぷ','pu'],['ぺ','pe'],['ぽ','po']],
+ [['きゃ','kya'],['しゅ','shu'],['ちょ','cho'],['りょ','ryo'],['にゅ','nyu']],
+ [['きて','kite'],['きって','kitte'],['さか','saka'],['さっか','sakka']],
+ [['おばさん','obasan'],['おばあさん','obāsan'],['ここ','koko'],['こうこう','kōkō']]
+ ];
+ return sets[n-2]
+}
+function kanaGrid(){
+ return kanaRows.map(([str,r])=>'<div>'+Array.from(str).map((c,i)=>c==='　'?'<span></span>':kanaBtn([c,r.split(' ')[i]])).join('')+'</div>').join('')
+}
+function kanaBtn([s,r]){return '<button class="kana" data-say="'+s+'" aria-label="聽 '+s+' 讀音">'+tagged(s)+'<small>'+r+'</small></button>'}
+function wordLine([s,k,r,m],sentence=false){
+ return '<div class="wordLine"><div>'+tagged(s,'jpWord')+'<div class="jpReading">'+(s===k?'':tagged(k)+'　')+r+'</div></div><span class="translation">'+m+'</span><button class="listen" data-say="'+(sentence?s:k)+'" aria-label="聽'+(sentence?'例句':'單字')+s+'">▷ 聽</button></div>'
+}
+function jpQuestions(n){
+ const [t,h,w,phrase,task,question]=jpLessons[n-1],x=(n-1)%3,a=w[x];
+ const choice=(ask,ans,opts,why)=>({kind:'choice',ask,answers:[ans],options:opts,why});
+ const q1=choice('「'+a[0]+'」係咩意思？',a[3],w.map(y=>y[3]),a[0]+'（'+a[2]+'）即係「'+a[3]+'」。');
+ const q2=choice(question[0],question[1],question.slice(1,4),question[4]);
+ let q3;
+ if(n===1){
+  q3=choice('讀「みかん」要拍幾多下手？','3 拍',['2 拍','3 拍','4 拍'],'み・か・ん 一共三拍，ん 自己佔一拍。')
+ }else{
+  const last=n<5?n-1:n-4,v=jpLessons[last-1][2],i=n%3;
+  q3=choice('重溫第 '+last+' 日　「'+v[i][3]+'」日文點講？',v[i][0],v.map(y=>y[0]),v[i][0]+'（'+v[i][2]+'）即係「'+v[i][3]+'」。讀一次先繼續。')
+ }
+ const pieces={
+  2:['み','ず','を','ください。'],4:['お','ちゃ','を','ください。'],
+  6:['くうこう','は','どこ','ですか。'],8:['私','は','学生','です。'],9:['これ','は','何','ですか。'],
+  10:['りんご','を','二つ','ください。'],12:['これ','を','一つ','お願いします。'],13:['これ','は','いくら','ですか。'],
+  14:['すみません、','駅は','どこ','ですか。'],15:['東京行きの','電車は','何番線','ですか。'],
+  20:['この','電車は','京都へ','行きますか。'],21:['朝ご飯','は','何時から','ですか。'],
+  22:['ギター','が','好き','です。'],24:['午後三時に','家で','ギターを','練習します。'],
+  25:['昨日は','ギターを','弾きません','でした。'],26:['楽器店で','ギターを','弾きたい','です。'],
+  27:['このギターを','弾いて','もいい','ですか。'],28:['土曜日、','一緒に','楽器店に','行きませんか。'],
+  29:['日曜日の','午後三時に','駅の前で','会いましょう。'],30:['すみません、','もう一本の','ギターも','見せてください。']
+ };
+ if(pieces[n])q3={kind:'tile',ask:'砌返今日例句　「'+phrase[3]+'」',answers:pieces[n],why:phrase[0]+'　'+phrase[2]};
+ return [q1,q2,q3]
+}
+function renderDialogue(n){
+ const section=$('jpDialogue');
+ section.hidden=n<22;
+ if(n<22){section.replaceChildren();return}
+ let step=0;
+ const turns=jpScenes[n-22];
+ function showTurn(){
+  const [who,line,reading,meaning,ask,response]=turns[step];
+  const reply=typeof response==='number'?jpLessons[response-1][3]:response;
+  section.innerHTML='<div class="row"><h2>輪到你答</h2><span class="sceneNo">'+(turns.length===1?'口語練習':'第 '+(step+1)+' / '+turns.length+' 回合')+'</span></div>'+
+   '<div class="promptSpeech"><div class="row"><b>'+who+'</b><button class="listen" data-say="'+line+'">▷ 聽</button></div>'+
+   tagged(line,'jpWord')+'<div class="jpReading">'+tagged(reading)+'</div><details><summary>睇中文意思</summary><p>'+meaning+'</p></details></div>'+
+   '<p class="responseTask"><b>你</b>'+ask+'</p>'+
+   '<details class="modelAnswer"><summary>講完先睇示範</summary>'+wordLine(reply,true)+'</details>'+
+   (turns.length>1?'<div class="row sceneMove"><button class="edge" id="scenePrev" '+(!step?'disabled':'')+'>← 上一句</button><button class="dark" id="sceneNext">'+(step===turns.length-1?'由頭再練':'下一句 →')+'</button></div>':'');
+  if(turns.length>1){
+   const go=i=>{step=i;showTurn();section.querySelector('h2').tabIndex=-1;section.querySelector('h2').focus({preventScroll:true});section.scrollIntoView({block:'start'})};
+   $('scenePrev').onclick=()=>go(step-1);$('sceneNext').onclick=()=>go((step+1)%turns.length)
+  }
+ }
+ showTurn()
+}
+function setJP(n,top=true){
+ if(!jpLessons[n-1])return;
+ if($('modal').open)$('modal').close();window.speechSynthesis?.cancel();
+ jpDay=jdb.day=n;jr=jdb.records[n]??={steps:[false,false,false]};jr.steps??=[false,false,false];
+ const [t,h,w,phrase,task]=jpLessons[n-1];
+ $('jpPhase').textContent='第 '+num(n)+' 日　/　'+jpStages[Math.floor((n-1)/5)];
+ $('jpTitle').textContent=t;$('jpIntro').textContent=h;
+ $('jpPrev').disabled=n===1;$('jpNext').disabled=n===30;
+ $('jpReadTitle').textContent=n===1?'46 個基本平假名':n<=6?'試讀呢幾個音':'今日一句';
+ $('hideSounds').hidden=n!==1;$('quickKana').hidden=n===1;$('kanaJump').hidden=n!==1;
+ $('hideSounds').setAttribute('aria-pressed','false');$('hideSounds').textContent='遮住讀音';
+ $('jpSet').className=n===1?'kanaTable summaryKana':'kanaSet'+(n===5||n===6?' compact':'')+(n===2?' moreKana':'')+(n>6?' isPhrase':'');
+ $('jpSet').innerHTML=n===1?kanaGrid():n<=6?jpChars(n).map(kanaBtn).join(''):wordLine(phrase,true);
+ $('jpAudio').textContent='撳字卡或「聽」試讀。使用裝置內置嘅日語語音。';
+ $('jpWords').innerHTML=w.map(v=>wordLine(v)).join('');
+ $('jpPhrase').hidden=n>6;
+ $('jpPhrase').innerHTML=n<=6?'<b>今日一句</b>'+wordLine(phrase,true):'';
+ $('jpView').classList.remove('mask');$('hideWord').textContent='遮住解釋';$('hideWord').setAttribute('aria-pressed','false');
+ const steps=[['3 分鐘',n===1?'橫讀一次五十音表。撳「遮住讀音」，隨手指五個字讀出嚟，再對答案。':n<=6?'逐格讀一次，再打亂次序認讀。碰到未學嘅字，先跟羅馬字讀。':'遮住解釋，讀一次今日例句，再用廣東話講返句意。'],['5 分鐘','讀熟三個詞。遮住解釋講中文，再用手遮住日文，由中文講返日文。'],['7 分鐘',task]];
+ $('jpTasks').innerHTML=steps.map(([time,txt],i)=>'<label><input type="checkbox" data-step="'+i+'" '+(jr.steps[i]?'checked':'')+'><b>'+time+'</b><span>'+txt+'</span></label>').join('');
+ $('oldNotes').hidden=!jr.archive;$('oldNotes').open=false;$('previousNotes').textContent=jr.archive||'';
+ $('jpNote').value=jr.note||'';$('nextJP').textContent=n===30?'回顧全期':'第 '+(n+1)+' 日 →';
+ renderDialogue(n);
+ mountQuiz({n,questions:jpQuestions(n)},jr,jpProgress);jpProgress();
+ if(top){$('jpTitle').focus({preventScroll:true});window.scrollTo(0,0)}
+}
+function openJP(mode){
+ const isMap=mode==='map';
+ $('modalTitle').textContent=isMap?'日文 · 30 日課表':'五十音 · 平假名';
+ $('modalBody').innerHTML=isMap?'<div class="stats">'+$('jpStats').innerHTML+'</div>'+jpMap():
+ '<p class="kanaHelp">由左至右讀。撳字卡聽本機日語語音。を 喺句子做助詞時讀 o。空格代表現代基本表冇呢個音。</p><div class="kanaTable">'+kanaGrid()+'</div><p class="kanaHelp">羅馬字上面嘅橫線代表長音，例如 ō 讀兩拍。小寫 っ 留一拍先出下個子音，きゃ 呢類組合就一拍讀完。</p>';
+ $('modal').showModal();$('modal').scrollTop=0
+}
+function switchTab(japanese,first=false){
+ if(!first&&jactive===japanese)return;
+ if($('modal').open)$('modal').close();
+ if(!first){stopBeat();resetTimer();window.speechSynthesis?.cancel()}
+ jactive=japanese;
+ try{localStorage.setItem(tabKey,japanese?'jp':'guitar')}catch{}
+ $('gView').hidden=japanese;$('jpView').hidden=!japanese;
+ $('gTab').setAttribute('aria-pressed',String(!japanese));$('jTab').setAttribute('aria-pressed',String(japanese));
+ $('how').textContent=japanese?'五十音表':'入門指南';
+ $('toSongs').hidden=japanese;
+ document.body.classList.toggle('learningJP',japanese);
+ $('quiz').querySelector('h2').textContent=japanese?'日文小測':'每日小測';
+ $(japanese?'jpQuizSlot':'gQuizSlot').appendChild($('quiz'));
+ document.title=(japanese?'日文':'木結他')+' · 雙課程 30 日練習簿';
+ if(japanese)setJP(jdb.day,false);
+ else if(first)changeDay(db.day,true);
+ else{mountQuiz(current,rec,progress);progress()}
+ if(!first)window.scrollTo(0,0)
+}
+$('gTab').onclick=()=>switchTab(false);$('jTab').onclick=()=>switchTab(true);
+$('mapBtn').onclick=()=>jactive?openJP('map'):openPanel('map');
+$('how').onclick=()=>jactive?openJP('guide'):openPanel('help');
+$('jpMap').onclick=e=>{const b=e.target.closest('[data-jp]');if(b)setJP(+b.dataset.jp)};
+$('modalBody').onclick=e=>jactive?$('jpMap').onclick(e):goMap(e);
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-say]');if(b)speakJP(b.dataset.say);
+ if(e.target.closest('.guideLink'))openJP('guide')
+});
+$('jpPrev').onclick=()=>setJP(jpDay-1);$('jpNext').onclick=()=>setJP(jpDay+1);
+$('skipKana').onclick=()=>setJP(2);
+$('hideSounds').onclick=()=>{
+ const cover=$('jpSet').classList.toggle('covered');
+ $('hideSounds').textContent=cover?'顯示讀音':'遮住讀音';
+ $('hideSounds').setAttribute('aria-pressed',String(cover))
+};
+$('nextJP').onclick=()=>jpDay===30?openJP('map'):setJP(jpDay+1);
+$('jpTasks').onchange=e=>{
+ jr.steps[+e.target.dataset.step]=e.target.checked;
+ jr.played=jr.steps.every(Boolean);jpProgress()
+};
+$('jpFinish').onclick=()=>{
+ jr.played=!jr.played;jr.steps.fill(jr.played);
+ for(const b of $('jpTasks').querySelectorAll('input'))b.checked=jr.played;
+ jpProgress()
+};
+$('hideWord').onclick=()=>{
+ const hide=$('jpView').classList.toggle('mask');
+ $('hideWord').textContent=hide?'顯示解釋':'遮住解釋';$('hideWord').setAttribute('aria-pressed',String(hide))
+};
+$('jpNote').oninput=()=>{jr.note=$('jpNote').value;saveJP()};
+$('jpExport').onclick=()=>{
+ const lines=jpLessons.map(([t],i)=>{const r=jdb.records[i+1]||{};return ['第 '+(i+1)+' 日　'+t,r.played?'已練習':'未完成練習',r.passed?'小測過關':'小測 '+(r.quiz?.solved?.length||0)+'/3',r.note||''].join('\n')});
+ if(jdb.records[1]?.archive)lines.push('舊版五十音練習記錄\n'+jdb.records[1].archive);
+ const a=document.createElement('a');a.download='日文練習記錄.txt';a.href=URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\n\n')],{type:'text/plain;charset=utf-8'}));document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+};
+const jpScenes=[
+ [['朋友','何が好きですか。','なにがすきですか','你鍾意咩？','講一樣你鍾意嘅嘢，試吓答「結他」。',22]],
+ [['朋友','よくギターを弾きますか。','よくギターをひきますか','你成日彈結他嗎？','你鍾意結他，但平時唔係好常彈。用「あまり」回答。',23]],
+ [['朋友','いつ、どこで練習しますか。','いつ、どこでれんしゅうしますか','你幾時喺邊度練習？','答佢下晝三點喺屋企練結他。',24]],
+ [['朋友','昨日もギターを弾きましたか。','きのうもギターをひきましたか','你尋日都有彈結他嗎？','用過去式講尋日冇彈。',25]],
+ [['朋友','楽器店で何をしたいですか。','がっきてんでなにをしたいですか','你想喺樂器店做咩？','用「たい」講你想喺樂器店彈結他。',26]],
+ [['店員','いらっしゃいませ。','いらっしゃいませ','歡迎光臨。','指住一支結他，問店員可唔可以試彈。',27]],
+ [['朋友','土曜日はちょっと……。','どようびはちょっと','星期六可能唔太方便……','對方婉拒咗星期六嘅邀請。試吓問星期日又點。',['じゃあ、日曜日はどうですか。','じゃあ、にちようびはどうですか','jā, nichiyōbi wa dō desu ka?','咁星期日點呀？']]],
+ [['朋友','日曜日なら大丈夫です。','にちようびならだいじょうぶです','星期日就冇問題。','提議星期日下晝三點喺車站前面見。',29]],
+ [['朋友','週末、何をしましょうか。','しゅうまつ、なにをしましょうか','週末做咩好？','邀請朋友星期六一齊去樂器店。',28],
+  ['朋友','土曜日はちょっと……。日曜日はどうですか。','どようびはちょっと。にちようびはどうですか','星期六唔太方便，星期日得唔得？','改約星期日下晝三點喺車站前面見。',29],
+  ['店員','いらっしゃいませ。','いらっしゃいませ','歡迎光臨。','攞起結他之前，先問店員可唔可以試彈。',27],
+  ['店員','はい、どうぞ。','はい、どうぞ','好呀，請試。','試完第一支，禮貌噉請店員畀你睇埋另一支。',30],
+  ['店員','こちらも人気ですよ。','こちらもにんきですよ','呢款亦都好受歡迎。','面前有兩支結他。問店員邊支比較輕。',['どちらのほうが軽いですか。','どちらのほうがかるいですか','dochira no hō ga karui desu ka?','邊支比較輕？']],
+  ['店員','両方持ってみてください。','りょうほうもってみてください','兩支都拎上手試吓。','試完兩支，指住你覺得輕啲嗰支，講出比較結果。',['こちらのほうが軽いです。','こちらのほうがかるいです','kochira no hō ga karui desu.','呢支比較輕。']]]
+];
+window.speechSynthesis?.getVoices();
+if(firstTab==='jp')changeDay(db.day,true);
+switchTab(firstTab==='jp',true);
+
+</script>
+<script>
+(() => {
+ 'use strict';
+ const get = id => document.getElementById(id);
+ const mobile = window.matchMedia('(max-width:950px)');
+ const installedMode = window.matchMedia('(display-mode: standalone)');
+ const nav = get('phoneNav');
+ const command = key => nav.querySelector('[data-go="'+key+'"]');
+ const jp = () => get('jTab').getAttribute('aria-pressed') === 'true';
+ const practice = () => jp() ? (get('jpDialogue').hidden?get('jpTasks'):get('jpDialogue')) : get('studio');
+ function select(key){
+  for(const btn of nav.children){
+   if(btn.dataset.go===key)btn.setAttribute('aria-current','location');
+   else btn.removeAttribute('aria-current');
+  }
+ }
+ function updateNav(){
+  command('practice').querySelector('span').textContent = jp()?(get('jpDialogue').hidden?'開口練':'對話'):'跟拍';
+  command('ref').querySelector('span').textContent = jp()?'五十音':'歌單';
+  command('quiz').querySelector('span').textContent = get('toQuiz').textContent.replace('重溫小測','重溫');
+  command('top').querySelector('span').textContent = (get(jp()?'jpPhase':'phase').textContent.split('　')[0]||'本課').replaceAll(' ','');
+  command('top').setAttribute('aria-label','返回本課開頭');
+  highlight()
+ }
+ let raf;
+ function highlight(){
+  if(!mobile.matches||raf)return;
+  raf=requestAnimationFrame(()=>{
+   raf=0;
+   const line=Math.min(200,innerHeight*.33);
+   const inView=el=>{const box=el.getBoundingClientRect();return box.top<=line&&box.bottom>=line};
+   let key='top';
+   if(!jp()&&inView(get('songPanel')))key='ref';
+   if(inView(practice()))key='practice';
+   if(inView(get('quiz'))||innerHeight+scrollY>=document.documentElement.scrollHeight-3)key='quiz';
+   select(key)
+  });
+ }
+ const watcher=new MutationObserver(updateNav);
+ for(const id of ['phase','jpPhase','toQuiz'])watcher.observe(get(id),{childList:true});
+ watcher.observe(get('jTab'),{attributes:true,attributeFilter:['aria-pressed']});
+ window.addEventListener('scroll',highlight,{passive:true});
+ window.addEventListener('resize',highlight);
+ nav.addEventListener('click',e=>{
+  const btn=e.target.closest('button');if(!btn)return;
+  const action=btn.dataset.go;
+  if(action==='top')window.scrollTo(0,0);
+  if(action==='practice')practice().scrollIntoView({block:'start'});
+  if(action==='ref')get(jp()?'how':'toSongs').click();
+  if(action==='quiz')get('toQuiz').click();
+  if(action==='map')get('mapBtn').click()
+ });
+ const course=new URLSearchParams(location.search).get('course');
+ if(course==='japanese'||course==='guitar'){
+  get(course==='japanese'?'jTab':'gTab').click();
+  history.replaceState(null,'',location.pathname+location.hash)
+ }
+ updateNav();
+ let promptInstall=null;
+ let installed=installedMode.matches||navigator.standalone===true;
+ let offline='checking';
+ function status(){
+  const connected=navigator.onLine;
+  const label=offline==='ready'?'已可離線':offline==='checking'?'準備離線版…':'離線版未就緒';
+  get('appTitle').textContent=installed?'每日練習簿':'安裝每日練習簿';
+  get('appTitleShort').textContent=installed?'應用程式':'安裝';
+  get('appStatus').textContent=connected?label:'目前離線';
+  get('appOpen').dataset.ready=offline;
+  get('cacheState').textContent=label;
+  get('networkLabel').textContent=offline==='failed'?'請連線重新整理，或者檢查瀏覽器有冇停用網站儲存。':(connected?'已連線':'目前離線')+(installed?' · 已安裝':'');
+  get('installAction').hidden=!promptInstall||installed;
+  get('installInfo').hidden=installed
+ }
+ get('appOpen').onclick=()=>{status();get('appDialog').showModal();get('appDialog').scrollTop=0};
+ get('closeApp').onclick=()=>get('appDialog').close();
+ window.addEventListener('beforeinstallprompt',event=>{
+  event.preventDefault();promptInstall=event;status()
+ });
+ get('installAction').onclick=async()=>{
+  const event=promptInstall;if(!event)return;
+  promptInstall=null;
+  try{await event.prompt();await event.userChoice}
+  catch{status();get('networkLabel').textContent='請用瀏覽器選單安裝。';return}
+  status()
+ };
+ window.addEventListener('appinstalled',()=>{installed=true;promptInstall=null;status()});
+ window.addEventListener('online',()=>{if(offline==='failed')enableOffline();status()});
+ window.addEventListener('offline',status);
+ async function enableOffline(){
+  if(!window.isSecureContext||!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol)){
+   offline='failed';status();return
+  }
+  offline='checking';status();
+  try{
+   const reg=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});
+   const worker=reg.installing;
+   if(worker)worker.addEventListener('statechange',()=>{
+    if(worker.state==='redundant'&&!reg.active){offline='failed';status()}
+   });
+   const active=await navigator.serviceWorker.ready;
+   if(active.scope!==reg.scope)throw new Error('Unexpected scope');
+   offline='ready';
+  }catch{offline='failed'}
+  status()
+ }
+ enableOffline()
+})();
+
+</script></body></html>

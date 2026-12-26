@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>每日練習簿 · 木結他與日文</title>
 <meta name="theme-color" content="#163e36">
-<meta name="description" content="兩個 30 日入門課程。每日練習木結他同日文，跟拍、開口講、做小測。">
+<meta name="description" content="兩個 90 日入門課程。每日練習木結他同日文，跟拍、開口講、做小測。">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="每日練習簿">
@@ -377,6 +377,28 @@ dialog{padding:0 15px 18px}
  #jpPhase{max-width:170px}
 }
 
+.monthTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:#e9e6d9;border-radius:12px;padding:4px;margin:15px 0 9px}
+.monthTabs button{display:grid;align-content:center;justify-items:center;line-height:1.25;font-size:12px;font-weight:600;padding:6px 0;min-height:49px;border:0;border-radius:9px;background:transparent;color:#425e54;gap:2px}
+.monthTabs b{font:bold 16px Georgia,serif;font-variant-numeric:tabular-nums}
+.monthTabs button[aria-pressed=true]{background:#163e36;color:#fff9ea;box-shadow:0 1px 3px #163e3625}
+.monthTabs button:focus-visible{outline:3px solid #cb582b;outline-offset:1px}
+.monthBody .group{margin:15px 0}
+.monthBody .group h3{font-size:14px;line-height:1.4}
+.monthBody .group h3 span{white-space:nowrap}
+#chTabs button{min-width:max-content;padding-inline:7px}
+#staff.extended{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+#staff.extended .bar{font-size:18px;gap:5px;min-width:0;padding-inline:2px}
+#staff.extended .bar small{font-size:11px}
+#staff.extended .bar:nth-child(9),#staff.extended .bar:nth-child(10),#staff.extended .bar:nth-child(11),#staff.extended .bar:nth-child(12),#staff.extended .bar:nth-child(17),#staff.extended .bar:nth-child(18),#staff.extended .bar:nth-child(19),#staff.extended .bar:nth-child(20){margin-top:6px}
+#staff.extended .bar:nth-child(8n+1) small{font-weight:700;color:#ffd99b}
+#staff.extended .bar.here small{color:#163e36}
+@media(max-width:520px),(min-width:951px) and (max-width:1350px){
+ #staff.extended .bar{flex-direction:column;gap:1px;padding:5px 1px;font-size:16px;line-height:1.1}
+ #staff.extended{gap:4px}
+}
+@media(max-width:365px){#staff.extended .bar{font-size:14px}}
+@media(max-width:560px){.q-options.q-tile button{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}}
+
 html{-webkit-text-size-adjust:100%;scroll-padding-bottom:12px}
 body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
 .mast{padding-top:env(safe-area-inset-top)}
@@ -455,8 +477,8 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 </style></head>
 <body>
 <header class="mast"><div class="shell">
-<div class="brand"><svg viewBox="0 0 44 46" width="40" height="42" aria-hidden="true"><path d="M2 12Q4 1 22 1T42 12Q42 26 26 42Q22 46 18 42Q2 26 2 12" fill="#ac4524"/><g fill="none" stroke="#fff9ea"><circle cx="22" cy="17" r="9"/><circle cx="22" cy="17" r="6"/><path d="M3 15H41M3 17H41M4 19H40"/></g></svg><div>每日練習簿<small>30 日入門課程</small></div></div><nav id="courses" aria-label="選擇課程"><button id="gTab"><span aria-hidden="true">G</span>木結他</button><button id="jTab"><span lang="ja" aria-hidden="true">あ</span>日文</button></nav>
-<div class="headActions"><button id="how" class="edge">入門指南</button><button class="edge" id="mapBtn">30 日課表</button><button class="edge" id="toSongs">J-pop 歌單</button><button class="dark" id="toQuiz">去小測</button></div>
+<div class="brand"><svg viewBox="0 0 44 46" width="40" height="42" aria-hidden="true"><path d="M2 12Q4 1 22 1T42 12Q42 26 26 42Q22 46 18 42Q2 26 2 12" fill="#ac4524"/><g fill="none" stroke="#fff9ea"><circle cx="22" cy="17" r="9"/><circle cx="22" cy="17" r="6"/><path d="M3 15H41M3 17H41M4 19H40"/></g></svg><div>每日練習簿<small>90 日入門課程</small></div></div><nav id="courses" aria-label="選擇課程"><button id="gTab"><span aria-hidden="true">G</span>木結他</button><button id="jTab"><span lang="ja" aria-hidden="true">あ</span>日文</button></nav>
+<div class="headActions"><button id="how" class="edge">入門指南</button><button class="edge" id="mapBtn">90 日課表</button><button class="edge" id="toSongs">J-pop 歌單</button><button class="dark" id="toQuiz">去小測</button></div>
 <button type="button" id="appOpen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span><b id="appTitleShort">安裝</b><small id="appStatus">離線狀態</small></span></button></div></header>
 <div id="gView" class="layout shell">
 <aside id="road" aria-label="練習進度"><div class="stats"></div><nav aria-label="課表" id="map"></nav><p class="small muted">每格代表一日。完成實彈會有 ✓，通過小測會有一點橙色標記。</p><button class="edge" id="print">列印結他練習冊</button></aside>
@@ -550,7 +572,7 @@ const stages=[
  ['用齊五個和弦','學 G 同 D。留意開始掃邊條弦，將四個和弦串成一圈。','轉位趕唔切，先每小節掃一次。搵出最慢嗰一對，抽出嚟來回練。'],
  ['加入上掃','手腕擺動保持均勻。先試最後一下上掃，再試一小節兩下。','數「1 同 2 同 3 同 4 同」。遇到空格，手照擺，避開啲弦。'],
  ['控制低音同輕重','聽清楚每個和弦嘅低音，再用大細聲分開兩段伴奏。','加低音會亂就先用普通下掃。企穩拍子先至加變化，每次只改一樣。'],
- ['彈足十六小節','由四小節擴到八小節，再接兩段。練埋數拍起步、出錯接返同收尾。','畢業可以用最簡單掃法。聽返錄音，揀一樣想再練嘅細節。']
+ ['彈足十六小節','由四小節擴到八小節，再接兩段。練埋數拍起步、出錯接返同收尾。','第一個月驗收可以用最簡單掃法。聽返錄音，揀一樣想再練嘅細節。']
 ];
 const shapes={
  Em:['022000','023000','中指按第 5 弦第 2 格，無名指按第 4 弦第 2 格。','留意第 3 弦。無名指企直少少，畀條空弦出聲。'],
@@ -603,14 +625,15 @@ const days=[
 ].map(([title,bpm,seq,rhythm,drill,play,test,tip],i)=>({title,bpm,bars:seq.split(' '),rhythm,drill,play,test,tip,n:i+1,phase:Math.floor(i/5)}));
 const guide=[
  ['開始前，先調音','用夾式調音器或者手機調音器，揀標準調音。由最粗嘅第 6 弦到最幼嘅第 1 弦，逐條撥空弦，對準 E₂、A₂、D₃、G₃、B₃、E₄。每次郁少少弦鈕，撥多次確認。'],
- ['點樣睇指法圖','想像琴頭向上。圖左邊係第 6 弦，右邊係第 1 弦。由上而下係第 1、2、3 格。○ 即係唔按但要彈，× 即係避開。圓點入面嘅 1、2、3、4 代表食指、中指、無名指、尾指。'],
+ ['點樣睇指法圖','想像琴頭向上。圖左邊係第 6 弦，右邊係第 1 弦。由上而下係第 1、2、3 格，Bm 畫到第 4 格。○ 即係空弦，× 即係避開。圓點入面嘅 1、2、3、4 代表食指、中指、無名指、尾指。'],
  ['第一下點落手','坐穩，琴身靠近自己，肩膊放鬆。按弦手用指尖落喺靠琴身嗰條金屬品線旁邊，唔好壓正線。用拇指同食指輕夾撥片，露少少尖，喺音孔附近由粗弦掃向幼弦。手痛就停低休息。'],
- ['點樣跟拍','全程用四四拍，和弦譜每格一小節，數四拍。BPM 係每分鐘幾多拍，60 即係每秒一拍。每拍中間加個「同」，變成八個等長位置。↓ 由粗向幼，↑ 由幼向粗，· 手照郁但唔掂弦，低 係單撥最低音。'],
+ ['點樣跟拍','全程用四四拍，和弦譜每格一小節，數四拍。BPM 係每分鐘幾多拍，60 即係每秒一拍。每拍中間加個「同」，變成八個等長位置。↓ 由粗向幼，↑ 由幼向粗，· 手照郁但唔掂弦，低 係單撥最低音。節奏格 × 代表悶音，數字就係要撥嘅弦。'],
  ['今日未順，聽日點算？','先減 5 至 10 BPM，每小節只掃第 1 拍。連續兩圈唔斷拍，先加返原本掃法，之後先加速。卡住同一對和弦就重溫嗰一日。漏咗一日，下一次接住練就得。']
 ];
 const setup='逐條空弦調音，由粗到幼 E A D G B E。坐穩，放鬆肩膊同手腕，試彈今日第一個和弦。';
 function pattern(d,i){
- if((d.n===27||d.n>=29)&&i===d.bars.length-1)return 'a';
+ if((d.n===27||d.n===29||d.n===30||d.rhythm==='p')&&i===d.bars.length-1)return 'a';
+ if(d.rhythm==='p')return i<8?'h':i<16?'e':'g';
  return d.rhythm==='m'?(i<(d.n===28?4:8)?'c':'e'):d.rhythm
 }
 const starts=c=>5-shapes[c][0].lastIndexOf('x');
@@ -634,7 +657,7 @@ function diagram(c){
 }
 const key='daily-practice-30.guitar.v1';
 let db={day:1,records:{}},storage=true;
-try{const old=JSON.parse(localStorage.getItem(key));if(old&&days[old.day-1]&&old.records)db=old}catch{storage=false}
+try{const old=JSON.parse(localStorage.getItem(key));if(old&&Number.isInteger(old.day)&&old.day>=1&&old.day<=90&&old.records)db=old}catch{storage=false}
 let current,rec,grip,toastId;
 const tasks=['調音','拆動作','跟拍','自測'],mins=[2,4,6,3];
 function toast(msg){$('toast').textContent=msg;clearTimeout(toastId);toastId=setTimeout(()=>$('toast').textContent='',3800)}
@@ -644,14 +667,15 @@ function save(){
 }
 function stats(){
  const r=Object.values(db.records),p=r.filter(x=>x.played).length,q=r.filter(x=>x.passed).length;
- return '<div class="summary">實彈 <b>'+p+'</b> / 30<span>小測 '+q+' / 30</span></div><div class="track"><i style="width:'+p/30*100+'%"></i></div>'
+ return '<div class="summary">實彈 <b>'+p+'</b> / '+days.length+'<span>小測 '+q+' / '+days.length+'</span></div><div class="track"><i style="width:'+p/days.length*100+'%"></i></div>'
 }
-function mapHTML(){
- return stages.map(([name],i)=>'<div class="group"><h3><span>'+num(i+1)+'</span>'+name+'</h3><div class="five">'+days.slice(5*i,5*i+5).map(d=>{
+function mapHTML(month=Math.floor((current.n-1)/30)){
+ const groups=stages.map(([name],i)=>'<div class="group"><h3><span>'+num(i+1)+'</span>'+name+'</h3><div class="five">'+days.slice(5*i,5*i+5).map(d=>{
  const r=db.records[d.n]||{},active=current.n===d.n;
  const msg='第 '+d.n+' 日　'+d.title+(r.played?'，已實彈':'')+(r.passed?'，已通過小測':'');
  return '<button data-day="'+d.n+'" aria-label="'+msg+'" title="'+msg+'" '+(active?'aria-current="step"':'')+' class="'+(active?'today ':'')+(r.played?'played ':'')+(r.passed?'passed':'')+'">'+d.n+'</button>'
- }).join('')+'</div></div>').join('')
+ }).join('')+'</div></div>')
+ return monthPicker(groups,month,'guitar')
 }
 function progress(){
  save();
@@ -675,13 +699,13 @@ function showGrip(c){
 }
 function openPanel(mode){
  const isMap=mode==='map';
- $('modalTitle').textContent=isMap?'30 日課表':'第一堂之前';
+ $('modalTitle').textContent=isMap?'90 日課表':'第一堂之前';
  $('modalBody').innerHTML=isMap?'<div class="stats">'+stats()+'</div>'+mapHTML()+'<p>✓ 代表實彈，橙點代表小測過關。</p>':
- guide.map(([title,txt],i)=>'<h3 id="help'+i+'">'+title+'</h3><p>'+txt+'</p>').join('')+'<h3>五個常用和弦</h3>'+Object.entries(shapes).map(([c,s])=>'<div class="howChord">'+diagram(c)+'<div><b>'+c+'　由第 '+starts(c)+' 弦起</b><p>'+s[3]+'</p></div></div>').join('');
+ guide.map(([title,txt],i)=>'<h3 id="help'+i+'">'+title+'</h3><p>'+txt+'</p>').join('')+'<h3>全期和弦指法</h3>'+Object.entries(shapes).map(([c,s])=>'<div class="howChord">'+diagram(c)+'<div><b>'+c+'　由第 '+starts(c)+' 弦起</b><p>'+s[3]+'</p></div></div>').join('');
  $('modal').showModal();$('modal').scrollTop=mode==='grip'?$('help1').offsetTop-84:0
 }
 function changeDay(n,first=false){
- if(n<1||n>30)return;
+ if(n<1||n>days.length)return;
  stopBeat();if($('modal').open)$('modal').close();
  current=days[n-1];db.day=n;rec=db.records[n]??={};rec.bpm??=current.bpm;
  $('phase').textContent='第 '+num(n)+' 日　/　'+stages[current.phase][0];
@@ -692,10 +716,11 @@ function changeDay(n,first=false){
  showGrip(current.bars[0]);
  $('tip').textContent=current.tip;
  $('period').value='0';resetTimer();
- $('prev').disabled=n===1;$('next').disabled=n===30;
- $('goNext').textContent=n===30?'回顧全期':'第 '+(n+1)+' 日 →';
+ $('prev').disabled=n===1;$('next').disabled=n===days.length;
+ $('goNext').textContent=n===days.length?'回顧全期':'第 '+(n+1)+' 日 →';
  $('notes').value=rec.note||'';
- $('loop').checked=n<27||n===28;$('easy').checked=false;
+ $('loop').checked=n<27||n===28||(n>30&&n<88);$('easy').checked=false;
+ $('staff').classList.toggle('extended',n>30);
  $('staff').style.gridTemplateColumns='repeat('+Math.min(current.bars.length,4)+', 1fr)';
  $('staff').innerHTML=current.bars.map((c,k)=>'<div class="bar"><small>'+num(k+1)+'</small>'+c+'</div>').join('');
  tempo(0);paintBar(0,-1);progress();mountQuiz(current,rec,progress);
@@ -708,14 +733,14 @@ $('how').onclick=()=>openPanel('help');$('mapBtn').onclick=()=>openPanel('map');
 $('close').onclick=()=>$('modal').close();$('chordhelp').onclick=()=>openPanel('grip');
 $('chTabs').onclick=e=>{if(e.target.dataset.name)showGrip(e.target.dataset.name)};
 $('prev').onclick=()=>changeDay(current.n-1);$('next').onclick=()=>changeDay(current.n+1);
-$('goNext').onclick=()=>current.n===30?openPanel('map'):changeDay(current.n+1);
+$('goNext').onclick=()=>current.n===days.length?openPanel('map'):changeDay(current.n+1);
 $('toQuiz').onclick=()=>{if(!jactive)stopBeat();$('quiz').focus({preventScroll:true});$('quiz').scrollIntoView({block:'start'})};
 $('mark').onclick=()=>{rec.played=!rec.played;if(rec.played)rec.doneBpm=rec.bpm;progress()};
 $('notes').oninput=()=>{rec.note=$('notes').value;save()};
 $('print').onclick=()=>{stopBeat();window.print()};
 $('export').onclick=()=>{
  const report=days.map(d=>{const r=db.records[d.n]||{};return ['第 '+d.n+' 日　'+d.title,r.played?'已練習 '+r.doneBpm+' BPM':'未標記實彈',r.passed?'小測過關':'小測 '+(r.quiz?.solved?.length||0)+'/3',r.note||''].join('\n')}).join('\n\n');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF木結他入門 · 30 日練習記錄\n\n'+report],{type:'text/plain;charset=utf-8'}));a.download='木結他練習記錄.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1200)
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF木結他入門 · 90 日練習記錄\n\n'+report],{type:'text/plain;charset=utf-8'}));a.download='木結他練習記錄.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1200)
 };
 let timer,until,remaining;
 function clockText(){const sec=Math.ceil(remaining/1000);$('clock').textContent=num(Math.floor(sec/60))+':'+num(sec%60)}
@@ -929,7 +954,7 @@ window.addEventListener('pagehide',()=>{if(playing)stopBeat()});
   const same = (a,b) => a.length===b.length && a.every((v,i)=>v===b[i]);
 
   window.mountQuiz = function mountQuiz(day, record, saveProgress){
-    const root=document.getElementById('quizBody'), questions=day.questions||sets[day.n-1];
+    const root=document.getElementById('quizBody'), questions=day.questions||(day.n>30?followupQuestions(day):sets[day.n-1]);
     const fresh=()=>({solved:[],queue:[0,1,2],review:[]});
     if(!record.quiz || !['queue','solved','review'].every(k=>Array.isArray(record.quiz[k])))record.quiz=fresh();
     let state=record.quiz;
@@ -1055,6 +1080,12 @@ const repertoire=[
  ['wrong','まちがいさがし','菅田将暉','Am B7 C D Em G','六和弦簡化版','跟示範','睇示範時先捉穩強拍。加入 B7 後照數拍，彈失咗就等下個強拍接返。',musicLinks.yt+'rjHFzOtE5uA','秋田隆輝'],
  ['march','3月9日','レミオロメン','Am C Em F G','五和弦練習版','第 5 格','先練細 F。確認最幼兩條弦都有聲，再試自己由細聲掃到大聲。',musicLinks.lesson,'おーみん'],
  ['lemon','Lemon','米津玄師','Am Bm C D Em G','六和弦練習版','第 4 格','Bm 需要橫按。先慢慢逐條撥，拇指唔好用力夾。換位仲未穩就繼續練四和弦選曲。',musicLinks.lesson,'おーみん'],
+ ['sora','空も飛べるはず','スピッツ','Am C D7 Dm Em F G','七和弦練習版','唔使夾','分開試 Dm 同 D7，兩個都由第 4 弦開始。聽清楚最幼兩條弦再跟教學。',musicLinks.lesson,'おーみん'],
+ ['niji','虹','菅田将暉','Am C Dm E Em F G','七和弦練習版','第 5 格','夾好之後重新數格。先聽 E 同 Em 嘅分別，拎最易按錯嗰個手形練三次。',musicLinks.lesson,'おーみん'],
+ ['yui','CHE.R.RY','YUI','A Bm7 C D Em G','六和弦練習版','第 3 格','由 Bm7 逐條撥清兩條空弦，再用較慢速度對返教學。',musicLinks.lesson,'おーみん'],
+ ['country','カントリー・ロード','本名陽子','A Bm7 C D Em G','六和弦練習版','第 3 格','先練最低音，記住 Bm7 掃五條弦。之後細聲跟一段，下一次再加力度。',musicLinks.lesson,'おーみん'],
+ ['robinson','ロビンソン','スピッツ','Am B7 Bm C D Em G','七和弦練習版','第 2 格','特別標低 B7 同 Bm 嘅分別。抽一個有橫按嘅換位重複慢練，攰就鬆手。',musicLinks.lesson,'おーみん'],
+ ['kaiju','怪獣の花唄','Vaundy','A Bm D Em F G','六和弦練習版','唔使夾','試清楚細 F 同 Bm 兩個橫按先。揀一小段慢練，節奏穩定再跟示範速度。',musicLinks.lesson,'おーみん'],
  ['horizon','水平線','back number','Am Bm C D Em G','六和弦練習版','第 3 格','練熟 Bm 後，揀你最想試嘅一段。第一次只伴奏，第二次先嘗試加人聲。',musicLinks.lesson,'おーみん']
 ].map(([id,title,artist,set,edition,capo,tip,url,teacher])=>({id,title,artist,chords:set.split(' '),edition,capo,tip,url,teacher}));
 const extra={
@@ -1063,8 +1094,8 @@ const extra={
  F:['xx3211','003211','細 F 用食指橫按 1、2 弦第 1 格。中指按 3 弦 2 格，無名指按 4 弦 3 格。'],
  Bm:['x24432','013421','食指橫按第 2 格第 5 至 1 弦，中指按 2 弦 3 格，無名指同尾指按 4、3 弦第 4 格。']
 };
-const intro={Em:1,Am:2,C:6,G:11,D:13};
-const skillNames=[...Object.keys(intro),...Object.keys(extra)];
+const intro={Em:1,Am:2,C:6,G:11,D:13,D7:31,B7:33,F:36,Dm:38,A:41,E:43,Am7:56,Cmaj7:58,Dsus2:61,Dsus4:62,Bm7:66,Bm:68};
+const skillNames=Object.keys(intro);
 let songMode='picks',customChords=null;
 db.favourites??=[];db.tried??=[];
 const learned=()=>customChords??Object.keys(intro).filter(c=>intro[c]<=current.n);
@@ -1073,7 +1104,7 @@ function songPanel(){
  const ranked=repertoire.map((s,i)=>({...s,i,missing:s.chords.filter(c=>!user.includes(c))})).sort((a,b)=>a.missing.length-b.missing.length||a.i-b.i);
  const ready=ranked.filter(s=>!s.missing.length),nextList=ranked.filter(s=>s.missing.length===1);
  const priority=['sakura','koi','marigold','cherry','haru','aozora','kiss','train','bubble','dragonfly'];
- const focus=priority[Math.max(0,Math.min(9,Math.floor((current.n-11)/2)))];
+ const focus=current.n>30?featuredSong(ready):priority[Math.max(0,Math.min(9,Math.floor((current.n-11)/2)))];
  const cycle=ready.length?ready.slice():ranked.slice(0,3);
  const pos=cycle.findIndex(s=>s.id===focus);
  if(pos>0)cycle.unshift(cycle.splice(pos,1)[0]);
@@ -1127,6 +1158,152 @@ $('songPanel').onclick=e=>{
 };
 $('songPanel').addEventListener('click',e=>{if(e.target.closest('a'))stopBeat()});
 $('toSongs').onclick=()=>{stopBeat();$('songPanel').focus({preventScroll:true});$('songPanel').scrollIntoView({block:'start'})};
+
+const guitar31 = [
+  ["D 同 D7，聽最幼兩條弦",48,"D D7 D D7","a","按 D7，食指按第 2 弦第 1 格，中指同無名指分別按第 3、1 弦第 2 格。由第 4 弦逐條撥落去。","每格第 1 拍掃一次。頭兩拍聽尾音，第 3 拍望下一個手形，第 4 拍轉。隔一圈單撥第 2 弦比較。","輪流按 D 同 D7 共 6 次。試吓每次都由第 4 弦起，最少 5 次聽清第 2 弦嘅分別。","D 同 D7 嘅第 1 弦都按第 2 格，但用嘅手指唔同。轉位時唔使勉強留住同一隻手指。",["D7 嘅第 2 弦要按邊度？","第 1 格","第 2 格","第 3 格","第 2 弦用食指按第 1 格。D 嘅第 2 弦就按第 3 格。"]],
+  ["D7 轉 G，聽落點",50,"D7 G D7 G","b","慢慢彈 D7，再落 G，留意去到 G 有冇一種落定嘅感覺。分開練掃弦起點，D7 由第 4 弦、G 由第 6 弦起。","第 1、3 拍下掃。由 D7 去 G，無名指沿住第 1 弦由第 2 格移去第 3 格，再放好粗弦兩指。","彈兩圈，四次 G 都聽到最低嗰條弦，四次 D7 至少三次避開第 5、6 弦。","想聽清落點，試吓畀 G 響耐少少，等第 4 拍先準備下一格。",["用今課指法由 D7 轉 G，無名指落喺邊度？","第 1 弦第 3 格","第 2 弦第 1 格","第 6 弦第 2 格","無名指留喺第 1 弦，由第 2 格移去第 3 格。"]],
+  ["B7，四隻手指分批落位",44,"Em Em B7 B7","a","按 Em，中指留喺第 5 弦第 2 格。無名指移去第 3 弦第 2 格，食指按第 4 弦第 1 格，尾指按第 1 弦第 2 格。","每格只掃第 1 拍。B7 由第 5 弦開始，連續兩格都唔好掃第 6 弦。第二格掃完，逐條聽最幼三條弦。","重砌 B7 四次，至少三次第 2 弦空弦同第 1 弦都清楚。試多一次唔望圖落手。","如果第 2 弦畀人掂住，先提起尾指再撥。仍然冇聲就檢查無名指側邊。",["B7 最幼三條弦入面，邊條係空弦？","第 2 弦","第 1 弦","第 3 弦","第 1、3 弦都按第 2 格，夾喺中間嘅第 2 弦要留空出聲。"]],
+  ["留住中指，B7 返 Em",46,"B7 Em B7 Em","b","中指按住第 5 弦第 2 格。由 B7 提起食指同尾指，無名指由第 3 弦移去第 4 弦同一格。反方向再做。","第 1、3 拍掃弦。由 B7 去 Em，掃闊一條弦。返去 B7 就收窄一條。每兩圈停低鬆一鬆手。","彈兩圈，試吓 7 次轉位都唔使重新搵中指位置，最少 6 個第 1 拍清楚。","中指留位就夠，唔使成程用力壓實。掃完可以略為減壓，指尖仍然掂住弦。",["按圖由 B7 返 Em，邊隻手指可以原位留低？","中指","食指","尾指","兩個手形都用中指按第 5 弦第 2 格，其餘手指要移動或者離弦。"]],
+  ["兩種七和弦，分兩行練",48,"D7 G D7 G B7 Em B7 Em","b","頭一行只練 D7 同 G，第二行只練 B7 同 Em。逐對各做三次，再抽第 4 格 G 去第 5 格 B7 慢轉四次。","每格掃 1、3。到第 4 格數完 3 就望住 B7 嘅指位，4 先轉。彈足兩行先停低，記低邊行較順。","錄低 8 小節。兩種七和弦各出現兩次，試吓四次都由正確弦號開始，轉行冇加拍。","最易漏嘅係兩行交界。試彈第 3 至 6 格，等交界變成練習中間嘅普通轉位。",["第 4 格 G 轉入第 5 格 B7，掃弦起點點變？","第 6 弦轉第 5 弦","第 5 弦轉第 4 弦","第 6 弦轉第 4 弦","G 可以掃齊六條弦，B7 要避開最粗嗰條。"]],
+  ["細 F，一指按兩弦",42,"F F F F","a","食指近指尖嗰截橫放喺第 1、2 弦第 1 格，逐條撥清楚。再加中指按第 3 弦第 2 格，無名指按第 4 弦第 3 格。","第 1 拍由第 4 弦向下掃，第 2 拍聽聲，第 3 拍放鬆，第 4 拍重按。每一圈之間鬆手，唔好一路夾實。","重砌細 F 四次，逐次由第 4 弦撥到第 1 弦，最少兩次四條都響。","食指可以向拇指方向輕輕側少少，用較硬嘅位置掂弦。手痛就停，唔好靠加力死撳。",["細 F 入面，食指要同時按邊兩條弦？","第 1、2 弦","第 2、3 弦","第 5、6 弦","今課用四弦細 F，食指只需要橫按最幼兩條弦嘅第 1 格。"]],
+  ["由 C 搬去細 F",44,"C F C F","b","按 C，中指同無名指各向幼弦方向搬一條，格數不變。食指由淨按第 2 弦改為按埋第 1 弦。反方向再試。","每小節第 1、3 拍下掃。C 由第 5 弦起，細 F 由第 4 弦起。頭一圈望按弦手，下一圈望掃弦手。","試 6 次 C 轉 F，每次單撥第 1 弦再掃，最少 4 次第 1 弦由空弦變成第 1 格而且響得清。","返 C 時食指重新彎起。先聽第 1 弦有冇回復空弦聲，先至繼續。",["由 C 轉細 F，無名指點移？","第 5 弦移去第 4 弦，留喺第 3 格","第 5 弦移去第 6 弦，留喺第 3 格","留喺第 5 弦，移去第 2 格","兩個形都用無名指按第 3 格，只要搬向幼弦一條。"]],
+  ["D 變 Dm，留低無名指",46,"D Dm D Dm","a","按 D，無名指留住第 2 弦第 3 格。中指去第 3 弦第 2 格，食指去第 1 弦第 1 格。單撥最幼一條聽高低。","每格第 1 拍掃由第 4 弦開始嘅四條弦。數 2、3 聽餘音，數 4 交換手指。每圈後比較兩個和弦嘅第 1 弦。","連續轉 5 次，試吓無名指留位，第 1 弦每次都清楚。講得出邊個手形嘅第 1 弦低啲。","第 3 弦兩次都按第 2 格，但要由食指換中指。先慢慢換好呢個位。",["由 D 轉 Dm，邊條弦嘅按格由 2 降到 1？","第 1 弦","第 2 弦","第 3 弦","D 同 Dm 嘅第 2、3 弦按格相同，改變嘅音落喺第 1 弦。"]],
+  ["細 F 同 Dm 共用一個落點",46,"F Dm F Dm","b","按細 F，中指留住第 3 弦第 2 格。食指翹起少少，只留第 1 弦，無名指由第 4 弦移去第 2 弦第 3 格。","兩個和弦都掃 1、3，由第 4 弦起。留意第 4 弦喺細 F 有按、Dm 就放開。第 4 拍畀無名指搬位。","連彈兩圈，聽清楚四次 Dm 都有第 4 弦空弦聲。第一拍遲到唔多過兩次。","食指由橫放變企直時，唔使完全離開第 1 弦。手指緊就停一停再做。",["細 F 轉 Dm，邊隻手指可以喺第 3 弦留位？","中指","食指","無名指","兩個手形都用中指按第 3 弦第 2 格。"]],
+  ["四條同五條弦交替",48,"C F Dm Am C Dm F C","b","只撥每格嘅起手弦，先讀出兩行弦號「5、4、4、5」同「5、4、4、5」。再加按弦手，試清楚兩次 F。","第 1、3 拍下掃。第二行 F 同 Dm 嘅次序調轉咗，讀出下一格先郁手。每彈完 8 格就休息一下。","錄低一輪，最少 6 個第 1 拍掃啱起手弦，而且兩個 F 入面至少一次最幼兩條弦都響。","第 2 同第 7 格都係細 F。分開由前一格接入嚟練，睇吓由 C 定由 Dm 入較難。",["邊對和弦都由第 4 弦開始掃？","細 F 同 Dm","C 同 Am","Am 同 Dm","細 F 嘅第 4 弦按第 3 格，Dm 嘅第 4 弦係空弦。C 同 Am 就由第 5 弦起。"]],
+  ["A，三隻手指排同一格",46,"A A A A","a","由第 4 弦到第 2 弦，依次擺食指、中指、無名指，全部按第 2 格。先逐條撥呢三條弦，再試第 1 弦有冇畀無名指掂住。","數到 1 由第 5 弦掃落去，2 聽，3 放鬆三隻指尖，4 再按。每做四次就試吓唔望手放返個形。","放手重按五次，最少四次中間三條弦同最幼嘅空弦都聽得清楚。","三隻手指可以喺同一格前後錯開少少，唔使排成一直線。",["按 A 時，邊三條弦都要按第 2 格？","第 4、3、2 弦","第 5、4、3 弦","第 3、2、1 弦","A 由第 5 弦空弦起，第 4、3、2 弦連續按第 2 格，第 1 弦留空。"]],
+  ["A 同 Am，聽中間嘅變化",48,"A Am Am A","b","分別按 A 同 Am，只撥第 2 弦。A 按第 2 格，Am 按第 1 格。再單撥第 4、3 弦，確認兩個手形都按第 2 格。","第 1、3 拍各掃一下。第 2、3 格同樣係 Am，手形保持，照樣計足兩小節。最後一格先返 A。","唔睇節拍畫面，彈足四格。聽返兩格 Am 有冇留足八拍，第 1 弦有冇一路保持清楚。","雖然只改一個音，按圖轉位會換幾隻手指。先慢慢砌好，唔使勉強留指。",["比較今課 A 同 Am 嘅指法，邊條弦嘅按格有變？","第 2 弦","第 3 弦","第 4 弦","第 3、4 弦都留喺第 2 格。第 2 弦由 A 嘅第 2 格變成 Am 嘅第 1 格。"]],
+  ["Em 加一指，變成 E",50,"Em E Em E","c","先按 Em，中指同無名指都留位。食指落第 3 弦第 1 格就變成 E。試十次淨係加減食指，留意第 2 弦仍然係空弦。","由第 6 弦起，每拍向下掃。數到 4 掃完先加或者減食指。每圈後逐條撥一次最幼三條弦。","連彈 8 小節，應該有 32 下下掃。至少 6 個第 1 拍聽到正確嘅 E 或 Em，冇停低重按。","食指只要離弦少少，唔使伸直。若然轉得急，先改返每小節掃兩下。",["由 Em 轉 E，食指要落喺邊度？","第 3 弦第 1 格","第 2 弦第 1 格","第 4 弦第 2 格","Em 嘅第 3 弦係空弦，按第 1 格就變成 E。其餘弦保持原狀。"]],
+  ["E 轉 Am，成個手形搬一條",50,"E Am E Am","f","按 E，三隻手指保持相對位置，一齊向幼弦搬一條就係 Am。先唔掃，來回做 6 次，再輪流單撥第 6、5 弦。","第 1、3 拍只撥低音，E 撥第 6 弦，Am 撥第 5 弦。第 2、4 拍輕掃其餘弦。轉位時兩隻手同時縮窄或者放闊。","彈 4 小節，八下低音最少七下啱，試吓兩次 Am 都唔掂到第 6 弦。","成組搬過去時，食指仍然按第 1 格。望住食指帶路，再聽最低音啱唔啱。",["E 變成 Am，三隻按弦手指要點搬？","原格數向幼弦搬一條","原格數向粗弦搬一條","原弦上移高一格","E 嘅 5、4、3 弦手形搬去 4、3、2 弦，格數不變，就係 Am。"]],
+  ["掃弦範圍由四條變六條",50,"D A E E Dm Am Em Em","c","先口講每行嘅起手弦「4、5、6、6」。掃弦手跟住行一次，再逐對比較上下兩行同一位置嘅和弦。","每小節下掃四次。第 4 格過第 5 格由 E 跳去 Dm，先望好第 4 弦再落手。第二行音量細啲，拍速照舊。","錄一輪 8 格，聽兩行嘅力度分別。第 5 格有冇準時避開最粗兩條弦，最後一格有冇掃足四下？","交界最容易掃得太闊。抽第 4、5 格先用單撥低音練三次，再試掃弦。",["呢兩行和弦嘅起手弦有咩共通點？","每行都係 4、5、6、6","第二行每格都由第 5 弦起","每行都係 6、5、4、4","D 同 Dm 由第 4 弦起，A 同 Am 由第 5 弦起，E 同 Em 由第 6 弦起。"]],
+  ["切分掃弦，空過第 3 拍",42,"Em Em Em Em","g","手指輕掂弦，數「1 同 2 同 3 同 4 同」。數字向下，「同」向上。第 1 拍後嘅上行同第 3 拍下行都掠過唔出聲。","按 Em，逐格彈「↓ · ↓ ↑ · ↑ ↓ ↑」。數到 3 嗰一下手照落，避開弦，等 3 後面個「同」先上掃出聲。","彈四格，每格出聲六次。試吓連續三格第 3 拍都冇掃到弦，但隻手仍然有向下擺。","將撥片沿細弧線移出弦面，空掃就唔會勾弦。有餘音係正常，唔使刻意止音。",["切分掃法去到數字 3，隻手應該點行？","向下經過，唔掂弦","向上掃出聲","停住等第 4 拍","數字都向下。第 3 拍空掃，後面嗰個「同」先向上掃出聲。"]],
+  ["兩下上掃之間，隻手照落",44,"Am Am C C","g","拍手練「2 同 3 同」。喺 2 同兩個「同」拍手，3 只數唔拍。換返結他，試下掃、上掃、空落、上掃。","每個和弦彈兩格。兩次連住出聲嘅上掃之間要有一下無聲向下擺。第 4 拍後面仲有一下上掃先至換和弦。","錄低四格。聽吓每格有冇三下上掃，兩格 Am 接 C 嗰下有冇遲。","先淨彈幼弦兩三條，將注意力放喺擺動方向。轉位唔順就先用一個和弦。",["切分節奏入面，邊兩下上掃之間隔住一次空落？","2 後面同 3 後面","1 後面同 2 後面","3 後面同 4 後面","第 3 拍只擺唔掃，所以 2 同 3 後面嘅上掃中間冇新嘅下掃聲。"]],
+  ["最後一下上掃，準時接新和弦",44,"D7 G D7 G","g","先彈 D7，抽「4 同 1」三個位置。第 4 拍下掃，「同」輕帶最幼兩條，下一個 1 彈 G。兩個方向各做五次。","每格換和弦。上掃幅度細啲，第 1 拍落 G 就掃闊去第 6 弦，返 D7 就由第 4 弦起。","連續彈 4 格，三次換和弦都保留尾一下上掃，至少兩次下一格第 1 拍準時落啱弦。","先用慢速放大「4 同 1」嘅間距。前面未跟得切，就暫時用頭尾兩拍單獨練。",["呢款切分掃法每格最後一個出聲動作係咩？","第 4 拍後面上掃","第 4 拍向下掃","第 3 拍後面上掃","數到 4 向下，最後一個「同」仲有一下向上，跟住就接新一格。"]],
+  ["切分入面托住 2 同 4",46,"G D Em C","g","先用 G，口數八個位置。第 2、4 拍向下掃闊少少，其他有聲嘅位掃細啲。空掃兩個位照舊。","每格轉一次。第一圈只求聲音落啱位置，第二圈加返 2 同 4 嘅重音。換去 D 都唔好為咗大聲掃到第 5 弦。","錄低一圈，總共要聽到 8 個較突出嘅下掃。試吓第 3 拍仍然冇新嘅掃弦聲。","大細聲靠掃弦幅度調節。上掃一大聲過下掃，就縮返去掂最幼兩條。",["四小節入面，每格都強調第 2 同第 4 拍，合共幾個重音？","8 個","4 個","12 個","每格兩個重音，四格合共八個。空掃位置唔會因此改變。"]],
+  ["切分八小節，漏一下都接得返",48,"Am C G D7 Em B7 Em G","g","抽出第 4 至 5 格 D7 去 Em，同第 6 至 7 格 B7 去 Em。每對先用四下掃，再加切分，對比返第 1 拍。","第一輪彈足八格。第二輪第 5 格刻意只做擺手動作，口繼續數，去到第 6 格 B7 準時恢復切分。","最後錄一次完整八格，唔刻意靜音。試吓每格有六下掃弦聲，至少七個第 1 拍準時。","漏咗一個位置就照擺手，等下一個數字或「同」再落弦。唔使補返多一下。",["第二輪刻意留空第 5 格，仲要數幾多拍先入 B7？","4 拍","2 拍","6 拍","掃弦聲雖然停咗，一小節仍有四拍。數完 4 後面個「同」，下一個 1 接返 B7。"]],
+  ["分解撥弦，四隻手指分工",40,"Em Em Em Em","h","收起撥片。拇指負責低音，食指撥第 3 弦，中指撥第 2 弦，無名指撥第 1 弦。按 Em，試慢慢撥「6、3、2、1」。","數「1 同 2 同」撥完一組，數「3 同 4 同」再撥同一組。每次只撥一條，畀上一條弦嘅餘音繼續響。","連彈四格共八組。至少六組都由拇指開始，無名指撥完第 1 弦先再出拇指。","每隻手指撥完只離開少少。手腕放鬆，唔使每一下都用手臂帶起成隻手。",["分解撥弦時，「1 同 2 同」呢一組用咩次序出手？","拇指、食指、中指、無名指","拇指、中指、食指、無名指","拇指、食指、無名指、中指","拇指單撥低音，之後食指、中指、無名指依次撥第 3、2、1 弦。"]],
+  ["拇指搵第 5 同第 6 弦",42,"Em Am Em Am","h","先淨用拇指，每格第 1、3 拍撥低音。Em 兩次都撥第 6 弦，Am 兩次都撥第 5 弦。做兩圈先加其他指。","每一下低音後面接第 3、2、1 弦。望住拇指換弦，其他三指繼續各自負責原本嗰條弦。","一圈有八個低音，最少七個啱弦。再試一圈，最後一下幼弦同下格低音之間唔好加停頓。","如果拇指撥完撞到食指，就將拇指移向琴頭少少，畀兩隻手指錯開。",["由 Em 轉 Am，掃弦手改用分解撥弦之後，邊隻手指要換弦？","拇指","食指","無名指","每組第一下嘅低音由第 6 弦轉第 5 弦。其餘三隻手指仍撥第 3、2、1 弦。"]],
+  ["拇指行到第 4 弦",42,"D Dm Am G","h","先沿住四格用拇指試「4、4、5、6」弦，每格撥兩下。D 同 Dm 都用第 4 弦空弦做低音。","加入每組嘅第 3、2、1 弦。去到 D 同 Dm，拇指同食指只差一條弦，兩下分開彈，唔好一齊出聲。","連彈四格，D 同 Dm 合共四組都由第 4 弦起。試講出兩個和弦最幼嗰條弦邊個低啲。","轉 Dm 第一個低音可以先撥空弦，但去到後面三下，三隻按弦手指就要準備好。",["D 同 Dm 今課共用邊條弦做低音？","第 4 弦","第 5 弦","第 6 弦","兩個手形都避開第 6、5 弦，拇指只需要搵第 4 弦。"]],
+  ["唔好吞咗最幼嗰一下",44,"C Am F Dm","h","每格分兩組。先抽第二組練，數到「4 同」要聽清第 2 弦再到第 1 弦。試彈 Am 去細 F 時，留意最幼一條有冇提早斷聲。","C 同 Am 嘅低音用第 5 弦，細 F 同 Dm 改第 4 弦。每次去到第 4 拍後嘅「同」，無名指撥完先轉位。","彈完整一圈，八組都聽一次最後嘅第 1 弦。至少六次有清楚餘音，第 3 格低音亦要準時。","轉位趕唔切，先減 6 BPM，獨立練「4 同 1」。唔好靠漏咗第 1 弦嚟搶時間。",["分解撥弦第 4 拍後面嘅「同」，應該撥邊條弦？","第 1 弦","第 2 弦","最低音弦","第二組由第 3 拍開始，之後係第 3、2、1 弦。最後一個「同」輪到最幼嗰條。"]],
+  ["用八小節檢查左右手配合",46,"G D Am C Em B7 Em E","h","先唔撥弦，只讀每格拇指目標「6、4、5、5」同「6、5、6、6」。再抽 B7 嗰格，逐條確認第 2 弦有冇畀尾指掂到。","一格兩組。先分開兩行各彈兩輪，再由第 4 格 C 接入第 5 格 Em。最後兩格只搬食指，聽第 3 弦有咩變。","錄低全部 8 格。試吓 16 組低音有 14 個啱弦，第 4 同第 8 格嘅最尾一下都聽得清。","如果拇指彈得太響，縮細動作，試用相同音量撥四條弦，再略為突出低音。",["每小節分兩組，呢個八小節練習合共有幾多下拇指低音？","16 下","8 下","32 下","每格只喺第 1、3 拍用拇指撥低音。八格乘兩下，合共十六下。"]],
+  ["Am7，放開第 3 弦",48,"Am Am7 Am Am7","h","按好 Am，提起按住第 3 弦嘅無名指，保留食指同中指。先分開聽有按同放開嘅第 3 弦，再由第 5 弦逐條撥清。","兩個手形都用第 5 弦做低音。每組第二下輪到第 3 弦，刻意聽清楚呢個音。其他三下盡量保持相同力度。","彈四格，輪到 Am7 嘅四組，試吓全部第 3 弦都係清楚空弦聲。再唔望手轉四次。","提起無名指後，留意按第 4 弦嘅中指有冇碰到第 3 弦。只調整中指角度再試。",["按圖由 Am 轉 Am7，只需要放開邊條弦？","第 3 弦","第 4 弦","第 2 弦","今課 Am7 用第 3 弦空弦。第 4 弦第 2 格同第 2 弦第 1 格都保留。"]],
+  ["Am7 接 C，留兩隻手指",50,"Am7 C Am7 C","d","按住 Am7，食指同中指留低，無名指加去第 5 弦第 3 格就係 C。單撥第 5 弦，輪流聽空弦同第 3 格。","每拍向下掃，只有第 4 拍後面嘅「同」加上掃。上掃輕輕帶過幼弦，畀無名指準備好下一個低音。","彈兩圈共 8 格。至少七次尾拍後有輕上掃，四次 C 都由按好嘅第 5 弦開始。","若然轉返 Am7 聽到第 5 弦突然彈響，試吓指尖垂直離弦，避免勾到弦。",["由 Am7 轉 C，要額外按住邊個位置？","第 5 弦第 3 格","第 3 弦第 2 格","第 6 弦第 3 格","食指同中指留住原位，無名指補上第 5 弦第 3 格。第 3 弦繼續留空。"]],
+  ["Cmaj7，聽第 2 弦換色",48,"C Cmaj7 C Cmaj7","h","按好 C，提起食指，另外兩指留低。第 2 弦由第 1 格變成空弦，就係今課嘅 Cmaj7。單撥兩次比較。","每組先撥第 5 弦，再撥第 3、2、1 弦。注意每組第三下，即係第 2 同第 4 拍，聽吓嗰個音有冇跟手形改變。","錄低四格，試吓聽出兩次 C 轉 Cmaj7 嘅分別。低音要維持一樣，第 2 弦改變時唔好拖慢。","聽唔清第 2 弦，就暫時撥細聲啲第 1 弦，等第 2 弦餘音留耐啲。",["今課由 C 轉 Cmaj7，第 2 弦變成點？","放開做空弦","按第 2 格","完全唔彈","拎開 C 嘅食指，第 2 弦照撥出聲。兩個和弦都由第 5 弦第 3 格做低音。"]],
+  ["A/B 錄音，只改一個音",48,"Am Am7 C Cmaj7","h","頭兩格只比較第 3 弦，後兩格只比較第 2 弦。逐對先單撥改變嘅音，再練第 2 格過第 3 格嘅低音轉位。","第一輪四格全部用同一力度。第二輪音量一樣，淨係突出每對有變化嗰條弦。錄低兩輪，聽吓邊一次較易分得出。","唔望圖講出兩對和弦分別改邊條弦，再試彈一圈。四格都要彈足兩組，唔好靠拖長某個音嚟突出佢。","要比較手形帶嚟嘅聲音差異，就固定速度同撥弦位置。逐對重播，唔使一次過聽晒。",["第一對 Am 同 Am7、第二對 C 同 Cmaj7，依次應該留意邊條弦？","第 3 弦、第 2 弦","第 2 弦、第 3 弦","第 5 弦、第 4 弦","第一對改變第 3 弦有冇按，第二對改變第 2 弦有冇按。每對入面個低音都一樣。"]],
+  ["第二個月驗收，錄低十六小節",50,"Am Am7 C Cmaj7 Dm F B7 Em","h","分兩行讀出低音「5、5、5、5」同「4、4、5、6」。先抽細 F 去 B7、尾格 Em 返 Am，兩對各慢轉三次。","同一份八格譜彈兩輪，第一輪細聲，第二輪稍為突出低音。開循環，數四拍入，兩輪都彈足尾格最後一下先收。","錄低 16 小節。聽返第 8 格接第 9 格有冇斷拍、第二輪低音有冇突出、最後一組有冇撥到第 1 弦。記低一項下次再執。","難度太高可以分開兩行慢練，再用 40 BPM 合埋。錄音時甩手都繼續數拍，下一格再接。",["尾格 Em 彈完第二組，最後一下係邊個動作？","無名指撥第 1 弦","拇指撥第 6 弦","向下掃晒六條弦","今次由頭到尾用分解撥弦，尾格同樣要完成兩組。每組都以第 1 弦收尾。"]]
+];
+
+const finale90='Em Cmaj7 Am7 D G D C G Am Em F C Dm Am D7 G G Dsus4 D Em C Am7 D7 G';
+const guitar61=[
+['放開第一弦，聽 Dsus2',54,'D Dsus2 D Dsus2','c','按好 D，食指同無名指留低，抬起中指。逐條撥第 4 至 1 弦，確認最幼嗰條空弦響得清。','每拍向下掃，由第 4 弦開始。第 4 拍掃完先放中指，下一小節準時落手。','彈兩輪，合埋眼聽第一弦由高變低嗰一下。','Dsus2 入面最幼弦係空弦。無名指企直，避免指腹掂住佢。',['D 轉 Dsus2，邊隻手指要放開？','第 1 弦嘅中指','第 3 弦嘅食指','第 2 弦嘅無名指','呢個指法用第一弦空弦取代第 2 格，其餘手指留低。']],
+['用尾指加一個音',52,'D Dsus4 D D','d','由 D 開始，尾指按第一弦第 3 格。留住第 2 格嘅中指，尾指一起就返到 D。','每格四下落掃，第 4 拍後面加輕上掃。喺下一格第一拍先落尾指。','試四次 Dsus4 回到 D，聽清楚頂音有冇向下行。','手腕放鬆，尾指由上面落。圖中只標出實際發聲嗰格。',['Dsus4 回到 D，第一弦點變？','第 3 格落到第 2 格','第 2 格落到空弦','維持第 3 格','放開尾指，留低中指按第 2 格，最高音就低半音。']],
+['分清三個 D 手形',54,'Dsus2 D Dsus4 D','h','先單撥第一弦，順序試空弦、2、3、2 格。跟住連第 2、3 弦一齊按好。','每格撥兩次「低 3 2 1」。低音都用第 4 弦，聽每組最尾一個音。','錄低一輪，指住課表講出邊一格頂音最高。','手形近似時，抽出有變化嗰條弦練，先再彈完整和弦。',['邊一個手形嘅最高音最高？','Dsus4','Dsus2','D','同一條弦上，第 3 格比第 2 格同空弦高。']],
+['轉入 D 前預備好',56,'G Dsus2 D Dsus4 G Dsus2 D G','e','由 G 轉 Dsus2，睇實第 2 弦第 3 格。分兩次落指，再試一次過落齊。','每格四拍，2 同 4 拍後加輕上掃。到第 5 格，右手由第 4 弦移返第 6 弦。','連彈八格，記低邊次轉位要望左手先跟得切。','先搵出下一格最低音喺邊條弦，再將視線移去左手。',['Dsus4 轉 G，起手弦有咩變？','第 4 弦轉第 6 弦','兩格都係第 4 弦','第 6 弦轉第 5 弦','D 家族避開最粗兩條弦，G 由第 6 弦開始。']],
+['八小節嘅問同答',58,'G Dsus2 D G G Dsus4 D G','g','先用第一拍模式比較第 2 同第 6 格，聽清楚兩個頂音去到 D 有咩唔同。','兩行用同一個切分掃法。頭四格輕掃，後四格加闊少少，保持右手擺幅有規律。','錄兩輪，回聽第 3 同第 7 格有冇準時落 D。','表情可以靠音高同力度變化，無需加速。',['第 2 同第 6 格入 D 時，最高音點行？','先向上，後向下','兩次都向上','兩次都向下','Dsus2 由空弦上第 2 格，Dsus4 由第 3 格落第 2 格。']],
+['先試開放弦 Bm7',48,'Bm7 Bm7 Em Em','b','中指按第 5 弦、食指按第 3 弦、無名指按第 1 弦，全部第 2 格。放鬆再試。','每格第 1、3 拍向下掃。第 2、4 拍聽兩條空弦有冇畀手指掂住。','由第 5 弦逐條撥，試兩次五條都出聲。','呢個 Bm7 唔使用橫按。低音由第 5 弦起，避開最粗弦。',['呢個 Bm7 嘅空弦係邊兩條？','第 4 同第 2 弦','第 5 同第 3 弦','第 6 同第 1 弦','由粗至幼係 × 2 0 2 0 2，兩個 0 都要響。']],
+['由 A 轉 Bm7',50,'A Bm7 D A','f','先練 A 轉 Bm7，逐隻手指講出新位置。試先落第 5 弦中指，再補兩隻。','單數拍撥低音，雙數拍向下掃。第 3 格低音轉去第 4 弦，尾格返第 5 弦。','做兩輪，用耳仔捉出有冇誤彈第 6 弦。','指尖拱起，Bm7 夾喺手指中間嘅空弦先會清脆。',['A、Bm7 同 D 入面，邊個要改由第 4 弦起手？','D','A','Bm7','A 同呢個 Bm7 由第 5 弦起，D 由第 4 弦起。']],
+['分段學 Bm 橫按',42,'Bm Bm Em Em','a','食指側少少，先壓第 2 格最幼兩弦，再伸到第 5 弦。試數秒就放鬆。','按圖加中指、無名指同尾指。只掃第一拍，聽到第 3 拍就鬆手。攰就換返 Bm7 練拍子。','單撥第 5 同第 1 弦，記低邊條較清。痛就即停。','食指靠近第 2 格右邊品線，唔好直接疊上去。Bm7 只係練拍替代，音色有別。',['呢個 Bm 橫按，食指最需要令邊兩條弦響？','第 5 同第 1 弦','第 3 同第 4 弦','第 4 同第 2 弦','中間三條另有手指按更高格，食指要顧好兩端。']],
+['比較 Bm 同 Bm7',44,'Bm7 Bm D D','b','先逐條比較兩個 B 小和弦。分開練第 2 弦空弦轉第 3 格，再補其他手指。','隔拍掃，轉 D 時鬆開食指，再用指尖按第 3 弦。每輪停低搖鬆手。','錄第一、二格，聽第 2 弦有冇變化，記低較輕鬆嘅按法。','一時按唔清就單撥兩端。唔好用拇指死力夾。',['由呢個 Bm7 轉 Bm，以下三條弦入面邊條留喺同一格？','第 5 弦','第 2 弦','第 4 弦','第 5 弦同第 1 弦都保持喺第 2 格，負責嘅手指會換。']],
+['橫按只留一格',48,'G D Bm A G D Bm7 A','c','分開試 D 轉 Bm 同 D 轉 Bm7。揀可以四拍內完成嘅手形先跟拍。','每拍輕掃。第 3 格用 Bm，第 7 格用 Bm7。橫按未穩可以兩格都用 Bm7 練節奏。','錄八格，記低用咗邊個版本，同一處需要放慢嘅換位。','做完一輪，放低左手休息。只喺按得舒服時先加速。',['第 3 格橫按未穩，想先練右手可以點做？','暫用 Bm7，拍子照行','停兩拍再追','死力夾到出聲','先用已掌握嘅手形保持拍子，另抽時間拆解橫按。']],
+['加兩下悶音',48,'Em Em Em Em','x','按住 Em，右手掌外側輕貼弦，指甲輕掃出短促聲。聽唔到長音就放開。','第 1、3 拍掃響。第 2、4 拍用 × 造短聲，之後嘅「同」放開手掌輕上掃。','錄四小節，數到八下清楚嘅短聲就完成。','× 喺節奏格指悶音，喺和弦圖頂則代表唔彈嗰條弦。',['節奏格嘅 × 想聽到咩？','一下短促嘅悶音','持續四拍嘅和弦','完全停手','手掌貼弦配合輕掃，有節拍聲但冇持續音高。']],
+['悶音後即刻開聲',50,'Am Am Em Em','x','反覆數「2 同」，先輕貼弦再放開，試吓上掃時淨係掂最幼兩三條弦。','第 2、4 拍悶音後半拍就上掃。轉 Em 前，聽清楚上一格最後一下。','揀一格回聽，兩次悶音後有冇即刻聽到清楚和弦？','掃唔響就減細掌邊動作，唔使大力拍琴面。',['第 2 拍悶音之後，幾時再掃出聲？','第 2 拍後面嘅「同」','第 3 拍後面嘅「同」','下小節先','× 同 ↑ 只差半拍，掌邊要及時離弦。']],
+['轉和弦都留住反拍',52,'C G Am Em','x','只練每格「4 同 1」。掌邊輕貼，放開上掃，再轉手形落掃。','四格各彈一次，數住 4 同 1 過小節線。未跟切就先喺 C 重複同一動作。','連彈兩輪，記低有幾多次第一拍準時出聲。','用上掃掂到兩條幼弦就夠，留時間預備下一格低音。',['過小節線嘅「4 同 1」做咩動作？','悶音、上掃、下掃','下掃、悶音、上掃','悶音、停手、上掃','最後兩格係 × ↑，下一小節第一格係 ↓。']],
+['留白同悶音嘅分別',54,'D G D G','x','先將弦輕輕掩住，分清空擺同短掃。空擺時手行過弦面，唔要碰到弦。','跟住格仔彈。第 1、3 拍後面空擺，第 2、4 拍要有短聲。第二輪細聲彈。','合眼聽一輪，分辨邊兩個位冇新聲，邊兩個位截短咗個音。','空擺時之前嘅音可以繼續響，悶音就會截停佢。',['見到 · 時應該點做？','擺手但唔碰弦','掌邊截音','向上掃響','· 只係略過一下掃弦，右手繼續行。']],
+['一樣拍速，兩種力度',56,'Em Am C G Em Am C G','x','先用 Em 細聲做四次悶音，再保持同一拍速輕輕加強，唔使大力。','頭四格輕掃短聲，尾四格突出第 2、4 拍。聽節拍器，力度大都唔好搶。','錄八格，聽唔睇畫面可唔可以分到第 5 格開始嘅變化。','變化來自音量同輕重。右手放鬆，擺動周期照舊。',['想後四格更有重拍，可以改咩？','加強第 2、4 拍短聲','每格少數一拍','加快尾兩格','保留拍速，改變短聲力度就有段落感。']],
+['由第一弦撥返轉頭',46,'Em Em Am Am','i','用拇指彈低音。食指、中指、無名指負責第 3、2、1 弦。先慢慢試 1、2、3、2、1。','第一拍開始逐格撥「低 3 2 1 2 3 2 1」。第一次轉 Am 時淨係拇指換弦。','慢撥兩輪，聽清楚每格係八下，最尾一粒落喺「4 同」嘅同。','由最幼弦折返嗰下，無名指放鬆，中指輕輕撥第二弦。',['呢款撥法第 3 拍第一下用邊隻手指？','中指','拇指','無名指','數到第五下就係第 3 拍，呢度撥第 2 弦。']],
+['拇指搵三個低音',48,'G C D G','i','拇指單獨試第 6、5、4、6 弦。其他三指留喺幼弦上面，唔好跟住走。','每格第一下改低音，另外七下照原次序。先細聲彈，聽拇指有冇蓋過高音。','望住遠處彈一輪，記低有幾次拇指揀啱弦。','轉 D 到 G 距離最遠，喺上一格尾兩下就諗定第 6 弦。',['第 3 格去第 4 格，拇指要點行？','第 4 弦去第 6 弦','第 5 弦去第 4 弦','第 4 弦去第 5 弦','呢兩格由 D 轉 G，低音由第 4 弦移到第 6 弦。']],
+['突出最幼弦',50,'Cmaj7 Am7 Em G','i','按 Cmaj7 輕撥八下，第二次試突出兩下第一弦。用少少力度差，唔使勾高條弦。','每小節第 4、8 粒用無名指稍稍突出，其他音細聲。保持低音落正第一拍。','錄同一輪兩次，比較普通版同高音突出版，揀你想保留嘅聲。','第一弦每次都由同一隻手指負責，其他手指毋須一齊加力。',['要突出第一弦，應該加強邊兩粒？','第 4、8 粒','第 1、5 粒','第 3、7 粒','逐粒數低 3 2 1 2 3 2 1，兩個 1 喺第四同第八個位置。']],
+['分解音之間留空間',52,'Am7 Cmaj7 G Dsus2','i','先撥 Am7，再試每個指尖落去接下一粒音之前，保留上一粒嘅餘響。','指尖撥完離開弦。換手形時保留可以留低嘅手指，低音到下一格先出。','比較頭兩格，聽第一弦空弦有冇突然被截斷。','換位前先睇兩個手形有冇共用嘅空弦，指尖向上抬少少就夠。',['彈完一粒就即刻放返手指上同一條弦會點？','截短餘響','音高升半音','聲音自然放大','手指掂住震緊嘅弦，個音就會停得早。']],
+['兩個分解版本',52,'C G Am7 Em C G Am7 Em','i','用第一格比較「低 3 2 1」兩次同今日回撥。留意第 3 拍嘅分別。','跟畫面回撥八格。第二輪試前四格用舊撥法，後四格回撥，靠口數保持同速。','聽錄音，指出第幾格開始第 3 拍冇再彈低音。','如果轉撥法會亂，先固定一個 C，兩款各彈一格交替。',['由第 51 日撥法轉回撥，第 3 拍第一粒有咩變化？','由低音變第 2 弦','由第 1 弦變低音','兩款都撥低音','舊撥法每格有兩組低 3 2 1，回撥每格只喺開頭彈低音。']],
+['試一次變調夾',54,'G Em C D','c','先原位掃一次。若有變調夾，夾第 2 格近品線指板一側，檢查各弦。冇夾就口數升幾多格。','保留同一套手形，有夾就由夾嗰度起計格數。每拍掃一次，聽整體音高。','講出夾第 2 格用 G 手形嘅實際和弦。除夾後再檢查調音。','示音掣播原位手形。夾第 2 格會比示音高兩個半音。',['夾第 2 格用 G 手形，實際響咩和弦？','A','G','B','每格升一個半音，由 G 經 G♯ 到 A。']],
+['讀清楚指法同實際音高',56,'D A Em G','d','寫低 D、A 兩個手形。想像夾第 2 格，逐個向上數兩個半音，試講出 E、B。','用原手形彈四格。有夾先試升兩格，右手照譜。冇夾就彈原位，講出夾後音名。','去歌單揀一首，讀出版本有冇指定夾位，再講第一個列出嘅手形。','歌單按字母列手形。開始彈邊個和弦要睇返教學。',['夾第 2 格用 Em 手形，實際響咩？','F♯m','F♯ 大和弦','Dm','E 升兩格到 F♯，大小調性質保留。']],
+['把口同右手分工',52,'G G C D','c','唔彈琴先數足四拍，再試每格第一拍講「早晨」。手照樣規律擺。','每拍掃一下。熟咗喺每格第 1、3 拍各講一個字，例如「今、日」。','錄一輪，聽講第二個字嗰陣右手有冇停。','用自己作嘅短句。揀啱口音嘅節奏，先講後哼。',['加口語之後右手成日停，可以點退一步？','每格只講一次','同時加快同加字','跳過每格第一拍','減少口語動作，先穩住每拍一下嘅伴奏。']],
+['用自己舒服嘅音域',54,'Em C G D','b','用原位 Em，揀一個舒服嘅音輕哼「嗯」。有變調夾可以夾高一格再試，唔使勉強唱高。','每格第 1、3 拍掃，頭兩拍輕哼，後兩拍留空呼吸。試原位同另一個舒服版本。','寫低最舒服嘅夾位或原位，同最容易唔夠氣嗰一格。','夾得愈高，實際音就愈高。覺得頂喉就退返原位，或者改為講拍子。',['已夾第 3 格，想同手形低一個半音，點調？','改夾第 2 格','改夾第 4 格','右手掃輕啲','夾位退一格，所有音都低一個半音。力度只改音量。']],
+['配歌前做一次試音',56,'Am C Em G','e','揀歌單一首已齊手形嘅版本。核對夾位，抽最慢嗰個手形單練三次。','先跟畫面四格熱身，再另開指定教學，揀一小段跟住換手形。離線就重練同一輪。','寫低歌名、夾位、最慢轉位同下一次起步速度。','練習格用嚟熱身。歌曲實際次序同掃法跟返你揀嘅版本。',['顯示「和弦齊」之後仲要核對咩？','教學版本、夾位同拍速','淨係歌名','按字母由頭掃到尾','手形配到先有起點，實際伴奏要對返指定版本。']],
+['編排 A 段，低聲起步',50,'Em Cmaj7 Am7 D G D C G','h','將頭四格分兩對，逐對練好拇指低音。第 4 格 D 預備轉去第 5 格 G。','兩組「低 3 2 1」做一格。全段用細聲，最尾 G 跟足八粒。','唔望譜講一次頭四格，再跟畫面彈滿八格。','A 段音量留有餘地，下一段轉掃弦先聽得出對比。',['A 段八格，每格八粒，總共撥幾多粒？','64 粒','32 粒','16 粒','每格兩組四粒，八格合共 64 粒。']],
+['編排 B 段，轉用掃弦',50,'Am Em F C Dm Am D7 G','e','由上一段尾格 G 分解撥弦，接今段第一格 Am 掃弦。只練兩格接駁四次。','依畫面掃足八格。第 3 格細 F 同第 5 格 Dm 都由第 4 弦開始。','錄低中間四格，重聽第 2、4 拍後嘅上掃有冇漏。','用手指掃弦就唔使換撥片。向下用食指甲輕掃，向上可用拇指甲。',['A 段接 B 段，邊樣保持不變？','每拍嘅時間','右手嘅撥法','每格嘅音數','兩段都用同一 BPM，分解撥弦轉成掃弦。']],
+['接上 C 段同收尾',48,finale90,'p','先拆最後八格，練 G、Dsus4、D 頂音變化，再試 D7 到最後 G 只掃一下。','先數四拍。頭八格分解，中八格掃弦，尾八格切分。第 24 格 G 只掃第一拍，留足四拍。','用手指指出第 9、17、24 格，口講右手點改。','第 16、17 格都係 G，左手唔使換，集中變右手節奏。',['第 17 格開始做咩改動？','留住 G 轉切分','轉 Am 分解撥弦','停四拍等收尾','第 16 同第 17 格共用 G，進入 C 段先換掃法。']],
+['彩排，練習甩拍再入',50,finale90,'p','先練第 8 接 9 格同第 16 接 17 格。每個接位連續試三次，唔穩就減 2 BPM。','彈足三段，試有一格只口數唔彈，下一格第一拍接返。第二次全程彈，錄低一次。','聽返錄音，寫低最想修正嘅小節號，單練前後各一格。','漏一掃時，繼續數住拍子，下一個強拍落手。',['中段漏咗一下，點樣避免全段亂？','繼續數，下一拍接返','立即加兩下追回','等四小節先再數','保持時間線，放過漏咗嗰一下，就可以跟住下一拍。']],
+['完成一段 24 小節伴奏',52,finale90,'p','揀舒服速度，慢練昨日記低嗰三格。用手機預備錄音，講出日期同 BPM。','完整錄一段。A 段細聲分解，B 段打開掃弦，C 段突出切分。最後 G 響足四拍先收。','聽返三點，拍子有冇斷、三段有冇分別、尾音有冇留足。再揀歌單一首做下一個目標。','同第 30、60 日嘅錄音比較。用一句記低進步，同一個下次再練嘅位置。',['最後一格 G 點樣收尾？','第一拍掃一次，數完四拍先收音','四拍都用力掃','第三拍即刻截音','尾格轉成第一拍模式，預留完整四拍畀和弦自然響。']]
+];
+
+stages.push(
+ ['D7 同 B7','保留四拍脈搏，練習七和弦帶返去穩定和弦嘅感覺。','轉位先聽兩條最易漏嘅弦，再加返完整掃弦。'],
+ ['細 F 同 Dm','用最幼四條弦練小橫按，學識避開唔應該響嘅低音。','橫按每次試幾秒就鬆手。手腕或者手指痛就停。'],
+ ['A 同 E','用熟悉嘅手形做比較，聽清楚大、小和弦嘅分別。','彈之前講出由第幾弦起手。'],
+ ['切分掃弦','右手穩定來回擺，試吓第三拍唔掂弦，喺半拍後再掃。','先用口數足八個位置，再加入和弦。'],
+ ['分解撥弦','每隻手指分工，撥清每一粒音，再練低音轉弦。','低音用拇指。食指、中指、無名指分別撥第 3、2、1 弦。'],
+ ['和弦色彩同錄音','加入 Am7 同 Cmaj7，用錄音檢查低音、過渡同拍子。','第 60 日錄低兩輪，保留作下一個月嘅比較。'],
+ ['聽 D 和弦嘅變化','用同一個低音托住三個高音，分辨向上同向下嘅變化。','指尖放鬆，先聽第一弦，再試成個和弦。'],
+ ['由 Bm7 到橫按','先試開放弦，再拆開 Bm 橫按。按得舒服先加時間。','Bm7 可以暫代 Bm 練節奏，真正配歌要核對指定手形。'],
+ ['悶音同重拍','用右手掌邊截短聲音，令兩下悶音同清脆上掃交替。','節奏格嘅 × 係悶音，和弦圖上嘅 × 就係避開嗰條弦。'],
+ ['回撥同旋律線','學第二種分解撥法，控制拇指低音同最幼弦嘅力度。','撥完輕輕離弦，等上一粒音自然響。'],
+ ['變調夾同人聲','練習分辨手形同實際音高，跟拍講短句，再揀合適嘅調。','冇變調夾可以原位練，靠口數推算實際音高。'],
+ ['錄低三段伴奏','編排 24 小節，用分解、掃弦同切分做出起伏，最後留足四拍。','第 88 至 90 日睇第 24 頁全譜。彈完再比較三個月嘅錄音。']
+);
+Object.assign(shapes,{
+ D7:[...extra.D7,'最幼三條弦呈三角形。先撥清第 2 弦第 1 格。'],
+ B7:[...extra.B7,'食指靠近第 1 格品線。留意第 2 弦要空弦出聲。'],
+ F:[...extra.F,'食指輕側，橫按最幼兩條弦第 1 格，避開第 5、6 弦。'],
+ Dm:['xx0231','000231','食指按 1 弦 1 格，中指按 3 弦 2 格，無名指按 2 弦 3 格。','由第 4 弦起，第一弦按第 1 格。小心無名指遮住第一弦。'],
+ A:['x02220','001230','食指、中指、無名指依次按第 4、3、2 弦第 2 格。','三隻手指喺同一格斜排，第一弦保持空弦。'],
+ E:['022100','023100','食指按 3 弦 1 格，中指按 5 弦 2 格，無名指按 4 弦 2 格。','由 Em 加食指按第 3 弦第 1 格。六條弦都彈。'],
+ Am7:['x02010','002010','食指按 2 弦 1 格，中指按 4 弦 2 格。','由 Am 放開無名指，第 3 弦空弦要響。'],
+ Cmaj7:['x32000','032000','中指按 4 弦 2 格，無名指按 5 弦 3 格。','由 C 放開食指，最幼三條弦都係空弦。'],
+ Dsus2:['xx0230','000130','食指按 3 弦 2 格，無名指按 2 弦 3 格。','放開 D 嘅中指，聽第一弦空弦。'],
+ Dsus4:['xx0233','000134','食指按 3 弦 2 格，無名指按 2 弦 3 格，尾指按 1 弦 3 格。','由 D 加尾指按第一弦第 3 格。中指可以留低。'],
+ Bm7:['x20202','020103','中指、食指、無名指依次按第 5、3、1 弦第 2 格。','第 4 同第 2 弦都要空弦出聲。先逐條撥清楚。'],
+ Bm:[...extra.Bm,'食指橫按第 2 格，檢查第 5、1 弦有冇響。每次試幾秒先。']
+});
+Object.assign(rhythms,{
+ g:['切分掃弦','↓·↓↑·↑↓↑','第 3 拍空擺，下半拍上掃。'],
+ h:['分解撥弦','低321低321','低音用拇指，3、2、1 弦用食指、中指、無名指。'],
+ x:['悶音掃弦','↓·×↑↓·×↑','× 用右手掌邊輕貼弦，同時輕掃，放開再上掃。'],
+ i:['回撥練習','低3212321','中間由 1 弦回撥 2、3 弦，再落返 2、1 弦。']
+});
+days.push(...[...guitar31,...guitar61].map(([title,bpm,seq,rhythm,drill,play,test,tip,question],i)=>({
+ title,bpm,bars:seq.split(' '),rhythm,drill,play,test,tip,question,n:i+31,phase:6+Math.floor(i/5)
+})));
+function featuredSong(ready){
+ const n=current.n;
+ const releases=ready.filter(s=>s.chords.some(c=>intro[c]>30));
+ const pool=releases.length?releases:ready;
+ const available=s=>Math.max(...s.chords.map(c=>intro[c]));
+ const justLearned=pool.filter(s=>available(s)===n);
+ const pick=justLearned.length?justLearned:pool;
+ return pick.length?pick[(n-31)%pick.length].id:null
+}
+function monthPicker(groups,month,subject){
+ return '<div class="monthBody" data-subject="'+subject+'"><div class="monthTabs" role="group" aria-label="選擇課程月份">'+
+ [0,1,2].map(i=>'<button type="button" aria-pressed="'+(month===i)+'" data-month="'+i+'">第 '+(i+1)+' 個月<b>'+(i*30+1)+'–'+(i*30+30)+'</b></button>').join('')+
+ '</div>'+groups.slice(month*6,month*6+6).join('')+'</div>'
+}
+document.addEventListener('click',event=>{
+ const button=event.target.closest('[data-month]');
+ if(!button)return;
+ const month=Number(button.dataset.month),section=button.closest('.monthBody'),parent=section.parentElement;
+ section.outerHTML=section.dataset.subject==='jp'?jpMap(month):mapHTML(month);
+ parent.querySelector('[data-month="'+month+'"]').focus({preventScroll:true})
+});
+function followupQuestions(d){
+ const [ask,right,wrong,other,why]=d.question;
+ const q1={kind:'choice',ask,answers:[right],options:[right,wrong,other],why};
+ const chords=[...new Set(d.bars)];
+ const c=chords.find(c=>intro[c]===d.n)||chords[d.n%chords.length];
+ const alternatives=[...new Set([...chords,...skillNames.filter(s=>intro[s]<=d.n).reverse()])].filter(s=>s!==c).slice(0,2);
+ const q2=d.n%3!==0?
+  {kind:'choice',ask:'張圖係邊個手形？',chart:c,answers:[c],options:[c,...alternatives],why:c+' 由第 '+starts(c)+' 弦起。'+shapes[c][3]}:
+  {kind:'choice',ask:'按圖彈 '+c+'，由最粗可以響嘅邊條弦起手？',chart:c,answers:['第 '+starts(c)+' 弦'],options:['第 4 弦','第 5 弦','第 6 弦'],why:'× 代表唔彈。'+c+' 最低音喺第 '+starts(c)+' 弦。'};
+ const offset=d.n>=88?[0,8,16][d.n-88]:(d.bars.length>4&&d.n%4===1?4:0);
+ const line=d.bars.slice(offset,offset+4);
+ const [label,pat,desc]=rhythms[pattern(d,offset)];
+ const symbols=[...new Set(Array.from(pat))].filter(s=>s!=='·');
+ const symbol=({h:'低',i:'1',x:'×',g:'↑',f:'低',e:'↑',d:'↑'})[pattern(d,offset)]||symbols[0];
+ const actions={'低':'用拇指撥低音','1':'撥第 1 弦','↑':'上掃','↓':'下掃','×':'做悶音'};
+ const q3=((d.n%2===1||symbols.length===1)&&new Set(line).size>1)?
+ {kind:'tile',ask:'砌返今日第 '+(offset+1)+' 至 '+(offset+4)+' 小節嘅和弦次序。',answers:line,why:'每格四拍。試吓唔睇提示，再彈呢四格。'}:
+ {kind:'beat',ask:'用「'+label+'」彈一小節，揀晒所有要'+actions[symbol]+'嘅位置。',answers:Array.from(pat).flatMap((s,i)=>s===symbol?[i]:[]),why:pat+'　'+desc};
+ return [q1,q2,q3]
+}
 
 ;(() => {
   const paper = document.getElementById('paper')
@@ -1216,6 +1393,28 @@ $('toSongs').onclick=()=>{stopBeat();$('songPanel').focus({preventScroll:true});
     #paper .segmentName .rule { flex:1; border-top:1px solid var(--line) }
     #paper .segmentName .instruction { font-size:10.5pt; color:var(--brick) }
     #paper .review { display:flex; gap:8mm; margin-bottom:3mm }
+    #paper .moreChords { grid-template-columns:repeat(4,1fr); padding:1mm 0; margin:0 }
+    #paper .moreChords>div { padding:2mm 0; align-self:stretch }
+    #paper .moreChords>div:nth-child(n+5) { border-top:1px solid var(--line) }
+    #paper .moreChords svg.fingering { width:35mm; max-height:38mm }
+    #paper .moreChords .letters { font-size:18pt }
+    #paper .moreChords .diagramFrame { height:41mm; display:grid; place-items:center }
+    #paper .moreChords .label { font-size:10pt; color:var(--pine) }
+    #paper .rhythmTable .rhythmRow { grid-template-columns:42mm 1fr }
+    #paper .rhythmTable .rhythmRow p { text-align:left; line-height:1.5 }
+    #paper .finalScore .measure { padding:1.3mm .8mm 1.7mm }
+    #paper .finalScore .letters { font-size:22pt; margin:-2mm 0 1.1mm }
+    #paper .finalScore .measure:last-child { background:white }
+    #paper .finalScore>div:nth-child(3) .measure:last-child { background:var(--cream) }
+    #paper .finalScore .score { margin-top:1mm }
+    #paper .finalScore .seg { padding:.5mm 3mm; font-size:15pt }
+    #paper .finalScore .hint { font-size:10.4pt; padding:2.5mm 3mm }
+    #paper .finalScore .journal { margin-bottom:0 }
+    #paper .entryHead .phrase { text-align:right; line-height:1.35 }
+    #paper .entryHead .longLine { font-size:9.2pt; max-width:86mm }
+    #paper .continuation { grid-template-rows:repeat(5,auto) }
+    #paper .continuation .entry { padding:1.2mm 0 }
+    #paper .continuation .task { line-height:1.43; margin:.45mm 0; font-size:10pt }
   }
   `
   document.head.append(style)
@@ -1227,18 +1426,18 @@ $('toSongs').onclick=()=>{stopBeat();$('songPanel').focus({preventScroll:true});
   const beats = chars => `<div class="beats">${[...chars].map(x=>`<span>${x}</span>`).join('')}</div>`
   const page = (number,label,title,intro,body,foot) => `
     <div class="sheet">
-      <div class="running"><span>木結他入門　30 日練習簿</span><span>${label}</span></div>
+      <div class="running"><span>木結他入門　90 日練習簿</span><span>${label}</span></div>
       <div class="title">${title}</div>
       <div class="lead">${intro}</div>
       ${body}
-      <div class="folio"><span>${foot}</span><b>${n2(number)} &nbsp;/&nbsp; 09</b></div>
+      <div class="folio"><span>${foot}</span><b>${n2(number)} &nbsp;/&nbsp; 24</b></div>
     </div>`
 
-  const names = Object.keys(shapes)
+  const names = ['Em','Am','C','G','D']
   const tuning = ['E2','A2','D3','G3','B3','E4'].map(([note,octave],i)=>
     `<div><span class="letters">${note}<sub>${octave}</sub></span>第 ${6-i} 弦${i===0?'（粗）':i===5?'（幼）':''}</div>`).join('')
   const intro = page(1,'起步　／　調音與指法','由第一個和弦開始',
-    '每日 15 分鐘。今日先學 Em，之後逐個加和弦。第 30 日，試吓自己彈完兩段伴奏。',
+    '每日 15 分鐘。第 30 日彈兩段伴奏，第 60 日錄低分解撥弦，第 90 日完成三段演奏。',
     `<div class="body">
       <div>
         ${sub('01　先調好六條弦','用夾式或者手機調音器，揀標準調音。由最粗開始，逐條撥空弦。每次轉少少弦鈕，再撥一次，等調音器顯示音準對正。')}
@@ -1251,7 +1450,7 @@ $('toSongs').onclick=()=>{stopBeat();$('songPanel').focus({preventScroll:true});
       <div>${names.map(c=>`<div class="shape"><b>${c}</b><span>${shapes[c][2]}</span></div>`).join('')}</div>
       ${sub('03　試彈第一下',guide[2][1])}
       ${hint('聽吓邊條弦冇聲','由粗到幼逐條慢撥。第 3 弦啞咗？睇吓按住第 4 弦嘅無名指有冇碰到佢。試將指尖企直少少，再撥第 3 弦。')}
-    </div>`, '第 2 頁睇掃法，第 3 頁開始每日練習，第 9 頁放上譜架跟住彈。')
+    </div>`, '第 2 頁睇掃法，第 3 頁開始練習。第 10、17 頁有新指法，第 9、24 頁係完整練習譜。')
 
   const pulse = page(2,'起步　／　拍子與掃弦','一小節，數四拍',
     '先數「1 同 2 同 3 同 4 同」。每個數字跟節拍器一下，「同」放喺兩拍中間。',
@@ -1266,7 +1465,7 @@ $('toSongs').onclick=()=>{stopBeat();$('songPanel').focus({preventScroll:true});
       </div>
       <div>
         <div class="rhythmRow count"><b>開口數拍</b>${beats('1同2同3同4同')}</div>
-        ${Object.values(rhythms).map(([name,row,how])=>`<div class="rhythmRow"><b>${name}</b>${beats(row)}<p>${how}</p></div>`).join('')}
+        ${['a','b','c','d','e','f'].map(key=>rhythms[key]).map(([name,row,how])=>`<div class="rhythmRow"><b>${name}</b>${beats(row)}<p>${how}</p></div>`).join('')}
       </div>
       ${sub('先用一個和弦試拍','BPM 係每分鐘拍數。節拍器調到 50 BPM，先聽四拍。按住 Em，用「第一拍」連彈四小節。再轉「隔拍掃」，保持同一個速度。')}
       ${hint('跟唔切點算？',guide[4][1])}
@@ -1274,7 +1473,8 @@ $('toSongs').onclick=()=>{stopBeat();$('songPanel').focus({preventScroll:true});
     </div>`, '答案　2 同 4 後面嘅「同」各上掃一次，連埋四次下掃，合共六下。')
 
   function phrase(d) {
-    if (d.n>=29) return 'A＋B 段　｜　見第 9 頁'
+    if (d.n===29 || d.n===30) return 'A＋B 段　｜　見第 9 頁'
+    if (d.rhythm==='p') return 'A＋B＋C 段　｜　見第 24 頁'
     const chordLine = d.bars.join(' ')
     const score = d.n===26 ? d.bars.slice(0,4).join(' ')+' × 2' : chordLine
     const styleName = d.n===28 ? '四下掃轉兩下上掃' : rhythms[d.rhythm][0]
@@ -1284,7 +1484,7 @@ $('toSongs').onclick=()=>{stopBeat();$('songPanel').focus({preventScroll:true});
     return `<div class="entry">
       <div class="day">第 ${n2(d.n)} 日<b>${d.bpm}</b><span class="bpm">BPM</span>${check('練咗')}</div>
       <div>
-        <div class="entryHead"><b>${d.title}</b><span class="phrase">${phrase(d)}</span></div>
+        <div class="entryHead"><b>${d.title}</b><span class="phrase${d.n>30 && d.bars.length>4?' longLine':''}">${phrase(d)}</span></div>
         <div class="task"><b>4′ 拆解</b><span>${d.drill}</span></div>
         <div class="task"><b>6′ 跟拍</b><span>${d.play}</span></div>
         <div class="task"><b>3′ 自測</b><span>${d.test}</span></div>
@@ -1294,18 +1494,19 @@ $('toSongs').onclick=()=>{stopBeat();$('songPanel').focus({preventScroll:true});
   const journal = label => `<div class="journal"><span>${label}</span><span class="blank"></span><span>舒服速度　_______ BPM</span></div>`
   const lessons = stages.map(([name,summary,tip],i)=>{
     const start=i*5
-    return page(i+3,`階段 ${n2(i+1)}　／　第 ${start+1} 至 ${start+5} 日`,name,summary,
+    const number=i+(i<6 ? 3 : i<12 ? 5 : 6)
+    return page(number,`階段 ${n2(i+1)}　／　第 ${start+1} 至 ${start+5} 日`,name,summary,
       `<div class="warm" style="margin-top:2.5mm"><b class="key">每日頭 2 分鐘</b>${setup}</div>
-       <div class="entries">${days.slice(start,start+5).map(entry).join('')}</div>
+       <div class="entries${i>=6?' continuation':''}">${days.slice(start,start+5).map(entry).join('')}</div>
        ${journal('下次想再練')}`,tip)
-  }).join('')
+  })
 
   const finalDay = days[29]
-  function segment(start,letter,caption,play) {
-    const measures=finalDay.bars.slice(start,start+8).map((chord,i)=>`
+  function segment(start,letter,caption,play,d=finalDay) {
+    const measures=d.bars.slice(start,start+8).map((chord,i)=>`
       <div class="measure">
         <div class="idx">${n2(start+i+1)}</div><b class="letters">${chord}</b>
-        ${beats(rhythms[pattern(finalDay,start+i)][1])}
+        ${beats(rhythms[pattern(d,start+i)][1])}
       </div>`).join('')
     return `<div>
       <div class="segmentName"><span class="seg">${letter}</span>${caption}<span class="rule"></span><span class="instruction">${play}</span></div>
@@ -1325,8 +1526,62 @@ $('toSongs').onclick=()=>{stopBeat();$('songPanel').focus({preventScroll:true});
       </div>
     </div>`, '甩拍就繼續數，望下一格接返。初試可以全程每小節淨掃第 1 拍。')
 
-  paper.innerHTML = intro + pulse + lessons + score
-})()
+  function chart(chords) {
+    const tiles=chords.map(c=>`<div>
+        <b class="letters">${c}</b>
+        <div class="diagramFrame">${diagram(c)}</div>
+        <span class="label">由第 ${starts(c)} 弦起</span>
+      </div>`)
+    return `<div class="chords moreChords">${tiles.join('')}</div>`
+  }
+  function rhythmTable(keys) {
+    return `<div class="rhythmTable">
+      <div class="rhythmRow count"><b>開口數拍</b>${beats('1同2同3同4同')}</div>
+      ${keys.map(k=>{
+        const [name,row,how]=rhythms[k]
+        return `<div class="rhythmRow"><b>${name}</b>${beats(row)}<p>${how}</p></div>`
+      }).join('')}
+    </div>`
+  }
+  const secondGuide=page(10,'第 31 至 60 日　／　指法與節奏','一隻手指，改變一個音',
+    '按日學新手形。先比對 D 同 D7，再試 Em 同 E。每次只聽改動嗰條弦，最後再彈成個和弦。',
+    `<div class="body">
+      ${chart(['D7','B7','F','Dm','A','E','Am7','Cmaj7'])}
+      ${hint('點睇細 F','兩個 1 代表用同一隻食指，橫按最幼兩條弦第 1 格。先逐條撥清楚，再加中指同無名指。第 5、6 弦都唔掃。')}
+      ${rhythmTable(['g','h'])}
+      ${sub('從下掃轉到手指撥弦','「低」係圖下面寫嘅起手弦，數字係弦號。每格撥一下。試用 Em 彈一小節，再換 Am。食指、中指、無名指分工保持不變，拇指由第 6 弦轉去第 5 弦。')}
+    </div>`,'第 46 日開始切分掃弦，第 51 日開始分解撥弦。練習時，手指一緊就放鬆重來。')
+  const thirdGuide=page(17,'第 61 至 90 日　／　指法與節奏','控制尾音同換位',
+    '比較 Dsus2、D 同 Dsus4 嘅第 1 弦。再試 Bm7 同 Bm，將注意力放喺起手弦同每一條弦嘅清晰度。',
+    `<div class="body">
+      ${chart(['Dsus2','Dsus4','Bm7','Bm'])}
+      ${sub('01　先聽最幼嗰條弦','按住 D，撥第 1 弦第 2 格。換 Dsus2 聽空弦，再換 Dsus4 聽第 3 格。每次轉完都返去 D，比較音高同整個和弦嘅感覺。')}
+      ${sub('02　先逐條試，再一次過掃','Bm 圖上面兩個 1 代表同一隻食指。用食指喺第 2 格由第 5 弦橫按到第 1 弦，再放好另外三隻手指。逐條撥，留意邊一條最易啞。每次試完先鬆手。')}
+      ${hint('同一個符號，兩個位置','指法圖頂嘅 × 代表嗰條弦唔彈。拍子格入面嘅 × 就要彈出短促嘅悶音。見到 · 先係淨係擺手、唔掂弦。')}
+      ${rhythmTable(['x','i'])}
+      ${sub('聽清楚回撥中間嗰一下','「低」用拇指撥起手弦，數字係弦號。用中指撥第 2 弦，食指撥第 3 弦，無名指撥第 1 弦。先放慢試一次，聽吓八個位置係咪一樣長。')}
+    </div>`,'第 24 頁係最終練習譜。先將每段分開練，再將上一段尾格同下一段頭格連埋。')
+
+  const fullDay=days[89]
+  const lastScore=page(24,'第 88 至 90 日　／　完整練習譜','二十四小節伴奏',
+    '每行四小節，每格四拍。先數四拍起步。全程用同一速度，數完第 24 格嘅四拍先收音。',
+    `<div class="body finalScore">
+      ${segment(0,'A','分解撥弦','低音用拇指，數字代表弦號',fullDay)}
+      ${segment(8,'B','兩下上掃','每拍向下，2 同 4 之後向上',fullDay)}
+      ${segment(16,'C','切分掃弦','第 3 拍空擺，最後一格只掃第 1 拍',fullDay)}
+      ${hint('轉段唔停拍','第 8 格最後一下撥第 1 弦，第 9 格隨即下掃。第 16 格上掃之後，第 17 格照樣由第 1 拍開始。先抽呢兩對小節練，再錄低完整演奏。')}
+      <div>
+        <div class="review">${['跟住拍子彈足三段','兩次轉段冇停','尾音留足四拍'].map(check).join('')}</div>
+        ${journal('聽返想再練')}
+      </div>
+    </div>`,'分解撥弦同切分掃弦見第 10 頁，兩下上掃見第 2 頁。')
+
+  paper.innerHTML = [
+    intro,pulse,...lessons.slice(0,6),score,
+    secondGuide,...lessons.slice(6,12),
+    thirdGuide,...lessons.slice(12,18),lastScore
+  ].join('')
+})();
 
 const jpExtension = [
   [
@@ -1575,11 +1830,643 @@ const jpLessons = [
   ...jpExtension
 ];
 
+const jp31 = [
+  // 31–35　片假名與街頭招牌
+  [
+    '片假名起步｜讀飲品名',
+    '今日讀 ア、カ、サ 三行。片假名同平假名共用讀音，例如 カ 同 か 都讀 ka。先搵每行嘅母音次序，再試吓將 コ・コ・ア 三拍連讀。',
+    [['ココア','ここあ','kokoa','可可飲品'],['アイス','あいす','aisu','雪糕'],['カカオ','かかお','kakao','可可豆']],
+    ['ココアを一つください。','ここあをひとつください','kokoa o hitotsu kudasai.','唔該，畀一杯可可我。'],
+    '2 分鐘逐行讀 15 字。3 分鐘交替用可可同雪糕落單。2 分鐘遮住讀音，睇片假名再落一次單。',
+    ['餐牌上邊個詞讀 ここあ？','ココア','カカオ','アイス','コ 讀 ko，連續兩個 コ 再加 ア，就係可可飲品。'],
+    ['咖啡店店員','何にしますか。','なににしますか','你要啲咩？','用禮貌講法叫一杯可可。'],
+    ['ココア','を','一つ','ください。']
+  ],
+  [
+    'タ、ナ、ハ行｜認長音同符號',
+    '讀 タ、ナ、ハ 三行，再試 タ→ダ、ハ→バ→パ。片假名入面嘅 ー 會將前一個母音拉長一拍。ノート 讀三拍，コーヒー 有兩條長音線，讀四拍。',
+    [['ノート','のーと','nōto','筆記簿'],['コーヒー','こーひー','kōhī','咖啡'],['パスタ','ぱすた','pasuta','意粉']],
+    ['このノートはいくらですか。','こののーとはいくらですか','kono nōto wa ikura desu ka?','呢本筆記簿幾多錢？'],
+    '2 分鐘讀三行同符號變化。3 分鐘拍手讀三個詞。2 分鐘指住筆記簿問價，再換成咖啡。',
+    ['コーヒー 要讀幾多拍？','4 拍','2 拍','3 拍','コ、ー、ヒ、ー 各一拍，兩個母音都要拉長。'],
+    ['文具店店員','いらっしゃいませ。','いらっしゃいませ','歡迎光臨。','指住呢本筆記簿問價錢。'],
+    ['この','ノート','は','いくらですか。']
+  ],
+  [
+    '完成清音表｜讀餐廳招牌',
+    '讀 マ、ヤ、ラ、ワ 行同 ン。ヤ 行得 ヤ・ユ・ヨ，ワ 行有 ワ・ヲ。留意 ン 嘅長筆由左下挑向右上，ソ 嘅長筆由右上掃向左下。',
+    [['レストラン','れすとらん','resutoran','餐廳'],['ラーメン','らーめん','rāmen','拉麵'],['ミルク','みるく','miruku','牛奶']],
+    ['ラーメンが好きです。','らーめんがすきです','rāmen ga suki desu.','我鍾意食拉麵。'],
+    '2 分鐘讀埋最後 16 字。3 分鐘搵出三個詞入面嘅 ン。2 分鐘扮朋友問喜好，分別用拉麵同牛奶答。',
+    ['ラーメン 嘅最後一個字係咩？','ン','ソ','シ','ラ・ー・メ・ン 最後一拍係撥音 ン，同平假名 ん 一樣。'],
+    ['飯腳','どんな食べ物が好きですか。','どんなたべものがすきですか','你鍾意食邊類嘢？','講你鍾意食拉麵。'],
+    ['ラーメン','が','好き','です。']
+  ],
+  [
+    '細字有分別｜讀商店標示',
+    '細 ャ、ュ、ョ 同前面嘅字夾埋一拍，例如 シャ、シュ、ショ。細 ッ 就自己佔一拍，預備下一個輔音。ショップ 拆成 ショ・ッ・プ。',
+    [['ショップ','しょっぷ','shoppu','商店'],['シャツ','しゃつ','shatsu','恤衫'],['チケット','ちけっと','chiketto','入場券']],
+    ['このシャツを見せてください。','このしゃつをみせてください','kono shatsu o misete kudasai.','唔該，畀我睇吓呢件恤衫。'],
+    '2 分鐘讀 シャ、シュ、ショ。3 分鐘拍住手讀三個詞。2 分鐘扮入舖，指住恤衫請店員攞畀你睇。',
+    ['ショップ 正確點分拍？','ショ・ッ・プ','シ・ョ・ッ・プ','ショッ・プ','細 ョ 依附前面嘅 シ，細 ッ 就要獨立留一拍。'],
+    ['服裝店店員','どれですか。','どれですか','係邊件？','指住恤衫，請對方畀你睇吓。'],
+    ['この','シャツ','を','見せてください。']
+  ],
+  [
+    '招牌實戰｜由詢問處去咖啡店',
+    '外來語仲有特別組合。フ 加細 ァ、ィ、ェ、ォ，分別讀 fa、fi、fe、fo。ティ 讀 ti。每組一拍，ティー 再加長音就係兩拍。',
+    [['カフェ','かふぇ','kafe','咖啡店'],['インフォメーション','いんふぉめーしょん','infomēshon','詢問處'],['ティーセット','てぃーせっと','tī setto','茶具套裝']],
+    ['カフェの前で会いましょう。','かふぇのまえであいましょう','kafe no mae de aimashō.','我哋喺咖啡店門前見啦。'],
+    '2 分鐘讀五個新組合。3 分鐘認詢問處同咖啡店，約朋友見面。2 分鐘唔望字講見面地點，再叫杯咖啡。',
+    ['インフォメーション 入面，邊組字讀 fo？','フォ','フェ','フィ','フ 後面加細 ォ 讀 fo。フェ 讀 fe，フィ 讀 fi。'],
+    ['商場入面嘅朋友','どこで会いましょうか。','どこであいましょうか','我哋喺邊度見好？','提議喺咖啡店門前見。'],
+    ['カフェ','の前','で','会いましょう。']
+  ],
+  // 36–40　形容詞與比較
+  [
+    'い形容詞｜形容行李',
+    '重い、大きい 呢類い形容詞，可以直接放喺名詞前面，例如 重い荷物（重嘅行李）。要講成一句就用「荷物は重いです」。荷物 讀 にもつ。',
+    [['重い','おもい','omoi','重'],['大きい','おおきい','ōkii','大'],['小さい','ちいさい','chiisai','細小']],
+    ['この荷物は重いです。','このにもつはおもいです','kono nimotsu wa omoi desu.','呢件行李好重。'],
+    '2 分鐘讀三個形容詞。3 分鐘逐個加 荷物 讀成詞組。2 分鐘指住行李，分別講佢大、細或者重。',
+    ['「重嘅行李」應該點講？','重い荷物','重いな荷物','重く荷物','い形容詞直接放喺名詞前面，保留字尾 い。'],
+    ['幫手搬行李嘅朋友','この荷物はどうですか。','このにもつはどうですか','呢件行李點呀？','講呢件行李好重。'],
+    ['この','荷物','は','重いです。']
+  ],
+  [
+    '否定形｜間房窄唔窄',
+    '一般い形容詞變否定，將尾音 い 換成 くない，再加 です。例如 狭い→狭くないです。話間房唔窄，未必代表覺得間房好闊。',
+    [['狭い','せまい','semai','狹窄'],['広い','ひろい','hiroi','寬敞'],['明るい','あかるい','akarui','光猛']],
+    ['この部屋は狭くないです。','このへやはせまくないです','kono heya wa semakunai desu.','呢間房唔窄。'],
+    '2 分鐘讀三個原形。3 分鐘逐個轉做否定再還原。2 分鐘扮睇房，講一次唔窄，再講一次唔夠光。',
+    ['広い 變成「唔闊」應該點講？','広くないです。','広いないです。','広いじゃないです。','刪去最後嘅 い，再接 くないです，變成 広くないです。'],
+    ['睇房嘅朋友','この部屋は狭いですか。','このへやはせまいですか','呢間房窄唔窄？','答呢間房唔窄。'],
+    ['この','部屋','は','狭くないです。']
+  ],
+  [
+    'な形容詞｜揀間安靜嘅舖頭',
+    '静か 做句尾就講 静かです，放喺名詞前面要加 な，例如 静かな店。きれい 雖然最後係 い，都屬於な形容詞，要講 きれいな店。店 讀 みせ。',
+    [['静か','しずか','shizuka','安靜'],['にぎやか','にぎやか','nigiyaka','熱鬧'],['きれい','きれい','kirei','靚、整潔']],
+    ['静かな店が好きです。','しずかなみせがすきです','shizuka na mise ga suki desu.','我鍾意安靜嘅舖頭。'],
+    '2 分鐘交替講 静かです 同 静かな店。3 分鐘換另外兩個形容詞。2 分鐘講自己鍾意邊類舖頭。',
+    ['用 きれい 形容間舖頭，邊個詞組啱？','きれいな店','きれい店','きれく店','きれい 屬於な形容詞，放喺 店 前面要加 な。'],
+    ['一齊行街嘅朋友','どんな店が好きですか。','どんなみせがすきですか','你鍾意點樣嘅舖頭？','講自己鍾意安靜嘅舖頭。'],
+    ['静かな','店','が','好きです。']
+  ],
+  [
+    '比較兩樣嘢｜邊樣快啲',
+    '用「A のほうが B より＋形容詞」講 A 比 B 點樣。より 前面係用嚟比較嘅對象。假設同一段路電車快啲，就將 電車 放喺 のほうが 前面。',
+    [['バス','ばす','basu','巴士'],['速い','はやい','hayai','速度快'],['遅い','おそい','osoi','慢、遲']],
+    ['電車のほうがバスより速いです。','でんしゃのほうがばすよりはやいです','densha no hō ga basu yori hayai desu.','電車比巴士快。'],
+    '2 分鐘指住兩個交通工具名讀。3 分鐘交換位置兼將快改成慢，意思保持一樣。2 分鐘扮問路，自問自答。',
+    ['「バスのほうが電車より遅いです」邊樣慢啲？','巴士','電車','一樣快','バス 接 のほうが，形容詞係慢，所以巴士慢過電車。'],
+    ['趕時間嘅朋友','電車とバスと、どちらが速いですか。','でんしゃとばすと、どちらがはやいですか','電車同巴士邊樣快啲？','按呢段路嘅情況，答電車比巴士快。'],
+    ['電車','のほうが','バスより','速いです。']
+  ],
+  [
+    '揀酒店｜一口氣講兩個特點',
+    '兩個特點接埋講，前面係な形容詞就加 で，例如 便利で安いです。前面係い形容詞就將 い 轉做 くて，例如 安くて便利です。最後先加 です。',
+    [['ホテル','ほてる','hoteru','酒店'],['便利','べんり','benri','方便'],['安い','やすい','yasui','價錢平']],
+    ['このホテルは便利で安いです。','このほてるはべんりでやすいです','kono hoteru wa benri de yasui desu.','呢間酒店又方便又平。'],
+    '2 分鐘讀兩種次序。3 分鐘講呢間方便又平，嗰間安靜又闊。2 分鐘用 より 比較兩間酒店嘅價錢。',
+    ['將 安い 放前面，點講「又平又方便」？','安くて便利です。','安いで便利です。','安いな便利です。','安い 係い形容詞，連接下一個特點時用 安くて。'],
+    ['同行旅伴','このホテルはどうですか。','このほてるはどうですか','呢間酒店點呀？','一次過講呢間酒店又方便又平。'],
+    ['このホテル','は','便利で','安いです。']
+  ],
+  // 41–45　人、物件、位置同數量
+  [
+    '有啲咩｜講物件嘅存在',
+    '講一個地方有咩物件，用「地方＋に＋物件＋が＋あります」。教室に 交代鋼琴喺邊。比較 教室で練習します，練習係動作，所以用 で。',
+    [['教室','きょうしつ','kyōshitsu','課室'],['ピアノ','ぴあの','piano','鋼琴'],['あります','あります','arimasu','有、存在（物件）']],
+    ['教室にピアノがあります。','きょうしつにぴあのがあります','kyōshitsu ni piano ga arimasu.','課室有架鋼琴。'],
+    '2 分鐘分開讀地點同物件。3 分鐘用鋼琴、結他同書各答一次。2 分鐘講課室有結他，再講喺課室練習。',
+    ['「教室＿＿ピアノがあります」要填咩？','に','で','を','に 標明物件所在。で 可以標示練習等動作發生嘅地方。'],
+    ['新同學','教室に何がありますか。','きょうしつになにがありますか','課室有啲咩？','講課室有架鋼琴。'],
+    ['教室に','ピアノ','が','あります。']
+  ],
+  [
+    '有邊個｜人同動物用 います',
+    '講某處有人或者動物，改用 います。公園に鳥がいます 即係公園有雀仔。同一個地方如果有長櫈，就講 ベンチがあります。句式相同，句尾要換。',
+    [['公園','こうえん','kōen','公園'],['鳥','とり','tori','雀仔'],['います','います','imasu','有、喺度（人或動物）']],
+    ['公園に鳥がいます。','こうえんにとりがいます','kōen ni tori ga imasu.','公園有雀仔。'],
+    '2 分鐘分辨 鳥 同 ベンチ。3 分鐘將雀仔、長櫈、貓代入公園場景。2 分鐘唔望字講一樣物件同一種動物。',
+    ['想講「課室有老師」，應該揀邊句？','教室に先生がいます。','教室に先生があります。','教室に先生がいません。','先生 係人，所以用 います。いません 就代表唔喺度。'],
+    ['賞鳥嘅朋友','どこに鳥がいますか。','どこにとりがいますか','邊度有雀仔？','答公園有雀仔。'],
+    ['公園に','鳥','が','います。']
+  ],
+  [
+    '物件喺邊｜用另一樣嘢做定位',
+    '知道要搵咩，就用「物件＋は＋位置＋にあります」。位置可以由兩個名詞組成。机の隣 係書枱隔籬，机の上 就係書枱上面。',
+    [['かばん','かばん','kaban','手提袋'],['机','つくえ','tsukue','書枱'],['隣','となり','tonari','隔籬']],
+    ['かばんは机の隣にあります。','かばんはつくえのとなりにあります','kaban wa tsukue no tonari ni arimasu.','手提袋喺書枱隔籬。'],
+    '2 分鐘讀 枱上、枱下、枱邊 三個位置。3 分鐘將袋擺喺唔同位置，逐次講出嚟。2 分鐘扮朋友搵袋，一問一答。',
+    ['「机の隣」指邊個位置？','書枱隔籬','書枱上面','書枱下面','の 前面係用嚟定位嘅物件，後面嘅 隣 表示隔籬。'],
+    ['搵緊袋嘅同學','かばんはどこにありますか。','かばんはどこにありますか','手提袋喺邊度？','答手提袋喺書枱隔籬。'],
+    ['かばんは','机の隣','に','あります。']
+  ],
+  [
+    '數卡片｜薄身物件用 枚',
+    '紙、相片、卡片呢類薄身物件常用 枚（まい）去數。一枚、二枚、三枚 讀 いちまい、にまい、さんまい。數量可以放喺 が 後面、あります 前面。',
+    [['箱','はこ','hako','盒'],['カード','かーど','kādo','卡片'],['三枚','さんまい','sanmai','三張']],
+    ['箱にカードが三枚あります。','はこにかーどがさんまいあります','hako ni kādo ga sanmai arimasu.','盒入面有三張卡片。'],
+    '2 分鐘數一至三張。3 分鐘每次放唔同數量嘅卡入盒，用完整句報數。2 分鐘換成相片再由三倒數到一。',
+    ['「カードが三枚あります」有幾多張卡？','三張','一張','兩張','三枚 讀 さんまい，三 係數量，枚 係薄身物件嘅量詞。'],
+    ['幫手執嘢嘅朋友','箱にカードが何枚ありますか。','はこにかーどがなんまいありますか','盒入面有幾多張卡？','答盒入面有三張卡片。'],
+    ['箱に','カードが','三枚','あります。']
+  ],
+  [
+    '接待處實戰｜人同物件分開數',
+    '數人頭兩個讀音特別，一人 讀 ひとり，二人 讀 ふたり，三人 就讀 さんにん。職員問 何人（なんにん）就係問有幾多人。お客さん 係客人。',
+    [['受付','うけつけ','uketsuke','接待處'],['一人','ひとり','hitori','一個人'],['二人','ふたり','futari','兩個人']],
+    ['受付の前にお客さんが二人います。','うけつけのまえにおきゃくさんがふたりいます','uketsuke no mae ni okyakusan ga futari imasu.','接待處前面有兩位客人。'],
+    '2 分鐘數一至三人。3 分鐘報告接待處前有兩位客、枱上有三張卡。2 分鐘各減一再答，留意兩個句尾。',
+    ['兩位客人同兩張卡，分別點數？','二人、二枚','二枚、二人','一人、三枚','人用 人，兩位讀 ふたり。卡片用 枚，兩張讀 にまい。'],
+    ['接待處職員','受付の前に何人いますか。','うけつけのまえになんにんいますか','接待處前面有幾多人？','交代地點，講前面有兩位客人。'],
+    ['受付の前に','お客さんが','二人','います。']
+  ],
+  // 46–50　字典形、三類動詞同日常作息
+  [
+    '字典形｜講朝早做咩',
+    '字典形係查字典嗰個形式，例如 飲みます 嘅字典形係 飲む。講平日習慣，同熟朋友可以用 飲む 做句尾，同陌生人就用 飲みます。',
+    [['毎朝','まいあさ','maiasa','每日朝早'],['飲む','のむ','nomu','飲'],['牛乳','ぎゅうにゅう','gyūnyū','牛奶']],
+    ['毎朝、牛乳を飲む。','まいあさ、ぎゅうにゅうをのむ','maiasa, gyūnyū o nomu.','我每日朝早飲牛奶。'],
+    '2 分鐘讀 飲む 同 飲みます。3 分鐘輪流扮同朋友、店員講自己飲咩。2 分鐘換成水同茶，各講兩種語氣。',
+    ['想查 飲みます 嘅字典形，應該搵咩？','飲む','飲み','飲んで','飲む 係字典形，飲み 接 ます，飲んで 係て形。'],
+    ['熟朋友','毎朝、何を飲む？','まいあさ、なにをのむ','你朝朝飲咩？','用朋友之間嘅語氣講每日朝早飲牛奶。'],
+    ['毎朝、','牛乳','を','飲む。']
+  ],
+  [
+    '第一類動詞｜由字典形變禮貌形',
+    '第一類又叫五段動詞。尾音由う段轉同一行嘅い段，再加 ます，例如 書く→書きます、飲む→飲みます。帰る 都屬於呢類，變 帰ります。',
+    [['帰る','かえる','kaeru','返去'],['書く','かく','kaku','寫'],['六時','ろくじ','rokuji','六點鐘']],
+    ['六時に家へ帰る。','ろくじにいえへかえる','rokuji ni ie e kaeru.','我六點返屋企。'],
+    '2 分鐘讀 く→き、む→み、る→り。3 分鐘將三個動詞轉成ます形。2 分鐘用兩種語氣講六點返屋企。',
+    ['帰る 係第一類動詞，禮貌形係咩？','帰ります。','帰ます。','帰るます。','る 轉同一行嘅 り，再加 ます，讀 かえります。'],
+    ['同班朋友','何時に家へ帰る？','なんじにいえへかえる','你幾點返屋企？','用日常口語答六點返屋企。'],
+    ['六時','に','家へ','帰る。']
+  ],
+  [
+    '第二類動詞｜朝早起身夜晚瞓',
+    '第二類又叫一段動詞，去掉最後嘅 る 再加 ます。起きる→起きます，寝る→寝ます。見到 る 結尾要先認類別，例如 帰る 就屬於第一類。',
+    [['起きる','おきる','okiru','起身'],['食べる','たべる','taberu','食'],['寝る','ねる','neru','瞓覺']],
+    ['毎朝七時に起きる。','まいあさしちじにおきる','maiasa shichiji ni okiru.','我朝朝七點起身。'],
+    '2 分鐘讀三個字典形。3 分鐘逐個去 る 加 ます。2 分鐘講七點（しちじ）起身、八點食早餐，再改成自己嘅時間。',
+    ['第二類動詞 食べる 嘅ます形係咩？','食べます。','食べります。','食べるます。','食べる 拎走 る，保留 食べ，再加 ます。'],
+    ['一齊住嘅朋友','毎朝何時に起きる？','まいあさなんじにおきる','你朝朝幾點起身？','用熟人語氣答每日朝早七點起身。'],
+    ['毎朝','七時','に','起きる。']
+  ],
+  [
+    '第三類動詞｜する 同 来る',
+    '第三類係不規則動詞。する 變 します，来る（くる）變 来ます（きます）。勉強する 呢種名詞加 する 嘅動詞，只變後面嗰部分。',
+    [['日本語','にほんご','nihongo','日文'],['勉強する','べんきょうする','benkyō suru','學習'],['来る','くる','kuru','過嚟']],
+    ['夜は日本語を勉強する。','よるはにほんごをべんきょうする','yoru wa nihongo o benkyō suru.','我夜晚讀日文。'],
+    '2 分鐘讀 する／します、来る／来ます。3 分鐘將學習同練習換成禮貌形。2 分鐘用兩種語氣講夜晚（よる）讀日文。',
+    ['来る 變成 来ます 之後點讀？','きます','くます','こます','呢個動詞變化時讀音會轉。字典形讀 くる，禮貌形讀 きます。'],
+    ['熟朋友','夜は何をする？','よるはなにをする','你夜晚做咩？','用熟人語氣講夜晚讀日文。'],
+    ['夜は','日本語','を','勉強する。']
+  ],
+  [
+    '作息實戰｜瞓覺之前做咩',
+    '「動詞字典形＋前に」表示做嗰件事之前。寝る前に 係瞓覺前。即使成句用禮貌語氣，前に 前面仍然保留字典形，例如 寝る前に日記を書きます。',
+    [['日記','にっき','nikki','日記'],['歯を磨く','はをみがく','ha o migaku','刷牙'],['お風呂に入る','おふろにはいる','ofuro ni hairu','浸浴']],
+    ['寝る前に日記を書く。','ねるまえににっきをかく','neru mae ni nikki o kaku.','我瞓前寫日記。'],
+    '2 分鐘讀 寝る前に 同 勉強する前に。3 分鐘輪流講瞓前刷牙、浸浴、寫日記。2 分鐘揀一句改成禮貌講法。',
+    ['「瞓覺之前寫日記」嘅禮貌講法係邊句？','寝る前に日記を書きます。','寝ます前に日記を書きます。','日記を書く前に寝ます。','前に 前面用字典形 寝る。「日記を書く前に寝ます」調轉咗兩個動作嘅次序。'],
+    ['熟朋友','寝る前に何をする？','ねるまえになにをする','你瞓覺之前做咩？','用日常口語講瞓前寫日記。'],
+    ['寝る','前に','日記を','書く。']
+  ],
+  // 51–55　て形變化同動作次序
+  [
+    '第二類て形｜食完早餐返學',
+    '講接連發生嘅動作，前面用て形，最後一個動詞決定語氣同時態。第二類去 る 加 て，例如 食べる→食べて、着る→着て。学校に行きます 即係返學。',
+    [['学校','がっこう','gakkō','學校'],['着る','きる','kiru','着衫'],['出る','でる','deru','離開、出去']],
+    ['朝ご飯を食べて、学校に行きます。','あさごはんをたべて、がっこうにいきます','asagohan o tabete, gakkō ni ikimasu.','我食完早餐就返學。'],
+    '2 分鐘將 食べる、着る、出る 轉成て形。3 分鐘講食完早餐返學，再改成着好恤衫返學。2 分鐘換成過去式。',
+    ['想將 食べる 接落下一個動作，用邊個て形？','食べて','食べって','食べんで','第二類動詞去 る 加 て，食べる 就變成 食べて。'],
+    ['日文老師','朝は何をしますか。','あさはなにをしますか','朝早你會做啲咩？','順序講食早餐同返學。'],
+    ['朝ご飯を','食べて、','学校に','行きます。']
+  ],
+  [
+    '第一類て形｜う、つ、る 變 って',
+    '第一類動詞如果尾音係 う、つ、る，就將尾音換成 って。買う→買って、待つ→待って、乗る→乗って。細 っ 要留一拍。搭車用「交通工具＋に乗る」。',
+    [['買う','かう','kau','買'],['待つ','まつ','matsu','等候'],['乗る','のる','noru','乘搭']],
+    ['駅で切符を買って、電車に乗ります。','えきできっぷをかって、でんしゃにのります','eki de kippu o katte, densha ni norimasu.','我喺車站買飛，再搭電車。'],
+    '2 分鐘拍手讀三個 って。3 分鐘講買飛搭車，再改成等朋友（友達を待つ）搭車。2 分鐘遮住文字重講兩句。',
+    ['待つ 係第一類動詞，て形點寫？','待って','待ちて','待て','つ 要換成 って，讀 ま・っ・て，第二拍留畀細 っ。'],
+    ['帶隊老師','駅で何をしますか。','えきでなにをしますか','你喺車站做啲咩？','講喺車站先買飛，再搭電車。'],
+    ['駅で','切符を','買って、','電車に乗ります。']
+  ],
+  [
+    '第一類て形｜む、ぶ、ぬ 變 んで',
+    '第一類尾音係 む、ぶ、ぬ，換成 んで。例如 読む→読んで、遊ぶ→遊んで、死ぬ（死亡）→死んで。練習時注意 ん 佔一拍，後面係濁音 で。',
+    [['感想','かんそう','kansō','感想'],['遊ぶ','あそぶ','asobu','玩'],['休む','やすむ','yasumu','休息']],
+    ['本を読んで、感想を書きます。','ほんをよんで、かんそうをかきます','hon o yonde, kansō o kakimasu.','我睇完書就寫感想。'],
+    '2 分鐘讀 読んで、遊んで、休んで。3 分鐘講睇書寫感想，再講休息完讀日文。2 分鐘重講尋日做過嘅次序。',
+    ['遊ぶ 嘅て形係邊個？','遊んで','遊って','遊びて','第一類尾音 ぶ 換成 んで，遊ぶ 讀 あそぶ，遊んで 讀 あそんで。'],
+    ['讀書會主持','読書会では何をしますか。','どくしょかいではなにをしますか','喺讀書會會做啲咩？','順序講睇書同寫感想。'],
+    ['本を','読んで、','感想を','書きます。']
+  ],
+  [
+    '第一類て形｜分清 いて、いで、して',
+    '第一類尾音 く→いて、ぐ→いで、す→して，例如 書いて、泳いで、話して。行く 係例外，去某處之後再做另一件事，要講 行って。',
+    [['泳ぐ','およぐ','oyogu','游水'],['話す','はなす','hanasu','講嘢'],['プール','ぷーる','pūru','泳池']],
+    ['プールで泳いで、家へ帰ります。','ぷーるでおよいで、いえへかえります','pūru de oyoide, ie e kaerimasu.','我喺泳池游完水就返屋企。'],
+    '2 分鐘將 書く、泳ぐ、話す、行く 轉て形。3 分鐘講游完水返屋企，再講去泳池游水。2 分鐘唔望字分辨兩句。',
+    ['想講「去泳池再游水」，邊句啱？','プールに行って、泳ぎます。','プールに行いて、泳ぎます。','プールに行きて、泳ぎます。','行く 要特別記住，て形係 行って。普通 く 結尾先變 いて。'],
+    ['游泳教練','今日は何をしますか。','きょうはなにをしますか','今日你會做啲咩？','答去泳池游水，游完返屋企。'],
+    ['プールで','泳いで、','家へ','帰ります。']
+  ],
+  [
+    '放學後｜串起三個動作',
+    '第三類嘅 する→して、来る→来て（きて）。講三個接連動作，頭兩個用て形，最尾先用 ます 或 ました。身處圖書館，講嚟呢度可以用 ここに来て。',
+    [['図書館','としょかん','toshokan','圖書館'],['宿題','しゅくだい','shukudai','功課'],['放課後','ほうかご','hōkago','放學後']],
+    ['ここに来て、宿題をして、帰ります。','ここにきて、しゅくだいをして、かえります','koko ni kite, shukudai o shite, kaerimasu.','我嚟呢度，做完功課就返去。'],
+    '2 分鐘讀 来て 同 して。3 分鐘串起嚟圖書館、做功課、返屋企。2 分鐘將做功課換成睇書，再講成尋日嘅事。',
+    ['「嚟呢度、做功課、返去」頭兩個動詞要用咩形式？','来て、して','来って、して','来て、すって','来る 同 する 係第三類，て形分別係 来て 同 して。'],
+    ['圖書館職員','放課後はいつも何をしますか。','ほうかごはいつもなにをしますか','平時放學後你做啲咩？','你身處圖書館，講嚟呢度做完功課就返去。'],
+    ['ここに','来て、','宿題をして、','帰ります。']
+  ],
+  // 56–60　進行中嘅事、請求同場所規則
+  [
+    '而家做緊咩｜ている',
+    '動詞て形加 いる，可以講正進行嘅動作。禮貌講法係 ています。作る 屬第一類，變成 作って，再接 います，就係「整緊」。',
+    [['昼ご飯','ひるごはん','hirugohan','午餐'],['作る','つくる','tsukuru','製作、煮'],['料理','りょうり','ryōri','菜式、料理']],
+    ['今、昼ご飯を作っています。','いま、ひるごはんをつくっています','ima, hirugohan o tsukutte imasu.','我而家煮緊午餐。'],
+    '2 分鐘讀 作る、作って、作っています。3 分鐘輪流講煮緊飯、睇緊書、游緊水。2 分鐘答一次你而家做緊咩。',
+    ['想強調「而家正煮緊午餐」，邊個句尾最準確？','作っています。','作りました。','作りたいです。','ています 呢度表示動作進行中。ました 係過去，たいです 係想做。'],
+    ['打電話嚟嘅朋友','今、何をしていますか。','いま、なにをしていますか','你而家做緊咩？','有禮貌噉答而家煮緊午餐。'],
+    ['今、','昼ご飯','を','作っています。']
+  ],
+  [
+    '固定習慣｜每個星期學結他',
+    'ています 都可以表示持續嘅習慣。今、練習しています 係而家練緊，毎週、習っています 就係每星期都有學。習う 指跟人學，て形係 習って。',
+    [['毎週','まいしゅう','maishū','每星期'],['金曜日','きんようび','kin’yōbi','星期五'],['習う','ならう','narau','跟人學習']],
+    ['毎週金曜日にギターを習っています。','まいしゅうきんようびにぎたーをならっています','maishū kin’yōbi ni gitā o naratte imasu.','我逢星期五都跟人學結他。'],
+    '2 分鐘讀 習う 同 習っています。3 分鐘換星期五、六、日講上堂時間。2 分鐘比較而家練緊同每星期都有練。',
+    ['「毎週金曜日にギターを習っています」講緊咩？','每星期五都有學結他','淨係上星期五學過一次','希望下星期先開始學','毎週金曜日 指定重複時間，ています 呢度表達持續習慣。'],
+    ['新同學','いつギターを習っていますか。','いつぎたーをならっていますか','你幾時上結他堂？','講逢星期五都有跟人學結他。'],
+    ['毎週','金曜日に','ギターを','習っています。']
+  ],
+  [
+    '請人幫手｜てもらえますか',
+    '想客氣噉請對方做一件事，將動詞て形接 もらえますか。開けてもらえますか 係請人幫手開。開けてもいいですか 就係問自己可唔可以開。',
+    [['窓','まど','mado','窗'],['開ける','あける','akeru','打開'],['閉める','しめる','shimeru','閂上']],
+    ['窓を開けてもらえますか。','まどをあけてもらえますか','mado o akete moraemasu ka?','可唔可以幫我開窗？'],
+    '2 分鐘讀 開けて 同 閉めて。3 分鐘輪流請人開窗同閂窗。2 分鐘先問准自己開窗，再改成請人幫手。',
+    ['想請對方幫你閂窗，點講？','窓を閉めてもらえますか。','窓を閉めてもいいですか。','窓を開けてもらえますか。','閉めて 係閂上，もらえますか 係請對方做。てもいいですか 問自己可唔可以做。'],
+    ['坐喺窗邊嘅同學','何か手伝いましょうか。','なにかてつだいましょうか','有咩可以幫到你？','請對方幫你開窗。'],
+    ['窓','を','開けて','もらえますか。']
+  ],
+  [
+    '美術館守則｜講明唔可以做',
+    '講場所規則，可以用「て形＋はいけません」。呢個 は 讀 wa。撮る 係第一類，變成 撮って。見到 撮影禁止（さつえいきんし）就知道場內禁止拍攝。',
+    [['美術館','びじゅつかん','bijutsukan','美術館'],['撮る','とる','toru','拍攝'],['禁止','きんし','kinshi','禁止']],
+    ['ここで写真を撮ってはいけません。','ここでしゃしんをとってはいけません','koko de shashin o totte wa ikemasen.','呢度唔可以影相。'],
+    '2 分鐘讀 撮る 同 撮って。3 分鐘扮遊客問准影相，再扮職員講規則。2 分鐘將地點由呢度換成美術館。',
+    ['「写真を撮ってはいけません」係咩意思？','唔可以影相','請你影相','唔使影相','て形 接 はいけません 表示禁止，唔係話做唔做都得。'],
+    ['美術館訪客','ここで写真を撮ってもいいですか。','ここでしゃしんをとってもいいですか','呢度可唔可以影相？','你係職員，按禁止拍攝嘅告示講明規則。'],
+    ['ここで','写真を','撮っては','いけません。']
+  ],
+  [
+    '生活實戰｜先出門口再打電話',
+    '「動詞て形＋から」強調做完第一件事先做第二件。出てから 係出去之後。見到 通話禁止，可以轉去室外。打電話用 電話をかける。',
+    [['外','そと','soto','外面'],['通話','つうわ','tsūwa','電話通話'],['電話をかける','でんわをかける','denwa o kakeru','打電話']],
+    ['はい、外に出てから電話をかけます。','はい、そとにでてからでんわをかけます','hai, soto ni dete kara denwa o kakemasu.','好，我出去之後先打電話。'],
+    '2 分鐘讀通話禁令。3 分鐘扮訪客問准打電話，再扮職員講規則。2 分鐘答應出去先打，最後講自己喺外面通話中。',
+    ['「外に出てから電話をかけます」邊件事先做？','先出去','先打電話','兩件事同時做','出てから 強調出去呢個動作完成之後，先開始打電話。'],
+    ['自修室職員','ここでは電話をかけてはいけません。','ここではでんわをかけてはいけません','呢度唔可以打電話。','回應職員，講你會出去之後先打電話。'],
+    ['はい、','外に','出てから','電話をかけます。']
+  ]
+];
+
+const jp61 = [
+// 第 61–65 日　講清楚唔做、唔使做同唔准做
+  [
+    '五段動詞點講「唔做」',
+    '五段動詞由辭書形變ない形，尾音轉去同一行嘅「あ段」再加ない。行く變行かない。以う結尾就轉わ，例如買う變買わない。',
+    [['買う','かう','kau','買'],['使う','つかう','tsukau','用'],['乗る','のる','noru','乘搭']],
+    ['今日は切符を買わない。','きょうはきっぷをかわない','kyō wa kippu o kawanai.','今日唔買車票。'],
+    '兩分鐘講三個動詞嘅ない形。三分鐘換做車票、飲品同手信講唔買乜。最後兩分鐘錄低問答，聽清楚個わ音。',
+    ['「使う」嘅ない形係邊個？','使わない','使あない','使いない','五段動詞尾音う變わ，再加ない，唔係直接換成あ。'],
+    ['朋友','今日は切符を買う？','きょうはきっぷをかう','今日買唔買車票？','同朋友講今日唔買車票。'],
+    ['今日は','切符','を','買わない。']
+  ],
+  [
+    '一段動詞同三個要記嘅例外',
+    '一段動詞去る加ない，見て嘅原形見る就變見ない。する變しない，来る變来ない，讀こない。表示「有」嘅ある，否定直接用ない。',
+    [['出かける','でかける','dekakeru','出街'],['練習する','れんしゅうする','renshū suru','練習'],['来る','くる','kuru','嚟']],
+    ['今夜は家で練習しない。','こんやはいえでれんしゅうしない','kon’ya wa ie de renshū shinai.','今晚唔喺屋企練習。'],
+    '兩分鐘輪流講三個動詞嘅肯定同否定。三分鐘講今晚喺邊度唔做乜。兩分鐘扮朋友追問明日，轉時間再答。',
+    ['「来る」變成「唔嚟」，讀音係邊個？','こない','きない','くない','来る係不規則動詞。来ます讀きます，来ない就讀こない。'],
+    ['朋友','今夜は家で練習する？','こんやはいえでれんしゅうする','今晚喺屋企練習嗎？','用普通體答今晚唔喺屋企練習。'],
+    ['今夜は','家','で','練習しない。']
+  ],
+  [
+    '有禮貌請人唔好做',
+    '將ない形接でください，就可以請人唔好做某件事。触る變触らないでください。講掂到邊件物件，日文用「物件＋に＋触る」。',
+    [['触る','さわる','sawaru','觸摸'],['楽器','がっき','gakki','樂器'],['大切な','たいせつな','taisetsu na','珍貴嘅']],
+    ['その楽器には触らないでください。','そのがっきにはさわらないでください','sono gakki ni wa sawaranaide kudasai.','請唔好掂嗰件樂器。'],
+    '兩分鐘由触る變到完整請求。三分鐘指住三件物件輪流講。兩分鐘扮訪客問可唔可以掂，再用有禮貌嘅口吻答。',
+    ['想請人「唔好掂」，邊句最啱？','触らないでください。','触ってください。','触ってもいいです。','ないでください先係否定請求。てください就係叫對方去做。'],
+    ['訪客','その楽器、触ってもいいですか。','そのがっきさわってもいいですか','我可唔可以掂嗰件樂器？','請對方唔好掂嗰件樂器。'],
+    ['その','楽器には','触らないで','ください。']
+  ],
+  [
+    '講清楚場地禁止事項',
+    'て形接はいけません，表示規則上唔容許。撮る變撮ってはいけません。如果て形本身以で結尾，就保留で，例如飲んではいけません。',
+    [['撮る','とる','toru','影相或拍攝'],['会場','かいじょう','kaijō','會場'],['禁止','きんし','kinshi','禁止']],
+    ['会場では写真を撮ってはいけません。','かいじょうではしゃしんをとってはいけません','kaijō de wa shashin o totte wa ikemasen.','場內唔准影相。'],
+    '兩分鐘分別用撮る同飲む講禁止事項。三分鐘扮職員向訪客講兩條規則。兩分鐘重聽，檢查有冇漏咗は。',
+    ['假設規則係「禁止飲嘢」，飲む點接はいけません？','飲んではいけません。','飲んてはいけません。','飲みてはいけません。','飲む嘅て形係飲んで。尾音係で，後面直接接はいけません。'],
+    ['入場觀眾','ここで写真を撮ってもいいですか。','ここでしゃしんをとってもいいですか','呢度可唔可以影相？','扮職員，解釋場內禁止影相。'],
+    ['会場では','写真を','撮っては','いけません。']
+  ],
+  [
+    '入場問答，唔使做定唔准做',
+    'ない形尾部嘅ない換成なくてもいいです，意思係唔做都得。譬如印刷しなくてもいいです即係可以唔印。要表達禁止，就用てはいけません。',
+    [['印刷する','いんさつする','insatsu suru','列印'],['見せる','みせる','miseru','畀人睇'],['画面','がめん','gamen','畫面']],
+    ['チケットは印刷しなくてもいいです。','ちけっとはいんさつしなくてもいいです','chiketto wa insatsu shinakute mo ii desu.','門票唔印出嚟都得。'],
+    '兩分鐘講門票唔使印。三分鐘扮職員，加多一句場內唔准影相，再請人唔好掂樂器。兩分鐘調亂次序再答。',
+    ['規則容許用手機出示門票，紙本可有可無。邊句講得準？','印刷しなくてもいいです。','印刷してはいけません。','印刷しないでください。','しなくてもいい 容許唔印，してはいけません 禁止列印，しないでください 係請對方唔好印。'],
+    ['觀眾','チケットは印刷する必要がありますか。','ちけっとはいんさつするひつようがありますか','門票有冇必要印出嚟？','話畀對方知，門票唔印都得。'],
+    ['チケット','は','印刷しなくても','いいです。']
+  ],
+// 第 66–70 日　講返發生過嘅事
+  [
+    '由て形轉去た形',
+    '用熟咗嘅て形做起點，尾音て換た，で換だ，就係普通體過去式。見て變見た，読んで變読んだ。行く要由行って變行った。',
+    [['行った','いった','itta','去咗'],['見た','みた','mita','睇咗'],['読んだ','よんだ','yonda','讀咗']],
+    ['昨日、駅で雑誌を読んだ。','きのうえきでざっしをよんだ','kinō, eki de zasshi o yonda.','噚日喺車站睇咗雜誌。'],
+    '兩分鐘由て形變出三個過去式。三分鐘講噚日去咗邊、睇咗乜。兩分鐘唔睇稿講兩次，留心行った嘅停頓。',
+    ['「読んで」對應邊個普通體過去式？','読んだ','読んた','読みた','て形尾音係で，變た形就用だ。読んで變読んだ。'],
+    ['朋友','昨日、駅で何をした？','きのうえきでなにをした','噚日喺車站做咗乜？','話噚日喺車站睇咗雜誌。'],
+    ['昨日、','駅で','雑誌を','読んだ。']
+  ],
+  [
+    '想做但最後冇做',
+    '講過去冇做某件事，用ない形，將最後個い換成かった。買わない變買わなかった，見ない變見なかった。唔需要再加た。',
+    [['間に合う','まにあう','maniau','趕得切'],['結局','けっきょく','kekkyoku','結果／到最後'],['昨日の夜','きのうのよる','kinō no yoru','噚晚']],
+    ['結局、昨日は何も買わなかった。','けっきょくきのうはなにもかわなかった','kekkyoku, kinō wa nani mo kawanakatta.','結果噚日乜都冇買。'],
+    '兩分鐘讀買わない同買わなかった。三分鐘輪流答今日唔買同噚日冇買。兩分鐘加何も，講一次乜都冇買。',
+    ['朋友問噚日有冇睇，想用普通體答「冇睇」。','見なかった。','見ない。','見た。','見なかった係過去否定。見ない用嚟講而家或將來唔睇。'],
+    ['朋友','昨日は何を買ったの？','きのうはなにをかったの','噚日買咗乜呀？','話結果噚日乜都冇買。'],
+    ['結局、','昨日は','何も','買わなかった。']
+  ],
+  [
+    '有冇試過，點樣講經驗',
+    '動詞た形加ことがあります，講截至而家有過嘅經驗。未試過就用ことがありません。想講一次指定嘅行程，例如噚日去咗，就用行きました。',
+    [['一度','いちど','ichido','一次'],['海外','かいがい','kaigai','海外'],['一人で','ひとりで','hitori de','自己一個人']],
+    ['一人でライブに行ったことがあります。','ひとりでらいぶにいったことがあります','hitori de raibu ni itta koto ga arimasu.','我試過一個人去睇現場演出。'],
+    '兩分鐘讀問句同答句。三分鐘用「一個人」同「去海外」各問一次。兩分鐘揀一件真事答，再用否定講未試過嘅事。',
+    ['想知對方有冇去過大阪，邊句專門問過往經驗？','大阪に行ったことがありますか。','大阪に行きますか。','大阪に行きたいですか。','たことがありますか問有冇試過。たいですか問想唔想。'],
+    ['同學','一人でライブに行ったことがありますか。','ひとりでらいぶにいったことがありますか','你有冇試過自己一個去睇現場演出？','假設試過，完整講返呢個經驗。'],
+    ['一人で','ライブに','行ったことが','あります。']
+  ],
+  [
+    '列舉假日做過嘅幾樣嘢',
+    '動詞た形加り，列兩個例子就用「たり、たりします」。読んだ加り變読んだり。最後嘅します講習慣，しました就講做過嘅事。',
+    [['散歩する','さんぽする','sanpo suru','散步'],['休む','やすむ','yasumu','休息'],['週末','しゅうまつ','shūmatsu','週末']],
+    ['週末は散歩したり、本を読んだりしました。','しゅうまつはさんぽしたりほんをよんだりしました','shūmatsu wa sanpo shitari, hon o yondari shimashita.','週末我散咗步、睇咗書等等。'],
+    '兩分鐘將散歩する同読む接上り。三分鐘講上週末做過嘅兩件事。兩分鐘改講平時習慣，檢查句尾有冇轉。',
+    ['講緊上個週末。「散歩したり、本を読んだり」後面應接邊個禮貌句尾？','しました。','します。','しませんか。','たり列出例子，最後嘅しました表達過去發生過。'],
+    ['同事','週末は何をしましたか。','しゅうまつはなにをしましたか','週末做咗啲乜？','以散步同睇書為例，禮貌講返週末活動。'],
+    ['週末は','散歩したり、','本を読んだり','しました。']
+  ],
+  [
+    '活動結束之後去咗邊',
+    '想分清先後，用「動詞た形＋後で」。終わった後で即係完咗之後。前面用た形固定次序，最後嘅動詞先決定係已經做咗，定係稍後會做。',
+    [['終わる','おわる','owaru','結束'],['後で','あとで','ato de','之後'],['帰る','かえる','kaeru','返去']],
+    ['ライブが終わった後で、家に帰りました。','らいぶがおわったあとでいえにかえりました','raibu ga owatta ato de, ie ni kaerimashita.','演出完咗之後，我返咗屋企。'],
+    '兩分鐘答有冇去過演出。三分鐘用たり舉兩個當日活動，再講散場之後去咗邊。兩分鐘連成三句，錄低重聽。',
+    ['「演出完咗之後先返屋企」，邊句先後次序正確？','ライブが終わった後で、家に帰った。','家に帰った後で、ライブが終わった。','ライブが終わる前に、家に帰った。','後で前面係先發生嘅事。先完場，之後先返屋企。'],
+    ['同學','ライブが終わった後で、どこに行きましたか。','らいぶがおわったあとでどこにいきましたか','演出完咗之後去咗邊？','禮貌講散場之後返咗屋企。'],
+    ['ライブが','終わった後で、','家に','帰りました。']
+  ],
+// 第 71–75 日　解釋原因、轉折同提議
+  [
+    '用から講點解',
+    '日文可以先講原因，接から，再講結果。電車が遅れたから，即係因為列車誤點。對方問どうして，答原因時亦可以用「原因＋からです」。',
+    [['遅れる','おくれる','okureru','遲到／誤點'],['急ぐ','いそぐ','isogu','趕時間'],['どうして','どうして','dōshite','點解']],
+    ['電車が遅れたから、タクシーで来ました。','でんしゃがおくれたからたくしーできました','densha ga okureta kara, takushī de kimashita.','因為列車誤點，所以我搭的士過嚟。'],
+    '兩分鐘讀出原因同結果。三分鐘扮朋友問點解搭的士，試長答同短答。兩分鐘再換一個交通原因講多次。',
+    ['「電車が遅れたから、タクシーで来ました。」邊件事係原因？','列車誤點','搭的士過嚟','的士遲到','から前面係原因。呢度係列車誤點，令講者選擇搭的士。'],
+    ['同事','どうしてタクシーで来たんですか。','どうしてたくしーできたんですか','點解搭的士過嚟？','解釋因為列車誤點，所以搭的士過嚟。'],
+    ['電車が','遅れたから、','タクシーで','来ました。']
+  ],
+  [
+    '用ので交代情況',
+    '動詞普通體或い形容詞後面直接接ので，禮貌交代原因。名詞同な形容詞嘅現在肯定要加な，例如雨なので、静かなので。',
+    [['雨','あめ','ame','雨'],['屋内','おくない','okunai','室內'],['待つ','まつ','matsu','等候']],
+    ['雨なので、駅の中で待ちます。','あめなのでえきのなかでまちます','ame na node, eki no naka de machimasu.','因為落雨，我會喺車站入面等。'],
+    '兩分鐘讀雨なので同寒いので。三分鐘用兩個原因講你會喺邊度等。兩分鐘扮電話報位置，講到對方聽得明。',
+    ['用名詞「雨」接ので表達因為落雨，邊個正確？','雨なので','雨ので','雨だので','名詞嘅現在肯定接ので，用な連住，合起來係雨なので。'],
+    ['同行朋友','どこで待ちますか。','どこでまちますか','你會喺邊度等？','解釋落雨，所以會喺車站入面等。'],
+    ['雨なので、','駅の','中で','待ちます。']
+  ],
+  [
+    '用が講意料之外嘅結果',
+    '兩句中間用が可以表達轉折。先講「遠かったです」，加が停一停，再講好嘅一面。想兩邊都禮貌，前後可以各自保留です。',
+    [['遠い','とおい','tōi','遠'],['近い','ちかい','chikai','近'],['快適な','かいてきな','kaiteki na','舒適嘅']],
+    ['駅から遠かったですが、快適でした。','えきからとおかったですがかいてきでした','eki kara tōkatta desu ga, kaiteki deshita.','雖然離車站遠，但住得舒服。'],
+    '兩分鐘練遠い嘅過去式。三分鐘介紹一間酒店嘅缺點同優點，用が連埋。兩分鐘掉轉先講優點，再講缺點。',
+    ['「遠かったですが、快適でした」中間嘅が表達乜？','轉折，雖然遠但舒服','原因，因為遠所以舒服','時間，返到之後先舒服','前後評價方向有分別，呢度嘅が相當於「但係」。'],
+    ['同事','ホテルはどうでしたか。','ほてるはどうでしたか','間酒店點呀？','禮貌講酒店離車站遠，但住得舒服。'],
+    ['駅から','遠かったですが、','快適','でした。']
+  ],
+  [
+    '主動提議幫手',
+    '動詞ます形去ます，加ましょうか，可以主動問「要唔要我幫手？」。例如持ちます變持ちましょうか。加私が，就清楚表明由自己做。',
+    [['荷物','にもつ','nimotsu','行李'],['持つ','もつ','motsu','攞住'],['重い','おもい','omoi','重']],
+    ['その荷物、私が持ちましょうか。','そのにもつわたしがもちましょうか','sono nimotsu, watashi ga mochimashō ka.','嗰件行李，要唔要我幫你攞？'],
+    '兩分鐘由持ちます變成提議。三分鐘指住身邊兩件物件，主動問使唔使攞。兩分鐘扮對方接受同婉拒各一次。',
+    ['你想主動幫人拎行李，應該點講？','私が持ちましょうか。','持ってください。','持たないでください。','私が持ちましょうか係自己提出幫手。持ってください要對方攞。'],
+    ['同行旅客','この荷物、重いですね。','このにもつおもいですね','呢件行李好重呀。','主動提出幫對方攞嗰件行李。'],
+    ['その','荷物、','私が','持ちましょうか。']
+  ],
+  [
+    '趕去會場，畀個有理由嘅建議',
+    '建議人做某件事，用「た形＋ほうがいいです」。唔建議做就用「ない形＋ほうがいいです」。呢個た形用嚟提議，唔表示件事做咗。',
+    [['混む','こむ','komu','擠迫'],['早めに','はやめに','hayame ni','早少少'],['出発する','しゅっぱつする','shuppatsu suru','出發']],
+    ['道が混むので、早めに出たほうがいいです。','みちがこむのではやめにでたほうがいいです','michi ga komu node, hayame ni deta hō ga ii desu.','因為條路會塞，最好早少少出門。'],
+    '兩分鐘用ので交代路況。三分鐘先講建議，再提議幫手攞行李。兩分鐘扮對方嫌太早，用が講兩方面考慮。',
+    ['邊句係建議人「最好唔好跑」？','走らないほうがいいです。','走ったほうがいいです。','走ってもいいです。','提議唔做某事，要用ない形接ほうがいいです。'],
+    ['同伴','何時ごろ出たらいいですか。','なんじごろでたらいいですか','幾點左右出門好？','唔指定鐘數，解釋路面擠塞，建議早少少出門。'],
+    ['道が','混むので、','早めに','出たほうがいいです。']
+  ],
+// 第 76–80 日　興趣、能力同計劃
+  [
+    '講興趣，用こと將動作變成名詞',
+    '「趣味は＋動詞辭書形＋ことです」介紹自己鍾意做嘅事。弾くこと即係彈奏呢件事。講結他用弾く，講打鼓就用たたく。',
+    [['趣味','しゅみ','shumi','興趣'],['弾く','ひく','hiku','彈奏'],['たたく','たたく','tataku','敲打']],
+    ['趣味はギターを弾くことです。','しゅみはぎたーをひくことです','shumi wa gitā o hiku koto desu.','我嘅興趣係彈結他。'],
+    '兩分鐘講「彈結他」同「打鼓」兩個動作。三分鐘用こと介紹兩樣興趣。兩分鐘唔睇稿，答完再問返對方。',
+    ['想將「聽音樂」呢個動作變成興趣名詞，點接こと？','音楽を聞くこと','音楽を聞きますこと','音楽を聞いてこと','講興趣用動詞辭書形接こと，所以係聞くこと。'],
+    ['新同學','趣味は何ですか。','しゅみはなんですか','你有咩興趣？','話畀對方知，你嘅興趣係彈結他。'],
+    ['趣味は','ギターを','弾く','ことです。']
+  ],
+  [
+    '講自己識做啲乜',
+    '辭書形加ことができます，可以表達能力。用少し講識少少。想講仲未識，就用まだ加ことができません。留意弾く同こと之間唔加の。',
+    [['少し','すこし','sukoshi','少少'],['まだ','まだ','mada','仲／尚且'],['泳ぐ','およぐ','oyogu','游水']],
+    ['ギターを少し弾くことができます。','ぎたーをすこしひくことができます','gitā o sukoshi hiku koto ga dekimasu.','我識彈少少結他。'],
+    '兩分鐘分別講識彈同唔識彈。三分鐘換成游水、打鼓問答。兩分鐘加入少し或者まだ，照真實程度再介紹自己。',
+    ['邊句表示「仲未識游水」？','まだ泳ぐことができません。','もう泳ぐことができます。','まだ泳いでいます。','まだ配合できません，表示截至目前仲未做到。'],
+    ['同學','何か楽器ができますか。','なにかがっきができますか','你識唔識樂器？','謙虛咁講自己識彈少少結他。'],
+    ['ギターを','少し','弾くことが','できます。']
+  ],
+  [
+    '想講得短啲，試吓可能形',
+    '五段動詞尾音轉え段加る，例弾く變弾ける。一段動詞去る加られる，例見る變見られる。する變できる，来る變来られる，讀こられる。',
+    [['弾ける','ひける','hikeru','識彈／彈得到'],['歌える','うたえる','utaeru','識唱／唱得到'],['楽譜','がくふ','gakufu','樂譜']],
+    ['簡単な曲なら弾けます。','かんたんなきょくならひけます','kantan na kyoku nara hikemasu.','簡單嘅曲我就彈到。'],
+    '兩分鐘由弾く、歌う、見る變可能形。三分鐘用「簡単な曲なら」答識彈定識唱。兩分鐘將短答變返ことができます。',
+    ['「如果係簡單嘅曲，我就識唱」要用歌う嘅邊個可能形？','歌えます','歌います','歌いました','五段動詞歌う變歌える，講禮貌體係歌えます。なら表示如果係。'],
+    ['同學','どんな曲が弾けますか。','どんなきょくがひけますか','你識彈咩類型嘅曲？','用可能形答簡單嘅曲就彈到。'],
+    ['簡単な','曲','なら','弾けます。']
+  ],
+  [
+    '用つもり講自己嘅打算',
+    '自己決定咗想做乜，可以用「辭書形＋つもりです」。唔打算做就用ない形加つもりです。例如買わないつもりです，表示打算唔買。',
+    [['来月','らいげつ','raigetsu','下個月'],['習う','ならう','narau','跟人學習'],['教室','きょうしつ','kyōshitsu','課室／教班嘅地方']],
+    ['来月からギターを習うつもりです。','らいげつからぎたーをならうつもりです','raigetsu kara gitā o narau tsumori desu.','我打算由下個月開始學結他。'],
+    '兩分鐘講下個月打算學乜。三分鐘再講一件打算唔做嘅事。兩分鐘扮同學追問幾時開始，變換時間再答。',
+    ['邊句係「我打算唔買」？','買わないつもりです。','買うつもりです。','買いませんでした。','ない形接つもり，先係表達自己打算唔做。過去式只交代冇買。'],
+    ['朋友','来月から何をするつもりですか。','らいげつからなにをするつもりですか','下個月開始打算做乜？','講你打算由下個月開始學結他。'],
+    ['来月から','ギターを','習う','つもりです。']
+  ],
+  [
+    '由興趣講到已經排好嘅行程',
+    '講時間表上嘅安排，用「辭書形＋予定です」。接名詞要加の，例如出発の予定です。つもり強調自己嘅意向，予定就側重安排。',
+    [['予定','よてい','yotei','預定安排'],['参加する','さんかする','sanka suru','參加'],['発表会','はっぴょうかい','happyōkai','學習成果表演會']],
+    ['来月、発表会に参加する予定です。','らいげつはっぴょうかいにさんかするよていです','raigetsu, happyōkai ni sanka suru yotei desu.','我預定下個月參加成果表演會。'],
+    '兩分鐘介紹興趣同能力。三分鐘分別講個人打算同一項已安排嘅活動。兩分鐘將四句串成一段自我介紹。',
+    ['用名詞「出発」接予定です，中間要加乜？','の','を','な','名詞接予定用の。動詞辭書形就直接接予定。'],
+    ['結他老師','来月の予定は決まりましたか。','らいげつのよていはきまりましたか','下個月嘅安排定咗未？','話下個月已安排參加成果表演會。'],
+    ['来月、','発表会に','参加する','予定です。']
+  ],
+// 第 81–85 日　分清語氣，約朋友睇演出
+  [
+    '由禮貌體轉去朋友口吻',
+    '動詞行きます轉普通體係行く。名詞同な形容詞通常用だ，例如休みだ、暇だ。い形容詞就直接收尾，例如忙しい，唔好加だ。',
+    [['暇な','ひまな','hima na','得閒嘅'],['忙しい','いそがしい','isogashii','忙碌嘅'],['土曜日','どようび','doyōbi','星期六']],
+    ['土曜日は暇だけど、日曜日は忙しい。','どようびはひまだけどにちようびはいそがしい','doyōbi wa hima da kedo, nichiyōbi wa isogashii.','星期六得閒，但星期日好忙。'],
+    '兩分鐘講暇です同忙しいです嘅普通體。三分鐘用けど連起兩日安排。兩分鐘扮同學同老師，各用合適語氣答一次。',
+    ['「忙しいです」轉做朋友間嘅普通體，邊個最自然？','忙しい。','忙しいだ。','忙しだ。','忙しい係い形容詞，直接收尾。けど喺朋友對話入面可以表示轉折。'],
+    ['朋友','週末、暇？','しゅうまつひま','週末得閒嗎？','用朋友口吻講星期六得閒，但星期日忙。'],
+    ['土曜日は','暇だけど、','日曜日は','忙しい。']
+  ],
+  [
+    '用否定問句發出邀請',
+    '朋友之間用「動詞ない形＋？」升調，可以邀請人一齊做某件事。例如行かない？即係去唔去呀。對唔熟嘅人就改用行きませんか。',
+    [['一緒に','いっしょに','issho ni','一齊'],['今週','こんしゅう','konshū','今個星期'],['ライブ','らいぶ','raibu','現場演出']],
+    ['今週、一緒にライブに行かない？','こんしゅういっしょにらいぶにいかない','konshū, issho ni raibu ni ikanai?','今個星期一唔一齊去睇演出呀？'],
+    '兩分鐘用降調講自己唔去，再用升調邀請人。三分鐘約朋友睇演出同食飯。兩分鐘轉做有禮貌嘅邀請。',
+    ['想禮貌邀請唔太熟嘅同學一齊去，邊句最適合？','一緒に行きませんか。','一緒に行った。','一緒に行かないでください。','ませんか可以禮貌邀請。ないでください反而係請對方唔好去。'],
+    ['朋友','今週は時間があるよ。','こんしゅうはじかんがあるよ','我今個星期有時間呀。','用朋友口吻邀請對方今個星期一齊睇演出。'],
+    ['今週、','一緒に','ライブに','行かない？']
+  ],
+  [
+    '換個大家都得嘅日子',
+    '婉拒可以先講「土曜日はちょっと…」，再用「日曜日なら大丈夫」提出可行日子。なら將條件講清楚，避免對方以為你完全冇興趣。',
+    [['都合','つごう','tsugō','時間上方便與否'],['日曜日','にちようび','nichiyōbi','星期日'],['大丈夫','だいじょうぶ','daijōbu','冇問題']],
+    ['土曜日はちょっと…。日曜日なら大丈夫だよ。','どようびはちょっとにちようびならだいじょうぶだよ','doyōbi wa chotto... nichiyōbi nara daijōbu da yo.','星期六就有啲唔方便……星期日就冇問題。'],
+    '兩分鐘練講ちょっと之後停一停。三分鐘扮朋友邀請，先婉拒再改日子。兩分鐘將星期六同日掉轉再答。',
+    ['「土曜日はちょっと…。日曜日なら大丈夫だよ。」邊日可以約？','星期日','星期六','兩日都可以','ちょっと加停頓係婉拒星期六，なら後面講明星期日冇問題。'],
+    ['朋友','土曜日のライブはどう？','どようびのらいぶはどう','星期六嗰場演出點呀？','委婉拒絕星期六，提議星期日。'],
+    ['土曜日は','ちょっと…。','日曜日なら','大丈夫だよ。']
+  ],
+  [
+    '定好集合時間同地點',
+    '朋友間提議「不如一齊……」可以用意向形。五段尾音轉お段加う，例如会う變会おう。一段去る加よう，する變しよう，来る變来よう。',
+    [['待ち合わせる','まちあわせる','machiawaseru','約定碰面'],['改札口','かいさつぐち','kaisatsuguchi','閘口'],['午後','ごご','gogo','下午']],
+    ['午後五時に駅の改札口で会おう。','ごごごじにえきのかいさつぐちであおう','gogo goji ni eki no kaisatsuguchi de aō.','下晝五點喺車站閘口見啦。'],
+    '兩分鐘講会おう同待ち合わせよう。三分鐘試用唔同鐘數約喺閘口見。兩分鐘扮聽錯時間嘅朋友，重新確認一次。',
+    ['「会う」嘅意向形係邊個？','会おう','会よう','会える','会う係五段動詞，う變おう。会える係可以見到。'],
+    ['朋友','何時に、どこで会う？','なんじにどこであう','幾點喺邊度見？','提議下晝五點喺車站閘口見。'],
+    ['午後五時に','駅の','改札口で','会おう。']
+  ],
+  [
+    '同一場演出，兩種講法',
+    '朋友之間用「～だよね？」確認已知資料。向職員就用「～ですか」查詢。開場係可以入場嘅時間，開演先係正式開始，讀音只差後半。',
+    [['開場','かいじょう','kaijō','開放入場'],['開演','かいえん','kaien','正式開演'],['確認する','かくにんする','kakunin suru','確認']],
+    ['開場は五時で、開演は六時だよね？','かいじょうはごじでかいえんはろくじだよね','kaijō wa goji de, kaien wa rokuji da yo ne?','五點可以入場，六點開演，係咪呀？'],
+    '兩分鐘約朋友睇演出。三分鐘講集合時間，再確認入場同開演時間。兩分鐘轉向職員，用ですか分開問兩個時間。',
+    ['票上寫「開場 五時／開演 六時」。想問職員表演幾點正式開始，應該問乜？','開演は何時ですか。','開場は何時ですか。','会場はどこですか。','開演指演出開始。開場係入場，會場嘅日文会場同開場讀音一樣。'],
+    ['朋友','チケットの時間、もう一度確認しよう。','ちけっとのじかんもういちどかくにんしよう','再確認一次門票上嘅時間啦。','用朋友口吻確認五點入場、六點開演。'],
+    ['開場は','五時で、','開演は','六時だよね？']
+  ],
+// 第 86–90 日　睇通告、聽廣播、去睇演出
+  [
+    '睇短訊，搵出改咗嘅入口',
+    '讀通告「本日は雨のため、北口は閉鎖します。南口からお入りください。」名詞加のため可以表示原因。圈出今日、落雨、封閉嘅入口同替代入口。',
+    [['本日','ほんじつ','honjitsu','今日（正式用語）'],['北口','きたぐち','kitaguchi','北面出入口'],['南口','みなみぐち','minamiguchi','南面出入口']],
+    ['今日は北口が使えないから、南口から入ろう。','きょうはきたぐちがつかえないからみなみぐちからはいろう','kyō wa kitaguchi ga tsukaenai kara, minamiguchi kara hairō.','今日北口用唔到，我哋由南口入啦。'],
+    '兩分鐘讀通告，搵出封閉同開放嘅入口。三分鐘遮住原文講畀朋友聽。兩分鐘再讀，檢查有冇調轉南北。',
+    ['按今日通告，「雨のため」交代咗邊項資料？','北口封閉嘅原因','開演時間','南口嘅位置','雨のため解作因為落雨。閉鎖指封閉，南口先係建議入口。'],
+    ['朋友','北口から入れる？','きたぐちからはいれる','可以由北口入去嗎？','按通告話北口用唔到，提議由南口入。'],
+    ['今日は','北口が使えないから、','南口から','入ろう。']
+  ],
+  [
+    '聽車站廣播，分清車同月台',
+    '聽到「大阪行き」，先捉住目的地，行き讀ゆき，車站亦常讀いき。番線係月台線號。例「三番線」係第 3 月台，唔係三點。',
+    [['行き','ゆき','yuki','開往某地'],['番線','ばんせん','bansen','月台線號'],['発車する','はっしゃする','hassha suru','開車']],
+    ['大阪行きは三番線から出るよ。','おおさかゆきはさんばんせんからでるよ','ōsaka-yuki wa sanbansen kara deru yo.','去大阪嗰班車由第 3 月台開出。'],
+    '兩分鐘錄低廣播句再遮住文字。三分鐘播兩次，寫低目的地同月台。兩分鐘扮朋友冇聽到，轉普通體講返。',
+    ['「午後二時、大阪行き、三番線」入面，三係講緊乜？','第 3 月台','下晝 3 點','第 3 卡車廂','二時先係時間。數字接番線表示列車停靠或開出嘅線號。'],
+    ['車站廣播員','大阪行きの電車は三番線から発車します。','おおさかゆきのでんしゃはさんばんせんからはっしゃします','開往大阪嘅列車將由第 3 月台開出。','將廣播重點轉述畀身邊朋友，講埋目的地同月台。'],
+    ['大阪行きは','三番線','から','出るよ。']
+  ],
+  [
+    '去櫃位領取預訂門票',
+    '「動詞ます形去ます＋に来ました」講嚟呢度嘅目的。受け取ります去ます，加に来ました，表示專程嚟領取。予約した放喺名詞前面，表示已預訂。',
+    [['予約する','よやくする','yoyaku suru','預訂'],['受け取る','うけとる','uketoru','領取'],['窓口','まどぐち','madoguchi','服務櫃位']],
+    ['予約したチケットを受け取りに来ました。','よやくしたちけっとをうけとりにきました','yoyaku shita chiketto o uketori ni kimashita.','我嚟攞已經預訂嘅門票。'],
+    '兩分鐘練受け取りに来ました。三分鐘由打招呼到講明嚟意，再問入口喺邊。兩分鐘唔睇稿重做，留意禮貌句尾。',
+    ['邊句表達「專程嚟領取」，而冇話已經領取成功？','受け取りに来ました。','受け取りました。','受け取りませんでした。','に来ました交代目的。受け取りました就表示已經攞到。'],
+    ['售票員','いらっしゃいませ。今日はどうされましたか。','いらっしゃいませきょうはどうされましたか','歡迎光臨。今日有咩可以幫你？','禮貌解釋專程嚟領取預訂咗嘅門票。'],
+    ['予約した','チケットを','受け取りに','来ました。']
+  ],
+  [
+    '散場後，講最深刻嘅一刻',
+    '「特に」可以突出一個細節。「～が印象に残りました」即係某樣嘢令你印象深刻。可以用声、照明、ドラムの音做主角，講清楚你留意到乜。',
+    [['特に','とくに','toku ni','尤其'],['照明','しょうめい','shōmei','燈光'],['印象に残る','いんしょうにのこる','inshō ni nokoru','令人印象深刻']],
+    ['特にドラムの音が印象に残りました。','とくにどらむのおとがいんしょうにのこりました','toku ni doramu no oto ga inshō ni nokorimashita.','尤其係鼓聲令我印象好深。'],
+    '兩分鐘揀鼓聲、燈光或者人聲。三分鐘用特に講一個細節，再講原因。兩分鐘錄低感想，聽吓有冇具體例子。',
+    ['「特に照明が印象に残りました。」最突出嘅係乜？','燈光','鼓聲','場地大小','特に係尤其。接住嘅照明，係講者特別記得嘅細節。'],
+    ['同行觀眾','何が一番印象に残りましたか。','なにがいちばんいんしょうにのこりましたか','乜嘢令你印象最深？','禮貌講尤其係鼓聲令你印象深刻。'],
+    ['特に','ドラムの音が','印象に','残りました。']
+  ],
+  [
+    '由出發講到散場，分享你嘅感受',
+    '「普通體＋と思います」可以講自己嘅睇法。い形容詞直接接と，名詞同な形容詞現在肯定要留だ。回顧已完結嘅演出，例よかったと思います。',
+    [['演奏','えんそう','ensō','演奏'],['力強い','ちからづよい','chikarazuyoi','強而有力'],['思う','おもう','omou','覺得／認為']],
+    ['演奏が力強くて、よかったと思います。','えんそうがちからづよくてよかったとおもいます','ensō ga chikarazuyokute, yokatta to omoimasu.','我覺得演奏好有力量，好精彩。'],
+    '兩分鐘交代點去會場同點攞飛。三分鐘講入場後嘅經歷同感想。兩分鐘錄低一段短分享，聽返有冇原因同具體細節。',
+    ['用「と思います」講「我覺得演出好精彩」，邊個接法正確？','よかったと思います。','よかったですと思います。','よかっただと思います。','よかった已經係いい嘅普通體過去式，後面直接接と思います。'],
+    ['同行觀眾','今日の演奏はどうでしたか。','きょうのえんそうはどうでしたか','今日嘅演奏點呀？','用と思います分享睇法，講演奏有力量又精彩。'],
+    ['演奏が','力強くて、','よかった','と思います。']
+  ]
+];
+
 const kanaRows=[
  ['あいうえお','a i u e o'],['かきくけこ','ka ki ku ke ko'],['さしすせそ','sa shi su se so'],['たちつてと','ta chi tsu te to'],['なにぬねの','na ni nu ne no'],
  ['はひふへほ','ha hi fu he ho'],['まみむめも','ma mi mu me mo'],['や　ゆ　よ','ya _ yu _ yo'],['らりるれろ','ra ri ru re ro'],['わ　　　を','wa _ _ _ o'],['ん','n']
 ];
 const jpStages=['五十音同發音','由發音到日常會話','問時間、購物同搭車','旅行實戰','入住、喜好同經歷','約朋友去試結他'];
+jpLessons.push(...jp31,...jp61);
+jpStages.push(
+ '片假名與街頭招牌','形容詞同比較','人、物件同位置','三類動詞同日常作息','て形同動作次序','請求同場所規則',
+ '否定同禁止','講返發生過嘅事','原因、轉折同提議','興趣、能力同計劃','約朋友睇演出','由出發講到散場'
+);
+const kataRows=['アイウエオ','カキクケコ','サシスセソ','タチツテト','ナニヌネノ','ハヒフヘホ','マミムメモ','ヤ　ユ　ヨ','ラリルレロ','ワ　　　ヲ','ン']
+ .map((letters,i)=>[letters,kanaRows[i][1]]);
+const kataDays=[
+ ['片假名 · ア、カ、サ行',kataRows.slice(0,3)],
+ ['片假名 · タ、ナ、ハ行',[...kataRows.slice(3,6),[['ダ','バ','パ'],'da ba pa'],[['ノー','ヒー'],'nō hī']]],
+ ['片假名 · マ行至 ン',kataRows.slice(6)],
+ ['小字 · ャ、ュ、ョ、ッ',[[['シャ','シュ','ショ'],'sha shu sho'],[['チャ','チュ','チョ'],'cha chu cho'],[['ショップ','チケット'],'shoppu chiketto']]],
+ ['外來音 · 招牌練習',[[['ファ','フィ','フェ','フォ'],'fa fi fe fo'],[['ティ','ティー'],'ti tī']]]
+];
 const jpKey='daily-practice-30.nihongo.v2',tabKey='daily-practice-30.course';
 function importEarlierLessons(old){
  const updated={day:Math.max(1,old.day-9),records:{}};
@@ -1604,7 +2491,7 @@ try{
  if(saved?.records&&jpLessons[saved.day-1])jdb=saved;
  else{
   const old=JSON.parse(localStorage.getItem('daily-practice-30.nihongo.v1'));
-  if(old?.records&&jpLessons[old.day-1])jdb=importEarlierLessons(old)
+  if(old?.records&&old.day<=30&&jpLessons[old.day-1])jdb=importEarlierLessons(old)
  }
  firstTab=localStorage.getItem(tabKey)||firstTab;
 }catch{jpOK=false}
@@ -1614,16 +2501,17 @@ function saveJP(){
  $('jpWarning').hidden=jpOK;
  if(!jpOK)$('jpNoteHint').textContent='暫時只記錄到今次練習，離開前請匯出。'
 }
-function jpMap(){
- return jpStages.map((name,i)=>'<div class="group"><h3><span>'+num(i+1)+'</span>'+name+'</h3><div class="five">'+jpLessons.slice(5*i,5*i+5).map(([title],j)=>{
+function jpMap(month=Math.floor((jpDay-1)/30)){
+ const groups=jpStages.map((name,i)=>'<div class="group"><h3><span>'+num(i+1)+'</span>'+name+'</h3><div class="five">'+jpLessons.slice(5*i,5*i+5).map(([title],j)=>{
  const n=i*5+j+1,r=jdb.records[n]||{},msg='日文第 '+n+' 日　'+title+(r.played?'，已練習':'')+(r.passed?'，小測過關':'');
  return '<button data-jp="'+n+'" class="'+(n===jpDay?'today ':'')+(r.played?'played ':'')+(r.passed?'passed':'')+'" '+(n===jpDay?'aria-current="step"':'')+' title="'+msg+'" aria-label="'+msg+'">'+n+'</button>'
- }).join('')+'</div></div>').join('')
+ }).join('')+'</div></div>');
+ return monthPicker(groups,month,'jp')
 }
 function jpProgress(){
  saveJP();
  const list=Object.values(jdb.records),count=list.filter(r=>r.played).length,passed=list.filter(r=>r.passed).length;
- $('jpStats').innerHTML='<div class="summary">練習 <b>'+count+'</b> / 30<span>小測 '+passed+' / 30</span></div><div class="track"><i style="width:'+count*100/30+'%"></i></div>';
+ $('jpStats').innerHTML='<div class="summary">練習 <b>'+count+'</b> / '+jpLessons.length+'<span>小測 '+passed+' / '+jpLessons.length+'</span></div><div class="track"><i style="width:'+count*100/jpLessons.length+'%"></i></div>';
  $('jpMap').innerHTML=jpMap();
  $('jpFinish').textContent=jr.played?'✓ 已練習　取消':'完成今日練習';
  $('jpFinish').setAttribute('aria-pressed',String(!!jr.played));
@@ -1648,10 +2536,14 @@ function jpChars(n){
  ];
  return sets[n-2]
 }
-function kanaGrid(){
- return kanaRows.map(([str,r])=>'<div>'+Array.from(str).map((c,i)=>c==='　'?'<span></span>':kanaBtn([c,r.split(' ')[i]])).join('')+'</div>').join('')
+function kanaGrid(rows=kanaRows){
+ return rows.map(([str,r])=>{
+  const cells=Array.from(str),sounds=r.split(' '),combined=Array.isArray(str);
+  const columns=combined?' style="grid-template-columns:repeat('+cells.length+',minmax(0,1fr))"':'';
+  return '<div'+columns+'>'+cells.map((c,i)=>c==='　'?'<span></span>':kanaBtn([c,sounds[i]],combined)).join('')+'</div>'
+ }).join('')
 }
-function kanaBtn([s,r]){return '<button class="kana" data-say="'+s+'" aria-label="聽 '+s+' 讀音">'+tagged(s)+'<small>'+r+'</small></button>'}
+function kanaBtn([s,r],combined=false){return '<button class="kana"'+(combined?' style="flex-direction:column;align-items:center"':'')+' data-say="'+s+'" aria-label="聽 '+s+' 讀音">'+tagged(s)+'<small>'+r+'</small></button>'}
 function wordLine([s,k,r,m],sentence=false){
  return '<div class="wordLine"><div>'+tagged(s,'jpWord')+'<div class="jpReading">'+(s===k?'':tagged(k)+'　')+r+'</div></div><span class="translation">'+m+'</span><button class="listen" data-say="'+(sentence?s:k)+'" aria-label="聽'+(sentence?'例句':'單字')+s+'">▷ 聽</button></div>'
 }
@@ -1678,7 +2570,8 @@ function jpQuestions(n){
   27:['このギターを','弾いて','もいい','ですか。'],28:['土曜日、','一緒に','楽器店に','行きませんか。'],
   29:['日曜日の','午後三時に','駅の前で','会いましょう。'],30:['すみません、','もう一本の','ギターも','見せてください。']
  };
- if(pieces[n])q3={kind:'tile',ask:'砌返今日例句　「'+phrase[3]+'」',answers:pieces[n],why:phrase[0]+'　'+phrase[2]};
+ const chunks=pieces[n]||jpLessons[n-1][7];
+ if(chunks)q3={kind:'tile',ask:'砌返今日例句　「'+phrase[3]+'」',answers:chunks,why:phrase[0]+'　'+phrase[2]};
  return [q1,q2,q3]
 }
 function renderDialogue(n){
@@ -1708,32 +2601,49 @@ function setJP(n,top=true){
  if($('modal').open)$('modal').close();window.speechSynthesis?.cancel();
  jpDay=jdb.day=n;jr=jdb.records[n]??={steps:[false,false,false]};jr.steps??=[false,false,false];
  const [t,h,w,phrase,task]=jpLessons[n-1];
+ const kata=kataDays[n-31],hasCards=n<=6||!!kata;
  $('jpPhase').textContent='第 '+num(n)+' 日　/　'+jpStages[Math.floor((n-1)/5)];
  $('jpTitle').textContent=t;$('jpIntro').textContent=h;
- $('jpPrev').disabled=n===1;$('jpNext').disabled=n===30;
- $('jpReadTitle').textContent=n===1?'46 個基本平假名':n<=6?'試讀呢幾個音':'今日一句';
- $('hideSounds').hidden=n!==1;$('quickKana').hidden=n===1;$('kanaJump').hidden=n!==1;
+ $('jpPrev').disabled=n===1;$('jpNext').disabled=n===jpLessons.length;
+ $('jpReadTitle').textContent=kata?kata[0]:n===1?'46 個基本平假名':n<=6?'試讀呢幾個音':'今日一句';
+ $('hideSounds').hidden=n!==1&&!kata;$('quickKana').hidden=n===1;$('kanaJump').hidden=n!==1;
  $('hideSounds').setAttribute('aria-pressed','false');$('hideSounds').textContent='遮住讀音';
- $('jpSet').className=n===1?'kanaTable summaryKana':'kanaSet'+(n===5||n===6?' compact':'')+(n===2?' moreKana':'')+(n>6?' isPhrase':'');
- $('jpSet').innerHTML=n===1?kanaGrid():n<=6?jpChars(n).map(kanaBtn).join(''):wordLine(phrase,true);
+ $('jpSet').className=n===1||kata?'kanaTable summaryKana':'kanaSet'+(n===5||n===6?' compact':'')+(n===2?' moreKana':'')+(!hasCards?' isPhrase':'');
+ $('jpSet').innerHTML=kata?kanaGrid(kata[1]):n===1?kanaGrid():n<=6?jpChars(n).map(pair=>kanaBtn(pair)).join(''):wordLine(phrase,true);
  $('jpAudio').textContent='撳字卡或「聽」試讀。使用裝置內置嘅日語語音。';
  $('jpWords').innerHTML=w.map(v=>wordLine(v)).join('');
- $('jpPhrase').hidden=n>6;
- $('jpPhrase').innerHTML=n<=6?'<b>今日一句</b>'+wordLine(phrase,true):'';
+ $('jpPhrase').hidden=!hasCards;
+ $('jpPhrase').innerHTML=hasCards?'<b>今日一句</b>'+wordLine(phrase,true):'';
  $('jpView').classList.remove('mask');$('hideWord').textContent='遮住解釋';$('hideWord').setAttribute('aria-pressed','false');
- const steps=[['3 分鐘',n===1?'橫讀一次五十音表。撳「遮住讀音」，隨手指五個字讀出嚟，再對答案。':n<=6?'逐格讀一次，再打亂次序認讀。碰到未學嘅字，先跟羅馬字讀。':'遮住解釋，讀一次今日例句，再用廣東話講返句意。'],['5 分鐘','讀熟三個詞。遮住解釋講中文，再用手遮住日文，由中文講返日文。'],['7 分鐘',task]];
+ const steps=[['3 分鐘',n===1?'橫讀一次五十音表。撳「遮住讀音」，隨手指五個字讀出嚟，再對答案。':kata?'逐行讀片假名字卡，撳「遮住讀音」抽五格考自己。最後將今日例句完整讀一次。':n<=6?'逐格讀一次，再打亂次序認讀。碰到未學嘅字，先跟羅馬字讀。':'遮住解釋，讀一次今日例句，再用廣東話講返句意。'],['5 分鐘','讀熟三個詞。遮住解釋講中文，再用手遮住日文，由中文講返日文。'],['7 分鐘',task]];
  $('jpTasks').innerHTML=steps.map(([time,txt],i)=>'<label><input type="checkbox" data-step="'+i+'" '+(jr.steps[i]?'checked':'')+'><b>'+time+'</b><span>'+txt+'</span></label>').join('');
  $('oldNotes').hidden=!jr.archive;$('oldNotes').open=false;$('previousNotes').textContent=jr.archive||'';
- $('jpNote').value=jr.note||'';$('nextJP').textContent=n===30?'回顧全期':'第 '+(n+1)+' 日 →';
+ $('jpNote').value=jr.note||'';$('nextJP').textContent=n===jpLessons.length?'回顧全期':'第 '+(n+1)+' 日 →';
  renderDialogue(n);
  mountQuiz({n,questions:jpQuestions(n)},jr,jpProgress);jpProgress();
  if(top){$('jpTitle').focus({preventScroll:true});window.scrollTo(0,0)}
 }
 function openJP(mode){
  const isMap=mode==='map';
- $('modalTitle').textContent=isMap?'日文 · 30 日課表':'五十音 · 平假名';
- $('modalBody').innerHTML=isMap?'<div class="stats">'+$('jpStats').innerHTML+'</div>'+jpMap():
- '<p class="kanaHelp">由左至右讀。撳字卡聽本機日語語音。を 喺句子做助詞時讀 o。空格代表現代基本表冇呢個音。</p><div class="kanaTable">'+kanaGrid()+'</div><p class="kanaHelp">羅馬字上面嘅橫線代表長音，例如 ō 讀兩拍。小寫 っ 留一拍先出下個子音，きゃ 呢類組合就一拍讀完。</p>';
+ $('modalTitle').textContent=isMap?'日文 · '+jpLessons.length+' 日課表':'五十音 · 平假名同片假名';
+ const body=$('modalBody');
+ if(isMap)body.innerHTML='<div class="stats">'+$('jpStats').innerHTML+'</div>'+jpMap();
+ else{
+  body.innerHTML='<div class="row" role="group" aria-label="揀假名表"><button type="button" data-kana-table="hira">平假名 46 字</button><button type="button" data-kana-table="kata">片假名 46 字</button></div>'+
+   '<p class="kanaHelp">由左至右讀。撳字卡聽本機日語語音。を 做助詞時讀 o。空格代表現代基本表冇呢個音。</p>'+
+   '<div class="kanaTable" id="kanaReference"></div>'+
+   '<p class="kanaHelp">羅馬字上面嘅橫線代表長音，例如 ō 讀兩拍。片假名用 ー 延長一拍。細 っ、ッ 留一拍，きゃ、キャ 呢類組合就一拍讀完。</p>';
+  const toggles=body.querySelectorAll('[data-kana-table]');
+  function selectTable(table){
+   for(const b of toggles){
+    const active=b.dataset.kanaTable===table;
+    b.className=active?'dark':'edge';b.setAttribute('aria-pressed',String(active))
+   }
+   $('kanaReference').innerHTML=kanaGrid(table==='kata'?kataRows:kanaRows)
+  }
+  for(const b of toggles)b.onclick=()=>selectTable(b.dataset.kanaTable);
+  selectTable(jpDay>=31?'kata':'hira')
+ }
  $('modal').showModal();$('modal').scrollTop=0
 }
 function switchTab(japanese,first=false){
@@ -1749,7 +2659,7 @@ function switchTab(japanese,first=false){
  document.body.classList.toggle('learningJP',japanese);
  $('quiz').querySelector('h2').textContent=japanese?'日文小測':'每日小測';
  $(japanese?'jpQuizSlot':'gQuizSlot').appendChild($('quiz'));
- document.title=(japanese?'日文':'木結他')+' · 雙課程 30 日練習簿';
+ document.title=(japanese?'日文':'木結他')+' · 雙課程 90 日練習簿';
  if(japanese)setJP(jdb.day,false);
  else if(first)changeDay(db.day,true);
  else{mountQuiz(current,rec,progress);progress()}
@@ -1771,7 +2681,7 @@ $('hideSounds').onclick=()=>{
  $('hideSounds').textContent=cover?'顯示讀音':'遮住讀音';
  $('hideSounds').setAttribute('aria-pressed',String(cover))
 };
-$('nextJP').onclick=()=>jpDay===30?openJP('map'):setJP(jpDay+1);
+$('nextJP').onclick=()=>jpDay===jpLessons.length?openJP('map'):setJP(jpDay+1);
 $('jpTasks').onchange=e=>{
  jr.steps[+e.target.dataset.step]=e.target.checked;
  jr.played=jr.steps.every(Boolean);jpProgress()
@@ -1807,6 +2717,8 @@ const jpScenes=[
   ['店員','こちらも人気ですよ。','こちらもにんきですよ','呢款亦都好受歡迎。','面前有兩支結他。問店員邊支比較輕。',['どちらのほうが軽いですか。','どちらのほうがかるいですか','dochira no hō ga karui desu ka?','邊支比較輕？']],
   ['店員','両方持ってみてください。','りょうほうもってみてください','兩支都拎上手試吓。','試完兩支，指住你覺得輕啲嗰支，講出比較結果。',['こちらのほうが軽いです。','こちらのほうがかるいです','kochira no hō ga karui desu.','呢支比較輕。']]]
 ];
+jpScenes.push(...jpLessons.slice(30).map((lesson,i)=>[[...lesson[6],i+31]]));
+jpScenes[90-22]=[87,88,86,89,90].flatMap(day=>jpScenes[day-22]);
 window.speechSynthesis?.getVoices();
 if(firstTab==='jp')changeDay(db.day,true);
 switchTab(firstTab==='jp',true);

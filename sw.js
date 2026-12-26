@@ -1,7 +1,7 @@
 'use strict';
 const ROOT = new URL(self.registration.scope);
 const PREFIX = 'daily-practice-30:' + ROOT.pathname + ':';
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = PREFIX + VERSION;
 const PAGE = new URL('index.html', ROOT).href;
 const ASSETS = [
